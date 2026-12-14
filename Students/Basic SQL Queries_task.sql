@@ -1,0 +1,641 @@
+-- Students | Basic SQL exercises
+-- Select the Students demo database and run Students.sql.
+
+-- Expected output lists every row. NULL marks a missing value.
+-- Row order may vary with database collation and where sort values tie.
+
+-- Connect to the Students database before running this file.
+
+-- Exercise 01. Show each lecture's name, semester code, and room. Display 'To be
+-- announced' when the room is NULL.
+-- Return: Lecture, Semester, Room.
+-- Write your query here.
+
+-- Expected result with the demo data (20 rows)
+-- Lecture | Semester | Room
+-- Applied Cryptography | ss26 | R128
+-- Computer Networks | ss26 | R136
+-- Databases II | ss26 | R118
+-- Machine Learning | ss26 | R146
+-- Programming I | ss26 | R108
+-- Data Visualization | ss27 | R142
+-- IT Security | ss27 | R132
+-- Linear Algebra | ss27 | R104
+-- Project Management | ss27 | R114
+-- Web Development | ss27 | R122
+-- Databases I | ws25 | R101
+-- Distributed Systems | ws25 | R139
+-- Human-Computer Interaction | ws25 | R121
+-- Operating Systems | ws25 | R129
+-- Statistics | ws25 | R111
+-- Cloud Computing | ws26 | To be announced
+-- Computer Graphics | ws26 | R107
+-- Mathematics I | ws26 | R115
+-- Programming II | ws26 | R125
+-- Software Engineering | ws26 | R143
+
+-- Exercise 02. Build a contact label from the lecturer's name and office. Display 'Not listed'
+-- when the phone number is missing.
+-- Return: Contact, Phone.
+-- Write your query here.
+
+-- Expected result with the demo data (15 rows)
+-- Contact | Phone
+-- Eva Ott (A224) | 08031-555-114
+-- Hannah Frey (A215) | Not listed
+-- Jan Gross (A216) | 08031-555-106
+-- Klara Kern (A220) | 08031-555-110
+-- Lara Hahn (A217) | 08031-555-107
+-- Leyla Can (A212) | 08031-555-102
+-- Mara Dietz (A213) | 08031-555-103
+-- Meike Mohr (A222) | 08031-555-112
+-- Nina Adler (A210) | 08031-555-100
+-- Peter Jost (A219) | Not listed
+-- Rami Nader (A223) | Not listed
+-- Samira Ilhan (A218) | 08031-555-108
+-- Sven Lenz (A221) | 08031-555-111
+-- Tobias Baum (A211) | Not listed
+-- Viktor Engel (A214) | 08031-555-104
+
+-- Exercise 03. Show each enrollment's lecture, original grade, grade rounded to a whole number,
+-- and whether the grade is pending or recorded.
+-- Return: Lecture, Grade, Rounded grade, Grade status.
+-- Write your query here.
+
+-- Expected result with the demo data (126 rows)
+-- Lecture | Grade | Rounded grade | Grade status
+-- Applied Cryptography | NULL | NULL | Pending
+-- Applied Cryptography | NULL | NULL | Pending
+-- Applied Cryptography | NULL | NULL | Pending
+-- Applied Cryptography | NULL | NULL | Pending
+-- Applied Cryptography | NULL | NULL | Pending
+-- Applied Cryptography | NULL | NULL | Pending
+-- Cloud Computing | 1.7 | 2.0 | Recorded
+-- Cloud Computing | 2.7 | 3.0 | Recorded
+-- Cloud Computing | 4.0 | 4.0 | Recorded
+-- Cloud Computing | 4.0 | 4.0 | Recorded
+-- Computer Graphics | NULL | NULL | Pending
+-- Computer Graphics | 1.3 | 1.0 | Recorded
+-- Computer Graphics | 1.3 | 1.0 | Recorded
+-- Computer Graphics | 3.0 | 3.0 | Recorded
+-- Computer Graphics | 3.0 | 3.0 | Recorded
+-- Computer Graphics | 3.3 | 3.0 | Recorded
+-- Computer Graphics | 3.3 | 3.0 | Recorded
+-- Computer Graphics | 4.0 | 4.0 | Recorded
+-- Computer Networks | NULL | NULL | Pending
+-- Computer Networks | NULL | NULL | Pending
+-- Computer Networks | 2.0 | 2.0 | Recorded
+-- Computer Networks | 2.7 | 3.0 | Recorded
+-- Computer Networks | 2.7 | 3.0 | Recorded
+-- Computer Networks | 3.7 | 4.0 | Recorded
+-- Computer Networks | 5.0 | 5.0 | Recorded
+-- Data Visualization | NULL | NULL | Pending
+-- Data Visualization | NULL | NULL | Pending
+-- Data Visualization | NULL | NULL | Pending
+-- Data Visualization | NULL | NULL | Pending
+-- Data Visualization | NULL | NULL | Pending
+-- Databases I | NULL | NULL | Pending
+-- Databases I | NULL | NULL | Pending
+-- Databases I | 1.0 | 1.0 | Recorded
+-- Databases I | 1.3 | 1.0 | Recorded
+-- Databases I | 2.0 | 2.0 | Recorded
+-- Databases I | 3.0 | 3.0 | Recorded
+-- Databases I | 4.0 | 4.0 | Recorded
+-- Databases II | NULL | NULL | Pending
+-- Databases II | 1.3 | 1.0 | Recorded
+-- Databases II | 1.7 | 2.0 | Recorded
+-- Distributed Systems | NULL | NULL | Pending
+-- Distributed Systems | 3.0 | 3.0 | Recorded
+-- Distributed Systems | 3.0 | 3.0 | Recorded
+-- Distributed Systems | 5.0 | 5.0 | Recorded
+-- Human-Computer Interaction | 1.7 | 2.0 | Recorded
+-- Human-Computer Interaction | 1.7 | 2.0 | Recorded
+-- Human-Computer Interaction | 2.7 | 3.0 | Recorded
+-- Human-Computer Interaction | 3.0 | 3.0 | Recorded
+-- Human-Computer Interaction | 3.3 | 3.0 | Recorded
+-- Human-Computer Interaction | 3.7 | 4.0 | Recorded
+-- Human-Computer Interaction | 3.7 | 4.0 | Recorded
+-- Human-Computer Interaction | 4.0 | 4.0 | Recorded
+-- IT Security | NULL | NULL | Pending
+-- IT Security | NULL | NULL | Pending
+-- IT Security | 1.0 | 1.0 | Recorded
+-- IT Security | 1.7 | 2.0 | Recorded
+-- IT Security | 2.0 | 2.0 | Recorded
+-- IT Security | 2.0 | 2.0 | Recorded
+-- IT Security | 2.7 | 3.0 | Recorded
+-- IT Security | 2.7 | 3.0 | Recorded
+-- IT Security | 3.7 | 4.0 | Recorded
+-- IT Security | 5.0 | 5.0 | Recorded
+-- Linear Algebra | NULL | NULL | Pending
+-- Linear Algebra | 1.3 | 1.0 | Recorded
+-- Linear Algebra | 1.3 | 1.0 | Recorded
+-- Linear Algebra | 2.3 | 2.0 | Recorded
+-- Linear Algebra | 2.7 | 3.0 | Recorded
+-- Machine Learning | NULL | NULL | Pending
+-- Machine Learning | NULL | NULL | Pending
+-- Machine Learning | 1.0 | 1.0 | Recorded
+-- Machine Learning | 1.3 | 1.0 | Recorded
+-- Machine Learning | 2.3 | 2.0 | Recorded
+-- Machine Learning | 3.0 | 3.0 | Recorded
+-- Machine Learning | 3.3 | 3.0 | Recorded
+-- Machine Learning | 3.7 | 4.0 | Recorded
+-- Machine Learning | 3.7 | 4.0 | Recorded
+-- Mathematics I | NULL | NULL | Pending
+-- Mathematics I | NULL | NULL | Pending
+-- Mathematics I | NULL | NULL | Pending
+-- Mathematics I | 1.0 | 1.0 | Recorded
+-- Mathematics I | 1.0 | 1.0 | Recorded
+-- Mathematics I | 1.3 | 1.0 | Recorded
+-- Mathematics I | 1.3 | 1.0 | Recorded
+-- Mathematics I | 2.0 | 2.0 | Recorded
+-- Mathematics I | 3.0 | 3.0 | Recorded
+-- Mathematics I | 3.0 | 3.0 | Recorded
+-- Mathematics I | 3.3 | 3.0 | Recorded
+-- Mathematics I | 4.0 | 4.0 | Recorded
+-- Mathematics I | 5.0 | 5.0 | Recorded
+-- Operating Systems | NULL | NULL | Pending
+-- Operating Systems | 1.0 | 1.0 | Recorded
+-- Operating Systems | 1.7 | 2.0 | Recorded
+-- Operating Systems | 1.7 | 2.0 | Recorded
+-- Operating Systems | 2.0 | 2.0 | Recorded
+-- Operating Systems | 3.3 | 3.0 | Recorded
+-- Operating Systems | 3.3 | 3.0 | Recorded
+-- Programming I | NULL | NULL | Pending
+-- Programming I | 1.7 | 2.0 | Recorded
+-- Programming I | 4.0 | 4.0 | Recorded
+-- Programming I | 4.0 | 4.0 | Recorded
+-- Programming II | NULL | NULL | Pending
+-- Programming II | 1.7 | 2.0 | Recorded
+-- Programming II | 2.0 | 2.0 | Recorded
+-- Programming II | 3.0 | 3.0 | Recorded
+-- Programming II | 5.0 | 5.0 | Recorded
+-- Programming II | 5.0 | 5.0 | Recorded
+-- Project Management | 2.3 | 2.0 | Recorded
+-- Project Management | 2.3 | 2.0 | Recorded
+-- Project Management | 3.3 | 3.0 | Recorded
+-- Project Management | 3.7 | 4.0 | Recorded
+-- Software Engineering | NULL | NULL | Pending
+-- Software Engineering | NULL | NULL | Pending
+-- Software Engineering | 2.0 | 2.0 | Recorded
+-- Software Engineering | 2.0 | 2.0 | Recorded
+-- Software Engineering | 2.3 | 2.0 | Recorded
+-- Software Engineering | 4.0 | 4.0 | Recorded
+-- Statistics | NULL | NULL | Pending
+-- Statistics | 2.0 | 2.0 | Recorded
+-- Statistics | 2.3 | 2.0 | Recorded
+-- Statistics | 2.3 | 2.0 | Recorded
+-- Statistics | 2.7 | 3.0 | Recorded
+-- Statistics | 3.0 | 3.0 | Recorded
+-- Statistics | 5.0 | 5.0 | Recorded
+-- Web Development | NULL | NULL | Pending
+-- Web Development | 1.7 | 2.0 | Recorded
+-- Web Development | 5.0 | 5.0 | Recorded
+
+-- Exercise 04. Join lectures to lecturers. Show the lecture, semester, lecturer's name, and
+-- office.
+-- Return: Lecture, Semester, Lecturer, Office.
+-- Write your query here.
+
+-- Expected result with the demo data (20 rows)
+-- Lecture | Semester | Lecturer | Office
+-- Software Engineering | ws26 | Hannah Frey | A215
+-- Statistics | ws25 | Jan Gross | A216
+-- Cloud Computing | ws26 | Klara Kern | A220
+-- Machine Learning | ss26 | Lara Hahn | A217
+-- Linear Algebra | ss27 | Leyla Can | A212
+-- Mathematics I | ws26 | Leyla Can | A212
+-- Distributed Systems | ws25 | Mara Dietz | A213
+-- Operating Systems | ws25 | Mara Dietz | A213
+-- Databases II | ss26 | Nina Adler | A210
+-- Databases I | ws25 | Nina Adler | A210
+-- Project Management | ss27 | Peter Jost | A219
+-- Human-Computer Interaction | ws25 | Samira Ilhan | A218
+-- Computer Graphics | ws26 | Samira Ilhan | A218
+-- Data Visualization | ss27 | Sven Lenz | A221
+-- Programming I | ss26 | Tobias Baum | A211
+-- Web Development | ss27 | Tobias Baum | A211
+-- Programming II | ws26 | Tobias Baum | A211
+-- Applied Cryptography | ss26 | Viktor Engel | A214
+-- Computer Networks | ss26 | Viktor Engel | A214
+-- IT Security | ss27 | Viktor Engel | A214
+
+-- Exercise 05. Join students to enrollments. Show each student's name, the lecture, semester, and
+-- their grade, including enrollments without a grade.
+-- Return: Student, Lecture, Semester, Grade.
+-- Write your query here.
+
+-- Expected result with the demo data (126 rows)
+-- Student | Lecture | Semester | Grade
+-- Alina Kuhn | Applied Cryptography | ss26 | NULL
+-- Alina Kuhn | Statistics | ws25 | 2.7
+-- Alina Kuhn | Software Engineering | ws26 | 4.0
+-- Anna Becker | Applied Cryptography | ss26 | NULL
+-- Anton Schmitt | Statistics | ws25 | 2.3
+-- Ayla Arnold | IT Security | ss27 | 2.0
+-- Ayla Arnold | Mathematics I | ws26 | NULL
+-- Ben Krueger | Machine Learning | ss26 | NULL
+-- Ben Krueger | Operating Systems | ws25 | 1.7
+-- Ben Krueger | Mathematics I | ws26 | 3.0
+-- David Simon | Computer Networks | ss26 | NULL
+-- David Simon | Human-Computer Interaction | ws25 | 3.7
+-- David Simon | Computer Graphics | ws26 | 1.3
+-- Elias Klein | Web Development | ss27 | 5.0
+-- Elias Klein | Computer Graphics | ws26 | 3.3
+-- Elisa Peter | Distributed Systems | ws25 | NULL
+-- Ella Fischer | Machine Learning | ss26 | NULL
+-- Ella Fischer | IT Security | ss27 | NULL
+-- Ella Fischer | Operating Systems | ws25 | 1.7
+-- Ella Fischer | Mathematics I | ws26 | 3.0
+-- Emil Richter | IT Security | ss27 | 2.7
+-- Emma Braun | Programming I | ss26 | 1.7
+-- Emma Braun | Web Development | ss27 | NULL
+-- Emma Braun | Distributed Systems | ws25 | 5.0
+-- Emma Braun | Computer Graphics | ws26 | 3.0
+-- Emma Braun | Programming II | ws26 | 2.0
+-- Erik Lorenz | IT Security | ss27 | NULL
+-- Erik Lorenz | Databases I | ws25 | 4.0
+-- Eva Berger | Machine Learning | ss26 | 3.3
+-- Eva Berger | IT Security | ss27 | 1.0
+-- Eva Berger | Databases I | ws25 | 2.0
+-- Eva Berger | Mathematics I | ws26 | 5.0
+-- Felix Braun | Computer Networks | ss26 | 3.7
+-- Felix Braun | Linear Algebra | ss27 | 2.3
+-- Felix Braun | Human-Computer Interaction | ws25 | 2.7
+-- Felix Braun | Computer Graphics | ws26 | 4.0
+-- Finn Bauer | Machine Learning | ss26 | 3.7
+-- Finn Bauer | Project Management | ss27 | 2.3
+-- Finn Bauer | Operating Systems | ws25 | 3.3
+-- Finn Bauer | Mathematics I | ws26 | 1.0
+-- Finn Bauer | Software Engineering | ws26 | 2.0
+-- Frieda Vogel | Programming I | ss26 | NULL
+-- Frieda Vogel | Data Visualization | ss27 | NULL
+-- Frieda Vogel | Statistics | ws25 | 3.0
+-- Frieda Vogel | Programming II | ws26 | 1.7
+-- Greta Walter | Computer Networks | ss26 | 2.0
+-- Greta Walter | Computer Graphics | ws26 | NULL
+-- Hanna Lang | Applied Cryptography | ss26 | NULL
+-- Hanna Lang | Statistics | ws25 | 2.3
+-- Henry Werner | Computer Networks | ss26 | 2.7
+-- Henry Werner | Linear Algebra | ss27 | 1.3
+-- Henry Werner | Human-Computer Interaction | ws25 | 1.7
+-- Henry Werner | Cloud Computing | ws26 | 4.0
+-- Henry Werner | Computer Graphics | ws26 | 3.0
+-- Ida Keller | Machine Learning | ss26 | 3.0
+-- Ida Keller | IT Security | ss27 | 5.0
+-- Ida Keller | Mathematics I | ws26 | 4.0
+-- Jakob Beck | Programming I | ss26 | 4.0
+-- Jakob Beck | Data Visualization | ss27 | NULL
+-- Jakob Beck | Distributed Systems | ws25 | 3.0
+-- Jakob Beck | Programming II | ws26 | 5.0
+-- Jonas Weiss | IT Security | ss27 | 2.0
+-- Jonas Weiss | Databases I | ws25 | 3.0
+-- Jonas Weiss | Mathematics I | ws26 | NULL
+-- Julian Schuster | Machine Learning | ss26 | 1.3
+-- Julian Schuster | IT Security | ss27 | 2.7
+-- Julian Schuster | Project Management | ss27 | 3.7
+-- Julian Schuster | Operating Systems | ws25 | 1.0
+-- Julian Schuster | Mathematics I | ws26 | NULL
+-- Lea Braun | Mathematics I | ws26 | 1.3
+-- Leon Wolf | IT Security | ss27 | 1.7
+-- Leon Wolf | Mathematics I | ws26 | 1.3
+-- Lina Neumann | Databases II | ss26 | NULL
+-- Lina Neumann | Linear Algebra | ss27 | NULL
+-- Lina Neumann | Human-Computer Interaction | ws25 | 4.0
+-- Lina Neumann | Cloud Computing | ws26 | 2.7
+-- Luca Haas | Machine Learning | ss26 | 1.0
+-- Luca Haas | Project Management | ss27 | 3.3
+-- Luca Haas | Operating Systems | ws25 | NULL
+-- Luca Haas | Mathematics I | ws26 | 2.0
+-- Luis Wagner | Applied Cryptography | ss26 | NULL
+-- Luis Wagner | Data Visualization | ss27 | NULL
+-- Luis Wagner | Statistics | ws25 | NULL
+-- Luis Wagner | Programming II | ws26 | NULL
+-- Luisa Kraus | Computer Graphics | ws26 | 3.3
+-- Marie Seidel | Databases II | ss26 | 1.7
+-- Marie Seidel | Databases I | ws25 | 1.3
+-- Mia Weber | Databases I | ws25 | NULL
+-- Mila Scholz | Programming I | ss26 | 4.0
+-- Mila Scholz | Data Visualization | ss27 | NULL
+-- Mila Scholz | Distributed Systems | ws25 | 3.0
+-- Mila Scholz | Statistics | ws25 | 2.0
+-- Mila Scholz | Programming II | ws26 | 5.0
+-- Moritz Kaiser | Software Engineering | ws26 | 2.3
+-- Nele Hartmann | Computer Networks | ss26 | NULL
+-- Nele Hartmann | Human-Computer Interaction | ws25 | 3.7
+-- Nele Hartmann | Computer Graphics | ws26 | 1.3
+-- Oskar Lange | Web Development | ss27 | 1.7
+-- Paul Schwarz | Computer Networks | ss26 | 5.0
+-- Paul Schwarz | Human-Computer Interaction | ws25 | 3.3
+-- Paula Winter | Machine Learning | ss26 | 2.3
+-- Paula Winter | IT Security | ss27 | 3.7
+-- Paula Winter | Databases I | ws25 | 1.0
+-- Paula Winter | Operating Systems | ws25 | 2.0
+-- Paula Winter | Mathematics I | ws26 | 3.3
+-- Sara Scholz | Applied Cryptography | ss26 | NULL
+-- Sara Scholz | Software Engineering | ws26 | NULL
+-- Sofia Hofmann | Machine Learning | ss26 | 3.7
+-- Sofia Hofmann | Project Management | ss27 | 2.3
+-- Sofia Hofmann | Operating Systems | ws25 | 3.3
+-- Sofia Hofmann | Mathematics I | ws26 | 1.0
+-- Sofia Hofmann | Software Engineering | ws26 | 2.0
+-- Theo Frank | Databases II | ss26 | 1.3
+-- Theo Frank | Linear Algebra | ss27 | 2.7
+-- Theo Frank | Databases I | ws25 | NULL
+-- Theo Frank | Human-Computer Interaction | ws25 | 3.0
+-- Theo Frank | Cloud Computing | ws26 | 1.7
+-- Tom Roth | Applied Cryptography | ss26 | NULL
+-- Tom Roth | Data Visualization | ss27 | NULL
+-- Tom Roth | Statistics | ws25 | 5.0
+-- Tom Roth | Programming II | ws26 | 3.0
+-- Tom Roth | Software Engineering | ws26 | NULL
+-- Zoe Reuter | Computer Networks | ss26 | 2.7
+-- Zoe Reuter | Linear Algebra | ss27 | 1.3
+-- Zoe Reuter | Human-Computer Interaction | ws25 | 1.7
+-- Zoe Reuter | Cloud Computing | ws26 | 4.0
+
+-- Exercise 06. Join students, enrollments, and lectures. Show student, lecture, semester, room,
+-- and grade. Use both parts of the lecture key.
+-- Return: Student, Lecture, Semester, Room, Grade.
+-- Write your query here.
+
+-- Expected result with the demo data (126 rows)
+-- Student | Lecture | Semester | Room | Grade
+-- Alina Kuhn | Applied Cryptography | ss26 | R128 | NULL
+-- Alina Kuhn | Statistics | ws25 | R111 | 2.7
+-- Alina Kuhn | Software Engineering | ws26 | R143 | 4.0
+-- Anna Becker | Applied Cryptography | ss26 | R128 | NULL
+-- Anton Schmitt | Statistics | ws25 | R111 | 2.3
+-- Ayla Arnold | IT Security | ss27 | R132 | 2.0
+-- Ayla Arnold | Mathematics I | ws26 | R115 | NULL
+-- Ben Krueger | Machine Learning | ss26 | R146 | NULL
+-- Ben Krueger | Operating Systems | ws25 | R129 | 1.7
+-- Ben Krueger | Mathematics I | ws26 | R115 | 3.0
+-- David Simon | Computer Networks | ss26 | R136 | NULL
+-- David Simon | Human-Computer Interaction | ws25 | R121 | 3.7
+-- David Simon | Computer Graphics | ws26 | R107 | 1.3
+-- Elias Klein | Web Development | ss27 | R122 | 5.0
+-- Elias Klein | Computer Graphics | ws26 | R107 | 3.3
+-- Elisa Peter | Distributed Systems | ws25 | R139 | NULL
+-- Ella Fischer | Machine Learning | ss26 | R146 | NULL
+-- Ella Fischer | IT Security | ss27 | R132 | NULL
+-- Ella Fischer | Operating Systems | ws25 | R129 | 1.7
+-- Ella Fischer | Mathematics I | ws26 | R115 | 3.0
+-- Emil Richter | IT Security | ss27 | R132 | 2.7
+-- Emma Braun | Programming I | ss26 | R108 | 1.7
+-- Emma Braun | Web Development | ss27 | R122 | NULL
+-- Emma Braun | Distributed Systems | ws25 | R139 | 5.0
+-- Emma Braun | Computer Graphics | ws26 | R107 | 3.0
+-- Emma Braun | Programming II | ws26 | R125 | 2.0
+-- Erik Lorenz | IT Security | ss27 | R132 | NULL
+-- Erik Lorenz | Databases I | ws25 | R101 | 4.0
+-- Eva Berger | Machine Learning | ss26 | R146 | 3.3
+-- Eva Berger | IT Security | ss27 | R132 | 1.0
+-- Eva Berger | Databases I | ws25 | R101 | 2.0
+-- Eva Berger | Mathematics I | ws26 | R115 | 5.0
+-- Felix Braun | Computer Networks | ss26 | R136 | 3.7
+-- Felix Braun | Linear Algebra | ss27 | R104 | 2.3
+-- Felix Braun | Human-Computer Interaction | ws25 | R121 | 2.7
+-- Felix Braun | Computer Graphics | ws26 | R107 | 4.0
+-- Finn Bauer | Machine Learning | ss26 | R146 | 3.7
+-- Finn Bauer | Project Management | ss27 | R114 | 2.3
+-- Finn Bauer | Operating Systems | ws25 | R129 | 3.3
+-- Finn Bauer | Mathematics I | ws26 | R115 | 1.0
+-- Finn Bauer | Software Engineering | ws26 | R143 | 2.0
+-- Frieda Vogel | Programming I | ss26 | R108 | NULL
+-- Frieda Vogel | Data Visualization | ss27 | R142 | NULL
+-- Frieda Vogel | Statistics | ws25 | R111 | 3.0
+-- Frieda Vogel | Programming II | ws26 | R125 | 1.7
+-- Greta Walter | Computer Networks | ss26 | R136 | 2.0
+-- Greta Walter | Computer Graphics | ws26 | R107 | NULL
+-- Hanna Lang | Applied Cryptography | ss26 | R128 | NULL
+-- Hanna Lang | Statistics | ws25 | R111 | 2.3
+-- Henry Werner | Computer Networks | ss26 | R136 | 2.7
+-- Henry Werner | Linear Algebra | ss27 | R104 | 1.3
+-- Henry Werner | Human-Computer Interaction | ws25 | R121 | 1.7
+-- Henry Werner | Cloud Computing | ws26 | NULL | 4.0
+-- Henry Werner | Computer Graphics | ws26 | R107 | 3.0
+-- Ida Keller | Machine Learning | ss26 | R146 | 3.0
+-- Ida Keller | IT Security | ss27 | R132 | 5.0
+-- Ida Keller | Mathematics I | ws26 | R115 | 4.0
+-- Jakob Beck | Programming I | ss26 | R108 | 4.0
+-- Jakob Beck | Data Visualization | ss27 | R142 | NULL
+-- Jakob Beck | Distributed Systems | ws25 | R139 | 3.0
+-- Jakob Beck | Programming II | ws26 | R125 | 5.0
+-- Jonas Weiss | IT Security | ss27 | R132 | 2.0
+-- Jonas Weiss | Databases I | ws25 | R101 | 3.0
+-- Jonas Weiss | Mathematics I | ws26 | R115 | NULL
+-- Julian Schuster | Machine Learning | ss26 | R146 | 1.3
+-- Julian Schuster | IT Security | ss27 | R132 | 2.7
+-- Julian Schuster | Project Management | ss27 | R114 | 3.7
+-- Julian Schuster | Operating Systems | ws25 | R129 | 1.0
+-- Julian Schuster | Mathematics I | ws26 | R115 | NULL
+-- Lea Braun | Mathematics I | ws26 | R115 | 1.3
+-- Leon Wolf | IT Security | ss27 | R132 | 1.7
+-- Leon Wolf | Mathematics I | ws26 | R115 | 1.3
+-- Lina Neumann | Databases II | ss26 | R118 | NULL
+-- Lina Neumann | Linear Algebra | ss27 | R104 | NULL
+-- Lina Neumann | Human-Computer Interaction | ws25 | R121 | 4.0
+-- Lina Neumann | Cloud Computing | ws26 | NULL | 2.7
+-- Luca Haas | Machine Learning | ss26 | R146 | 1.0
+-- Luca Haas | Project Management | ss27 | R114 | 3.3
+-- Luca Haas | Operating Systems | ws25 | R129 | NULL
+-- Luca Haas | Mathematics I | ws26 | R115 | 2.0
+-- Luis Wagner | Applied Cryptography | ss26 | R128 | NULL
+-- Luis Wagner | Data Visualization | ss27 | R142 | NULL
+-- Luis Wagner | Statistics | ws25 | R111 | NULL
+-- Luis Wagner | Programming II | ws26 | R125 | NULL
+-- Luisa Kraus | Computer Graphics | ws26 | R107 | 3.3
+-- Marie Seidel | Databases II | ss26 | R118 | 1.7
+-- Marie Seidel | Databases I | ws25 | R101 | 1.3
+-- Mia Weber | Databases I | ws25 | R101 | NULL
+-- Mila Scholz | Programming I | ss26 | R108 | 4.0
+-- Mila Scholz | Data Visualization | ss27 | R142 | NULL
+-- Mila Scholz | Distributed Systems | ws25 | R139 | 3.0
+-- Mila Scholz | Statistics | ws25 | R111 | 2.0
+-- Mila Scholz | Programming II | ws26 | R125 | 5.0
+-- Moritz Kaiser | Software Engineering | ws26 | R143 | 2.3
+-- Nele Hartmann | Computer Networks | ss26 | R136 | NULL
+-- Nele Hartmann | Human-Computer Interaction | ws25 | R121 | 3.7
+-- Nele Hartmann | Computer Graphics | ws26 | R107 | 1.3
+-- Oskar Lange | Web Development | ss27 | R122 | 1.7
+-- Paul Schwarz | Computer Networks | ss26 | R136 | 5.0
+-- Paul Schwarz | Human-Computer Interaction | ws25 | R121 | 3.3
+-- Paula Winter | Machine Learning | ss26 | R146 | 2.3
+-- Paula Winter | IT Security | ss27 | R132 | 3.7
+-- Paula Winter | Databases I | ws25 | R101 | 1.0
+-- Paula Winter | Operating Systems | ws25 | R129 | 2.0
+-- Paula Winter | Mathematics I | ws26 | R115 | 3.3
+-- Sara Scholz | Applied Cryptography | ss26 | R128 | NULL
+-- Sara Scholz | Software Engineering | ws26 | R143 | NULL
+-- Sofia Hofmann | Machine Learning | ss26 | R146 | 3.7
+-- Sofia Hofmann | Project Management | ss27 | R114 | 2.3
+-- Sofia Hofmann | Operating Systems | ws25 | R129 | 3.3
+-- Sofia Hofmann | Mathematics I | ws26 | R115 | 1.0
+-- Sofia Hofmann | Software Engineering | ws26 | R143 | 2.0
+-- Theo Frank | Databases II | ss26 | R118 | 1.3
+-- Theo Frank | Linear Algebra | ss27 | R104 | 2.7
+-- Theo Frank | Databases I | ws25 | R101 | NULL
+-- Theo Frank | Human-Computer Interaction | ws25 | R121 | 3.0
+-- Theo Frank | Cloud Computing | ws26 | NULL | 1.7
+-- Tom Roth | Applied Cryptography | ss26 | R128 | NULL
+-- Tom Roth | Data Visualization | ss27 | R142 | NULL
+-- Tom Roth | Statistics | ws25 | R111 | 5.0
+-- Tom Roth | Programming II | ws26 | R125 | 3.0
+-- Tom Roth | Software Engineering | ws26 | R143 | NULL
+-- Zoe Reuter | Computer Networks | ss26 | R136 | 2.7
+-- Zoe Reuter | Linear Algebra | ss27 | R104 | 1.3
+-- Zoe Reuter | Human-Computer Interaction | ws25 | R121 | 1.7
+-- Zoe Reuter | Cloud Computing | ws26 | NULL | 4.0
+
+-- Exercise 07. Join lecturers, lectures, and enrollments. Show each lecturer's name and the
+-- lecture, semester, and grade for every enrollment.
+-- Return: Lecturer, Lecture, Semester, Grade.
+-- Write your query here.
+
+-- Expected result with the demo data (126 rows)
+-- Lecturer | Lecture | Semester | Grade
+-- Hannah Frey | Software Engineering | ws26 | NULL
+-- Hannah Frey | Software Engineering | ws26 | NULL
+-- Hannah Frey | Software Engineering | ws26 | 2.0
+-- Hannah Frey | Software Engineering | ws26 | 2.0
+-- Hannah Frey | Software Engineering | ws26 | 2.3
+-- Hannah Frey | Software Engineering | ws26 | 4.0
+-- Jan Gross | Statistics | ws25 | NULL
+-- Jan Gross | Statistics | ws25 | 2.0
+-- Jan Gross | Statistics | ws25 | 2.3
+-- Jan Gross | Statistics | ws25 | 2.3
+-- Jan Gross | Statistics | ws25 | 2.7
+-- Jan Gross | Statistics | ws25 | 3.0
+-- Jan Gross | Statistics | ws25 | 5.0
+-- Klara Kern | Cloud Computing | ws26 | 1.7
+-- Klara Kern | Cloud Computing | ws26 | 2.7
+-- Klara Kern | Cloud Computing | ws26 | 4.0
+-- Klara Kern | Cloud Computing | ws26 | 4.0
+-- Lara Hahn | Machine Learning | ss26 | NULL
+-- Lara Hahn | Machine Learning | ss26 | NULL
+-- Lara Hahn | Machine Learning | ss26 | 1.0
+-- Lara Hahn | Machine Learning | ss26 | 1.3
+-- Lara Hahn | Machine Learning | ss26 | 2.3
+-- Lara Hahn | Machine Learning | ss26 | 3.0
+-- Lara Hahn | Machine Learning | ss26 | 3.3
+-- Lara Hahn | Machine Learning | ss26 | 3.7
+-- Lara Hahn | Machine Learning | ss26 | 3.7
+-- Leyla Can | Linear Algebra | ss27 | NULL
+-- Leyla Can | Linear Algebra | ss27 | 1.3
+-- Leyla Can | Linear Algebra | ss27 | 1.3
+-- Leyla Can | Linear Algebra | ss27 | 2.3
+-- Leyla Can | Linear Algebra | ss27 | 2.7
+-- Leyla Can | Mathematics I | ws26 | NULL
+-- Leyla Can | Mathematics I | ws26 | NULL
+-- Leyla Can | Mathematics I | ws26 | NULL
+-- Leyla Can | Mathematics I | ws26 | 1.0
+-- Leyla Can | Mathematics I | ws26 | 1.0
+-- Leyla Can | Mathematics I | ws26 | 1.3
+-- Leyla Can | Mathematics I | ws26 | 1.3
+-- Leyla Can | Mathematics I | ws26 | 2.0
+-- Leyla Can | Mathematics I | ws26 | 3.0
+-- Leyla Can | Mathematics I | ws26 | 3.0
+-- Leyla Can | Mathematics I | ws26 | 3.3
+-- Leyla Can | Mathematics I | ws26 | 4.0
+-- Leyla Can | Mathematics I | ws26 | 5.0
+-- Mara Dietz | Distributed Systems | ws25 | NULL
+-- Mara Dietz | Distributed Systems | ws25 | 3.0
+-- Mara Dietz | Distributed Systems | ws25 | 3.0
+-- Mara Dietz | Distributed Systems | ws25 | 5.0
+-- Mara Dietz | Operating Systems | ws25 | NULL
+-- Mara Dietz | Operating Systems | ws25 | 1.0
+-- Mara Dietz | Operating Systems | ws25 | 1.7
+-- Mara Dietz | Operating Systems | ws25 | 1.7
+-- Mara Dietz | Operating Systems | ws25 | 2.0
+-- Mara Dietz | Operating Systems | ws25 | 3.3
+-- Mara Dietz | Operating Systems | ws25 | 3.3
+-- Nina Adler | Databases II | ss26 | NULL
+-- Nina Adler | Databases II | ss26 | 1.3
+-- Nina Adler | Databases II | ss26 | 1.7
+-- Nina Adler | Databases I | ws25 | NULL
+-- Nina Adler | Databases I | ws25 | NULL
+-- Nina Adler | Databases I | ws25 | 1.0
+-- Nina Adler | Databases I | ws25 | 1.3
+-- Nina Adler | Databases I | ws25 | 2.0
+-- Nina Adler | Databases I | ws25 | 3.0
+-- Nina Adler | Databases I | ws25 | 4.0
+-- Peter Jost | Project Management | ss27 | 2.3
+-- Peter Jost | Project Management | ss27 | 2.3
+-- Peter Jost | Project Management | ss27 | 3.3
+-- Peter Jost | Project Management | ss27 | 3.7
+-- Samira Ilhan | Human-Computer Interaction | ws25 | 1.7
+-- Samira Ilhan | Human-Computer Interaction | ws25 | 1.7
+-- Samira Ilhan | Human-Computer Interaction | ws25 | 2.7
+-- Samira Ilhan | Human-Computer Interaction | ws25 | 3.0
+-- Samira Ilhan | Human-Computer Interaction | ws25 | 3.3
+-- Samira Ilhan | Human-Computer Interaction | ws25 | 3.7
+-- Samira Ilhan | Human-Computer Interaction | ws25 | 3.7
+-- Samira Ilhan | Human-Computer Interaction | ws25 | 4.0
+-- Samira Ilhan | Computer Graphics | ws26 | NULL
+-- Samira Ilhan | Computer Graphics | ws26 | 1.3
+-- Samira Ilhan | Computer Graphics | ws26 | 1.3
+-- Samira Ilhan | Computer Graphics | ws26 | 3.0
+-- Samira Ilhan | Computer Graphics | ws26 | 3.0
+-- Samira Ilhan | Computer Graphics | ws26 | 3.3
+-- Samira Ilhan | Computer Graphics | ws26 | 3.3
+-- Samira Ilhan | Computer Graphics | ws26 | 4.0
+-- Sven Lenz | Data Visualization | ss27 | NULL
+-- Sven Lenz | Data Visualization | ss27 | NULL
+-- Sven Lenz | Data Visualization | ss27 | NULL
+-- Sven Lenz | Data Visualization | ss27 | NULL
+-- Sven Lenz | Data Visualization | ss27 | NULL
+-- Tobias Baum | Programming I | ss26 | NULL
+-- Tobias Baum | Programming I | ss26 | 1.7
+-- Tobias Baum | Programming I | ss26 | 4.0
+-- Tobias Baum | Programming I | ss26 | 4.0
+-- Tobias Baum | Web Development | ss27 | NULL
+-- Tobias Baum | Web Development | ss27 | 1.7
+-- Tobias Baum | Web Development | ss27 | 5.0
+-- Tobias Baum | Programming II | ws26 | NULL
+-- Tobias Baum | Programming II | ws26 | 1.7
+-- Tobias Baum | Programming II | ws26 | 2.0
+-- Tobias Baum | Programming II | ws26 | 3.0
+-- Tobias Baum | Programming II | ws26 | 5.0
+-- Tobias Baum | Programming II | ws26 | 5.0
+-- Viktor Engel | Applied Cryptography | ss26 | NULL
+-- Viktor Engel | Applied Cryptography | ss26 | NULL
+-- Viktor Engel | Applied Cryptography | ss26 | NULL
+-- Viktor Engel | Applied Cryptography | ss26 | NULL
+-- Viktor Engel | Applied Cryptography | ss26 | NULL
+-- Viktor Engel | Applied Cryptography | ss26 | NULL
+-- Viktor Engel | Computer Networks | ss26 | NULL
+-- Viktor Engel | Computer Networks | ss26 | NULL
+-- Viktor Engel | Computer Networks | ss26 | 2.0
+-- Viktor Engel | Computer Networks | ss26 | 2.7
+-- Viktor Engel | Computer Networks | ss26 | 2.7
+-- Viktor Engel | Computer Networks | ss26 | 3.7
+-- Viktor Engel | Computer Networks | ss26 | 5.0
+-- Viktor Engel | IT Security | ss27 | NULL
+-- Viktor Engel | IT Security | ss27 | NULL
+-- Viktor Engel | IT Security | ss27 | 1.0
+-- Viktor Engel | IT Security | ss27 | 1.7
+-- Viktor Engel | IT Security | ss27 | 2.0
+-- Viktor Engel | IT Security | ss27 | 2.0
+-- Viktor Engel | IT Security | ss27 | 2.7
+-- Viktor Engel | IT Security | ss27 | 2.7
+-- Viktor Engel | IT Security | ss27 | 3.7
+-- Viktor Engel | IT Security | ss27 | 5.0
+
+-- Exercise 08. Self-join lectures to find pairs of different lectures taught by the same lecturer.
+-- Show each pair once, with both semester codes.
+-- Return: Lecturer, Lecture A, Lecture B, Semester A, Semester B.
+-- Write your query here.
+
+-- Expected result with the demo data (10 rows)
+-- Lecturer | Lecture A | Lecture B | Semester A | Semester B
+-- Leyla Can | Linear Algebra | Mathematics I | ss27 | ws26
+-- Mara Dietz | Distributed Systems | Operating Systems | ws25 | ws25
+-- Nina Adler | Databases I | Databases II | ws25 | ss26
+-- Samira Ilhan | Computer Graphics | Human-Computer Interaction | ws26 | ws25
+-- Tobias Baum | Programming I | Programming II | ss26 | ws26
+-- Tobias Baum | Programming I | Web Development | ss26 | ss27
+-- Tobias Baum | Programming II | Web Development | ws26 | ss27
+-- Viktor Engel | Applied Cryptography | Computer Networks | ss26 | ss26
+-- Viktor Engel | Applied Cryptography | IT Security | ss26 | ss27
+-- Viktor Engel | Computer Networks | IT Security | ss26 | ss27
+

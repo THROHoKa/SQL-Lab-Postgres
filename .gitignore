@@ -1,0 +1,6 @@
+.env
+.env.*
+!.env.example
+compose.override.yml
+compose.override.yaml
+node_modules/

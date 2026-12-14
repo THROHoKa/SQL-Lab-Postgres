@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Application Programming and JPA · Databases</title>
+<link rel="stylesheet" href="../theme.css">
+<script src="../player.js" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <symbol id="list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1m-1 6h1m-1 6h1"/></symbol>
+  <symbol id="screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+  <symbol id="pages" viewBox="0 0 24 24"><path d="M12 6c-3-3-6-3-10-2v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-4-1-7-1-10 2v15"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></symbol>
+  <symbol id="collapse" viewBox="0 0 24 24"><path d="M3 9h6V3m12 6h-6V3M9 21v-6H3m12 6v-6h6"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+</svg>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="identity">
+      <button type="button" class="button icon-button index-toggle" id="index-toggle" aria-label="Folienübersicht" aria-controls="sidebar" aria-expanded="false"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#list"/></svg></button>
+      <span class="mark" aria-hidden="true"></span>
+      <div><div class="course">Databases</div><h1>Application Programming and JPA</h1></div>
+    </div>
+    <div class="top-actions">
+      <div class="modes" role="group" aria-label="Ansicht">
+        <button type="button" class="mode" id="present-mode" aria-pressed="true"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#screen"/></svg><span>Vortrag</span></button>
+        <button type="button" class="mode" id="read-mode" aria-pressed="false"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#pages"/></svg><span>Skript</span></button>
+      </div>
+      <button type="button" class="button icon-button" id="fullscreen" title="Vollbild (F)" aria-label="Vollbild"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#expand"/></svg></button>
+    </div>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar" id="sidebar" aria-labelledby="index-title">
+      <div class="index-head">
+        <h2 id="index-title">Folienübersicht</h2>
+        <label class="sr-only" for="search">Folien durchsuchen</label>
+        <input id="search" class="search" type="search" placeholder="Folien durchsuchen …" autocomplete="off">
+      </div>
+      <nav class="index" id="index" aria-label="Folien"></nav>
+      <p class="empty" id="empty" role="status" hidden>Keine passenden Folien.</p>
+    </aside>
+    <button class="shade" type="button" id="shade" aria-label="Folienübersicht schließen"></button>
+    <main class="main">
+      <div class="player" id="player">
+        <div class="viewport" id="viewport"><div class="frame" id="frame" role="region" aria-label="Aktuelle Folie"></div></div>
+        <footer class="controls">
+          <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+          <div id="caption" class="caption" lang="en" aria-hidden="true"></div>
+          <div class="arrows">
+            <button type="button" class="button icon-button" id="previous" title="Zurück (←)" aria-label="Vorherige Folie"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#left"/></svg></button>
+            <span class="counter" id="counter" aria-hidden="true"></span>
+            <button type="button" class="button icon-button next" id="next" title="Weiter (→)" aria-label="Nächste Folie"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#right"/></svg></button>
+            <button type="button" class="button icon-button exit-fullscreen" id="exit-fullscreen" title="Vollbild beenden (Esc)" aria-label="Vollbild beenden"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#collapse"/></svg></button>
+          </div>
+          <span class="sr-only" id="announcement" role="status"></span>
+        </footer>
+      </div>
+      <section id="reader" class="reader" aria-label="Folienskript" hidden>
+        <div class="reader-inner" id="reader-inner">
+          <div class="reader-actions"><button type="button" class="button" id="print">Skript drucken</button></div>
+        </div>
+      </section>
+      <noscript><p>Aktiviere JavaScript, um die Folien zu öffnen.</p></noscript>
+    </main>
+  </div>
+</div>
+<template data-slide lang="en" data-title="Application Programming and JPA" data-group="JDBC and object persistence" data-source-slide="1">
+<div class="slide-cover">
+<div class="slide-cover__brand"><img src="../assets/th-rosenheim.svg" width="152" height="48" alt="Technische Hochschule Rosenheim" lang="de"></div>
+<div class="slide-cover__panel"><p class="slide-cover__course">Databases · Chapter 9</p><h2>Application Programming and JPA</h2><p class="slide-cover__author">Kai Höfig</p></div>
+</div>
+</template>
+<template data-slide lang="en" data-title="Further reading" data-group="JDBC and object persistence" data-source-slide="2">
+<article class="slide-content ra-slide lecture-slide ap-slide"><h2>Further reading</h2><div class="ra-stack"><div class="ap-books"><figure><img src="images/fowler.png" alt=""><figcaption><b>Patterns of Enterprise Application Architecture</b><br>Martin Fowler</figcaption></figure><figure><img src="images/pro-jpa.jpeg" alt=""><figcaption><b>Pro JPA 2 · Second Edition</b><br>Mike Keith and Merrick Schincariol</figcaption></figure><figure><img src="images/inden.jpg" alt=""><figcaption><b>Persistenzlösungen und REST-Services</b><br>Michael Inden</figcaption></figure></div>
+<aside class="ra-note">The original reading list points to the library catalogue for ebook access to Fowler and Pro JPA 2.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Client and server in a database application" data-group="JDBC and object persistence" data-source-slide="3">
+<article class="slide-content ra-slide lecture-slide ap-slide"><h2>Client and server in a database application</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>One database interaction</caption><thead><tr><th scope="col">Step</th><th scope="col">Direction</th><th scope="col">Action</th></tr></thead><tbody><tr><td>1</td><td>Java application → SQL Server</td><td>Send a prepared statement and its parameter values.</td></tr><tr><td>2</td><td>SQL Server</td><td>Plan the query, read data and produce rows.</td></tr><tr><td>3</td><td>SQL Server → Java application</td><td>Return results or report an error.</td></tr></tbody></table></div>
+<aside class="ra-note">PostgreSQL is the database server. In earlier chapters the SQL tool was the client. A Java application can take the client role.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · Use a PostgreSQL JDBC driver and a jdbc:postgresql: URL instead of the SQL Server driver and jdbc:sqlserver: URL.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Goal: Store an object and load it again" data-group="JDBC and object persistence" data-source-slide="4">
+<article class="slide-content ra-slide lecture-slide ap-slide lecture-compact"><h2>Goal: Store an object and load it again</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><pre class="ra-code" data-non-sql><code>public class Car {
+    private String manufacturer;
+    private String name;
+    private int price;
+
+    public Car(String manufacturer, String name) {
+        this.manufacturer = manufacturer;
+        this.name = name;
+    }
+
+    public void setPrice(int price) {
+        this.price = price;
+    }
+}</code></pre>
+<section class="ra-card"><h3>Object–relational mismatch</h3><p>Java objects have fields, identity and references. A relational database stores rows, primary keys and foreign keys.</p>
+<p>Persistence maps between the models so an application can store and reconstruct the data.</p></section></div></div></article>
+</template>
+<template data-slide lang="en" data-title="JDBC and persistence" data-group="JDBC and object persistence" data-source-slide="5">
+<article class="slide-content ra-slide lecture-slide ap-slide"><h2>JDBC and persistence</h2><div class="ra-stack"><div class="ra-route"><span>Java application</span> <b aria-hidden="true">→</b> <span>JDBC API</span> <b aria-hidden="true">→</b> <span>Database driver</span> <b aria-hidden="true">→</b> <span>Database server</span></div>
+<div class="ra-layout ra-layout--two"><section class="ra-card"><h3>JDBC</h3><p>The Java API provides a common interface. Install a JDBC driver for the selected database and send SQL through it.</p></section>
+<section class="ra-card"><h3>Manual mapping</h3><p>Application code binds parameters, reads columns and creates objects. A persistence framework can take over recurring mapping work.</p></section></div></div></article>
+</template>
+<template data-slide lang="en" data-title="The java.sql package" data-group="JDBC and object persistence" data-source-slide="6">
+<article class="slide-content ra-slide lecture-slide ap-slide lecture-compact"><h2>The java.sql package</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Main JDBC types</caption><thead><tr><th scope="col">Type</th><th scope="col">Role</th></tr></thead><tbody><tr><td>DriverManager</td><td>Open a connection using an appropriate installed driver.</td></tr><tr><td>Connection</td><td>Represent a connection and control its transactions.</td></tr><tr><td>Statement / PreparedStatement</td><td>Execute SQL. Bind values with PreparedStatement.</td></tr><tr><td>ResultSet</td><td>Read rows and retrieve their columns.</td></tr></tbody></table></div>
+<pre class="ra-code" data-non-sql><code>try (Connection db = DriverManager.getConnection(url, user, password);
+     PreparedStatement add = db.prepareStatement(&quot;<span data-sql>INSERT INTO Person(name) VALUES (?)</span>&quot;)) {
+    add.setString(1, &quot;Maria&quot;);
+    add.executeUpdate();
+}</code></pre>
+<aside class="ra-note">Modern JDBC drivers can register automatically when available on the classpath.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Read rows with ResultSet" data-group="JDBC and object persistence" data-source-slide="7">
+<article class="slide-content ra-slide lecture-slide ap-slide"><h2>Read rows with ResultSet</h2><div class="ra-stack"><pre class="ra-code" data-non-sql><code>try (PreparedStatement query = db.prepareStatement(&quot;<span data-sql>SELECT name FROM Person</span>&quot;);
+     ResultSet rows = query.executeQuery()) {
+    while (rows.next()) {
+        System.out.println(rows.getString(&quot;name&quot;));
+    }
+}</code></pre>
+<div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Navigate</h3><p>next() advances one row. first() requires a scrollable result set.</p></section>
+<section class="ra-card"><h3>Read and release</h3><p>Get a column by name or by its 1-based position. Closing the result set releases its resources.</p></section></div></div></article>
+</template>
+<template data-slide lang="en" data-title="Live coding: Persist a car with JDBC" data-group="JDBC and object persistence" data-source-slide="8">
+<article class="slide-content ra-slide lecture-slide ap-slide"><h2>Live coding: Persist a car with JDBC</h2><div class="ra-stack"><ol><li>Connect to the database and create or select the car table.</li><li>Map manufacturer, name and price to columns. How will you read private fields without getters?</li><li>Build a Car from a returned row. Which constructor or setters do you need?</li><li>Decide how to retrieve the generated unique ID. List the stored cars.</li></ol>
+<aside class="ra-note">Keep the row-to-object mapping in one place so insertion and retrieval agree on the fields.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Embedded SQL in Java" data-group="JDBC and object persistence" data-source-slide="9">
+<article class="slide-content ra-slide lecture-slide ap-slide lecture-compact"><h2>Embedded SQL in Java</h2><div class="ra-stack"><p>SQLJ is a historical way to embed SQL statements and bind host variables. A translator processes the #sql notation before ordinary Java compilation.</p>
+<pre class="ra-code" data-non-sql><code>String name;
+String growingArea = &quot;Toscana&quot;;
+String region = &quot;Italy&quot;;
+
+#sql { <span data-sql>SELECT vineyard INTO :name
+       FROM producer WHERE growing_area = :growingArea AND region = :region</span> };
+#sql iter = { <span data-sql>SELECT name, colour, vintage FROM wines</span> };
+while (iter.next()) {
+    System.out.println(iter.name() + &quot;: &quot; + iter.colour() + &quot; &quot; + iter.vintage());
+}</code></pre>
+<aside class="ra-note">The iterator declaration is omitted in this excerpt. Bound JDBC statements are the direct API alternative.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Java Persistence API · now Jakarta Persistence" data-group="Jakarta Persistence" data-source-slide="10">
+<article class="slide-content ra-slide lecture-slide ap-slide"><h2>Java Persistence API · now Jakarta Persistence</h2><div class="ra-stack"><p>JPA maps Java entities, collections and relationships to a relational schema. The provider converts entity operations and queries into database work.</p>
+<div class="ra-layout ra-layout--three"><section class="ra-card"><h3>1 · Mapping</h3><p>Annotate entity classes, persistent fields and relationships.</p></section>
+<section class="ra-card"><h3>2 · Configuration</h3><p>Define a persistence unit, its connection and schema-generation settings.</p></section>
+<section class="ra-card"><h3>3 · EntityManager</h3><p>Manage loaded entities and synchronize changes within transactions.</p></section></div></div></article>
+</template>
+<template data-slide lang="en" data-title="Live coding sequence" data-group="Jakarta Persistence" data-source-slide="11">
+<article class="slide-content ra-slide lecture-slide ap-slide"><h2>Live coding sequence</h2><div class="ra-stack"><div class="ra-route"><span>One annotated Car</span> <b aria-hidden="true">→</b> <span>Save and load</span> <b aria-hidden="true">→</b> <span>Add Ship and Container relationships</span></div>
+<aside class="ra-note">Start with a single entity. Then reuse the same mapping and transaction ideas when the model includes relationships.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Example: Annotate the Car entity" data-group="Jakarta Persistence" data-source-slide="12">
+<article class="slide-content ra-slide lecture-slide ap-slide lecture-compact"><h2>Example: Annotate the Car entity</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><pre class="ra-code" data-non-sql><code>import jakarta.persistence.*;
+
+@Entity
+@Table(name = &quot;car&quot;)
+public class Car {
+    @Id @GeneratedValue
+    private Long id;
+    @Column(nullable = false)
+    private String manufacturer;
+    private String name;
+    private int price;
+
+    protected Car() {}
+    public Car(String manufacturer, String name) {
+        this.manufacturer = manufacturer;
+        this.name = name;
+    }
+
+    public Long getId() { return id; }
+}</code></pre>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Mapping annotations</caption><thead><tr><th scope="col">Annotation</th><th scope="col">Use</th></tr></thead><tbody><tr><td>@Entity</td><td>Mark a managed entity type.</td></tr><tr><td>@Table</td><td>Set the table name.</td></tr><tr><td>@Id</td><td>Identify the primary key.</td></tr><tr><td>@GeneratedValue</td><td>Request an identifier generator.</td></tr><tr><td>@Column</td><td>Configure the mapped column.</td></tr></tbody></table></div></div>
+<aside class="ra-note">The provider can use the protected no-argument constructor and map the fields directly.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Annotations for relationships" data-group="Jakarta Persistence" data-source-slide="13">
+<article class="slide-content ra-slide lecture-slide ap-slide"><h2>Annotations for relationships</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Multiplicity and mapping</caption><thead><tr><th scope="col">Annotation</th><th scope="col">Example</th><th scope="col">Typical mapping</th></tr></thead><tbody><tr><td>@ManyToOne</td><td>Container → Ship</td><td>Foreign key on Container</td></tr><tr><td>@OneToMany</td><td>Ship → containers</td><td>Collection, often inverse via mappedBy</td></tr><tr><td>@OneToOne</td><td>Animal → certificate</td><td>Unique foreign key or shared primary key</td></tr><tr><td>@ManyToMany</td><td>Student ↔ Lecture</td><td>Join table</td></tr></tbody></table></div>
+<aside class="ra-note">When a many-to-many link has attributes of its own, such as a grade, model the link as an entity.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Live coding: Ships and containers" data-group="Jakarta Persistence" data-source-slide="14">
+<article class="slide-content ra-slide lecture-slide ap-slide"><h2>Live coding: Ships and containers</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Container owns the foreign key</h3><pre class="ra-code" data-non-sql><code>@ManyToOne
+@JoinColumn(name = &quot;ship_id&quot;)
+private Ship ship;</code></pre></section>
+<section class="ra-card"><h3>Ship exposes the inverse collection</h3><pre class="ra-code" data-non-sql><code>@OneToMany(mappedBy = &quot;ship&quot;)
+private List&lt;Container&gt; containers = new ArrayList&lt;&gt;();</code></pre></section></div>
+<aside class="ra-note">Keep both object references consistent when moving a container to a different ship. Start with annotations on the existing classes.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Configure a persistence unit" data-group="Jakarta Persistence" data-source-slide="15">
+<article class="slide-content dialect-compact ra-slide lecture-slide ap-slide lecture-compact"><h2>Configure a persistence unit</h2><div class="ra-stack"><p>In Java SE, META-INF/persistence.xml declares the unit. Supply the JDBC connection settings through deployment configuration or factory properties.</p>
+<pre class="ra-code" data-non-sql><code>&lt;persistence xmlns=&quot;https://jakarta.ee/xml/ns/persistence&quot; version=&quot;3.2&quot;&gt;
+  &lt;persistence-unit name=&quot;WineManagement&quot; transaction-type=&quot;RESOURCE_LOCAL&quot;&gt;
+    &lt;class&gt;example.Wine&lt;/class&gt;
+    &lt;class&gt;example.Producer&lt;/class&gt;
+    &lt;properties&gt;
+      &lt;!-- Set jakarta.persistence.jdbc.url to the PostgreSQL database URL. --&gt;
+      &lt;property name=&quot;jakarta.persistence.schema-generation.database.action&quot;
+                value=&quot;none&quot;/&gt;
+    &lt;/properties&gt;
+  &lt;/persistence-unit&gt;
+&lt;/persistence&gt;</code></pre>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Schema actions</caption><thead><tr><th scope="col">Value</th><th scope="col">Effect</th></tr></thead><tbody><tr><td>none</td><td>Leave the schema unchanged.</td></tr><tr><td>create</td><td>Generate the mapped schema.</td></tr><tr><td>drop-and-create</td><td>Drop and recreate mapped structures.</td></tr><tr><td>drop</td><td>Drop mapped structures.</td></tr></tbody></table></div></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · For PostgreSQL, supply the PostgreSQL JDBC URL and driver to the persistence provider.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Open an EntityManager" data-group="Jakarta Persistence" data-source-slide="16">
+<article class="slide-content ra-slide lecture-slide ap-slide lecture-compact"><h2>Open an EntityManager</h2><div class="ra-stack"><pre class="ra-code" data-non-sql><code>EntityManagerFactory factory = Persistence.createEntityManagerFactory(&quot;WineManagement&quot;);
+try {
+    EntityManager em = factory.createEntityManager();
+    try {
+        // Call repository or service code with em.
+    } finally {
+        em.close();
+    }
+} finally {
+    factory.close();
+}</code></pre>
+<aside class="ra-note">Reuse the factory across application work. An EntityManager manages entities in its own persistence context.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Save a new object with persist" data-group="Jakarta Persistence" data-source-slide="17">
+<article class="slide-content ra-slide lecture-slide ap-slide lecture-compact"><h2>Save a new object with persist</h2><div class="ra-stack"><pre class="ra-code" data-non-sql><code>EntityTransaction tx = em.getTransaction();
+tx.begin();
+try {
+    Car car = new Car(&quot;BMW&quot;, &quot;1 series&quot;);
+    em.persist(car);
+    tx.commit();
+} catch (RuntimeException error) {
+    if (tx.isActive()) tx.rollback();
+    throw error;
+}</code></pre>
+<aside class="ra-note">This example uses a persistence unit that includes Car. The entity becomes managed when persist is called. The provider writes its state when the context is flushed.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Reconstruct an object from stored data" data-group="Jakarta Persistence" data-source-slide="18">
+<article class="slide-content ra-slide lecture-slide ap-slide"><h2>Reconstruct an object from stored data</h2><div class="ra-stack"><div class="ra-route"><span>Primary key</span> <b aria-hidden="true">→</b> <span>EntityManager.find</span> <b aria-hidden="true">→</b> <span>Managed Car</span></div>
+<pre class="ra-code" data-non-sql><code>long id = 42L;
+Car car = em.find(Car.class, id);
+if (car != null) {
+    System.out.println(&quot;Loaded car &quot; + car.getId());
+}</code></pre>
+<aside class="ra-note">The provider maps stored values back to the entity. find may return an instance already present in the persistence context.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Query entities in JPA" data-group="Jakarta Persistence" data-source-slide="19">
+<article class="slide-content ra-slide lecture-slide ap-slide lecture-compact"><h2>Query entities in JPA</h2><div class="ra-stack"><pre class="ra-code" data-non-sql><code>TypedQuery&lt;Wine&gt; q = em.createQuery(
+    &quot;<span data-sql>select w from Wine w where w.vintage &gt; :aVintage</span>&quot;, Wine.class);
+q.setParameter(&quot;aVintage&quot;, 2000);
+List&lt;Wine&gt; newerThan2000 = q.getResultList();
+for (Wine wine : newerThan2000) {
+    System.out.println(wine);
+}</code></pre>
+<div class="ra-layout ra-layout--two"><section class="ra-card"><h3>JPQL</h3><p>Use entity names and entity attributes.</p></section>
+<section class="ra-card"><h3>Other query APIs</h3><p>Use Criteria to build a typed query in Java. Use native SQL when database-specific SQL is needed.</p></section></div></div></article>
+</template>
+<template data-slide lang="en" data-title="Find a known entity by its identifier" data-group="Jakarta Persistence" data-source-slide="20">
+<article class="slide-content ra-slide lecture-slide ap-slide"><h2>Find a known entity by its identifier</h2><div class="ra-stack"><pre class="ra-code" data-non-sql><code>Wine wine = em.find(Wine.class, 4713);
+if (wine == null) {
+    System.out.println(&quot;No wine with that ID&quot;);
+} else {
+    System.out.println(&quot;Found: &quot; + wine);
+}</code></pre>
+<aside class="ra-note">find uses the mapped primary key. Use a JPQL, Criteria or native query to look up other attributes.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Delete a managed entity" data-group="Jakarta Persistence" data-source-slide="21">
+<article class="slide-content ra-slide lecture-slide ap-slide lecture-compact"><h2>Delete a managed entity</h2><div class="ra-stack"><pre class="ra-code" data-non-sql><code>EntityTransaction tx = em.getTransaction();
+tx.begin();
+try {
+    Wine wine = em.find(Wine.class, 4713);
+    if (wine != null) em.remove(wine);
+    tx.commit();
+} catch (RuntimeException error) {
+    if (tx.isActive()) tx.rollback();
+    throw error;
+}</code></pre>
+<aside class="ra-note">remove schedules deletion of a managed entity. detach takes a managed object out of the context without scheduling a database delete.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Create, modify and delete in a transaction" data-group="Jakarta Persistence" data-source-slide="22">
+<article class="slide-content ra-slide lecture-slide ap-slide lecture-compact"><h2>Create, modify and delete in a transaction</h2><div class="ra-stack"><pre class="ra-code" data-non-sql><code>EntityTransaction tx = em.getTransaction();
+tx.begin();
+try {
+    Producer producer = em.find(Producer.class, &quot;Müller&quot;);
+    if (producer == null) throw new IllegalStateException(&quot;Producer missing&quot;);
+
+    Wine newWine = new Wine(4714, &quot;Dom Perinjong&quot;, WineColour.ROSE, 2013, producer);
+    em.persist(newWine);
+    Wine previous = em.find(Wine.class, 4713);
+    if (previous != null) em.remove(previous);
+    tx.commit();
+} catch (RuntimeException error) {
+    if (tx.isActive()) tx.rollback();
+    throw error;
+}</code></pre>
+<aside class="ra-note">Changes to managed entities are synchronized on flush. New and removed entities are handled through lifecycle operations or their configured cascades.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Example: Students, lectures and professors" data-group="Relationships and inheritance" data-source-slide="23">
+<article class="slide-content ra-slide lecture-slide ap-slide"><h2>Example: Students, lectures and professors</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Design the entities</caption><thead><tr><th scope="col">Entity</th><th scope="col">Identity</th><th scope="col">Other data</th></tr></thead><tbody><tr><td>Student</td><td>Matriculation number</td><td>Name, birthday</td></tr><tr><td>Lecture</td><td>Name and semester</td><td>Room, professor</td></tr><tr><td>Professor</td><td>Name in this example</td><td>Office, telephone</td></tr><tr><td>Participation</td><td>Student and lecture</td><td>Grade</td></tr></tbody></table></div>
+<aside class="ra-note">Participation represents a many-to-many association with data of its own. Each lecture has one professor.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Map the student and lecture relationships" data-group="Relationships and inheritance" data-source-slide="24">
+<article class="slide-content ra-slide lecture-slide ap-slide lecture-compact"><h2>Map the student and lecture relationships</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Student and Participation</h3><pre class="ra-code" data-non-sql><code>// Student
+@OneToMany(mappedBy = &quot;student&quot;)
+private List&lt;Participation&gt; lectures = new ArrayList&lt;&gt;();
+
+// Participation
+@EmbeddedId
+private ParticipationId id;
+@ManyToOne @MapsId(&quot;studentId&quot;)
+private Student student;
+@ManyToOne @MapsId(&quot;lectureId&quot;)
+private Lecture lecture;
+private BigDecimal grade;</code></pre></section>
+<section class="ra-card"><h3>Lecture and Professor</h3><pre class="ra-code" data-non-sql><code>// Lecture
+@EmbeddedId
+private LectureId id;
+
+@ManyToOne(optional = false)
+@JoinColumn(name = &quot;lecturer&quot;, nullable = false)
+private Professor professor;</code></pre></section></div>
+<aside class="ra-note">Participation uses an embedded key with studentId and lectureId. JoinColumn specifies the foreign key column name when the default is unsuitable.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Map inheritance to relational tables" data-group="Relationships and inheritance" data-source-slide="25">
+<article class="slide-content ra-slide lecture-slide ap-slide lecture-compact"><h2>Map inheritance to relational tables</h2><div class="ra-stack"><p>Person is abstract. Employee adds salary and start date. Customer adds turnover.</p>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>JPA inheritance strategies</caption><thead><tr><th scope="col">Strategy</th><th scope="col">Resulting schema</th></tr></thead><tbody><tr><td>SINGLE_TABLE (default)</td><td>Person stores the common and subtype columns with a discriminator.</td></tr><tr><td>TABLE_PER_CLASS</td><td>Employee and Customer each store inherited and subtype columns.</td></tr><tr><td>JOINED</td><td>Person stores common fields. Each subtype table has a primary key that references Person.</td></tr></tbody></table></div>
+<pre class="ra-code" data-non-sql><code>@Entity
+@Inheritance(strategy = InheritanceType.JOINED)
+public abstract class Person {
+    @Id private Long id;
+    private String name;
+}</code></pre>
+<aside class="ra-note">Choose the strategy on the root entity. TABLE_PER_CLASS support is optional for Jakarta Persistence providers.</aside></div></article>
+</template>
+</body>
+</html>

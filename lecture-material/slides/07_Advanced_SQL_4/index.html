@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced SQL · Part 4 · Databases</title>
+<link rel="stylesheet" href="../theme.css">
+<script src="../player.js" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <symbol id="list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1m-1 6h1m-1 6h1"/></symbol>
+  <symbol id="screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+  <symbol id="pages" viewBox="0 0 24 24"><path d="M12 6c-3-3-6-3-10-2v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-4-1-7-1-10 2v15"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></symbol>
+  <symbol id="collapse" viewBox="0 0 24 24"><path d="M3 9h6V3m12 6h-6V3M9 21v-6H3m12 6v-6h6"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+</svg>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="identity">
+      <button type="button" class="button icon-button index-toggle" id="index-toggle" aria-label="Folienübersicht" aria-controls="sidebar" aria-expanded="false"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#list"/></svg></button>
+      <span class="mark" aria-hidden="true"></span>
+      <div><div class="course">Databases</div><h1>Advanced SQL · Part 4</h1></div>
+    </div>
+    <div class="top-actions">
+      <div class="modes" role="group" aria-label="Ansicht">
+        <button type="button" class="mode" id="present-mode" aria-pressed="true"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#screen"/></svg><span>Vortrag</span></button>
+        <button type="button" class="mode" id="read-mode" aria-pressed="false"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#pages"/></svg><span>Skript</span></button>
+      </div>
+      <button type="button" class="button icon-button" id="fullscreen" title="Vollbild (F)" aria-label="Vollbild"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#expand"/></svg></button>
+    </div>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar" id="sidebar" aria-labelledby="index-title">
+      <div class="index-head">
+        <h2 id="index-title">Folienübersicht</h2>
+        <label class="sr-only" for="search">Folien durchsuchen</label>
+        <input id="search" class="search" type="search" placeholder="Folien durchsuchen …" autocomplete="off">
+      </div>
+      <nav class="index" id="index" aria-label="Folien"></nav>
+      <p class="empty" id="empty" role="status" hidden>Keine passenden Folien.</p>
+    </aside>
+    <button class="shade" type="button" id="shade" aria-label="Folienübersicht schließen"></button>
+    <main class="main">
+      <div class="player" id="player">
+        <div class="viewport" id="viewport"><div class="frame" id="frame" role="region" aria-label="Aktuelle Folie"></div></div>
+        <footer class="controls">
+          <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+          <div id="caption" class="caption" lang="en" aria-hidden="true"></div>
+          <div class="arrows">
+            <button type="button" class="button icon-button" id="previous" title="Zurück (←)" aria-label="Vorherige Folie"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#left"/></svg></button>
+            <span class="counter" id="counter" aria-hidden="true"></span>
+            <button type="button" class="button icon-button next" id="next" title="Weiter (→)" aria-label="Nächste Folie"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#right"/></svg></button>
+            <button type="button" class="button icon-button exit-fullscreen" id="exit-fullscreen" title="Vollbild beenden (Esc)" aria-label="Vollbild beenden"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#collapse"/></svg></button>
+          </div>
+          <span class="sr-only" id="announcement" role="status"></span>
+        </footer>
+      </div>
+      <section id="reader" class="reader" aria-label="Folienskript" hidden>
+        <div class="reader-inner" id="reader-inner">
+          <div class="reader-actions"><button type="button" class="button" id="print">Skript drucken</button></div>
+        </div>
+      </section>
+      <noscript><p>Aktiviere JavaScript, um die Folien zu öffnen.</p></noscript>
+    </main>
+  </div>
+</div>
+<template data-slide lang="en" data-title="Advanced SQL · Part 4" data-group="Views" data-source-slide="1">
+<div class="slide-cover">
+<div class="slide-cover__brand"><img src="../assets/th-rosenheim.svg" width="152" height="48" alt="Technische Hochschule Rosenheim" lang="de"></div>
+<div class="slide-cover__panel"><p class="slide-cover__course">Databases · Chapter 7</p><h2>Advanced SQL · Part 4</h2><p class="slide-cover__author">Views and access control<br>Kai Höfig</p></div>
+</div>
+</template>
+<template data-slide lang="en" data-title="Views as an external schema" data-group="Views" data-source-slide="2">
+<article class="slide-content ra-slide lecture-slide as4-slide"><h2>Views as an external schema</h2><div class="ra-stack"><p>A view is a named query over base tables or other views. Clients can query its columns as a relation.</p>
+<div class="ra-route"><span>Base tables</span> <b aria-hidden="true">→</b> <span>View definition</span> <b aria-hidden="true">→</b> <span>Client queries</span></div>
+<div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Convenience</h3><p>Package a join or filter behind a stable name.</p></section>
+<section class="ra-card"><h3>Logical data independence</h3><p>Keep the client interface stable when underlying structures change. Permissions and triggers can govern what the interface exposes and accepts.</p></section></div></div></article>
+</template>
+<template data-slide lang="en" data-title="Example: A view of staff and managers" data-group="Views" data-source-slide="3">
+<article class="slide-content ra-slide lecture-slide as4-slide"><h2>Example: A view of staff and managers</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE VIEW v_staffs AS
+SELECT e.first_name, e.last_name,
+       m.first_name || ' ' || m.last_name AS manager,
+       s.store_name
+FROM staffs AS e
+JOIN staffs AS m ON e.manager_id = m.staff_id
+JOIN stores AS s ON e.store_id = s.store_id;</code></pre>
+<pre class="ra-code"><code>SELECT * FROM v_staffs;</code></pre>
+<aside class="ra-note">The caller uses a simple SELECT. The view definition supplies the two joins. This inner-join example only returns staff who have a matching manager.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · The PostgreSQL lab uses the public schema. The T-SQL example uses dbo.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Why writes through views can be ambiguous" data-group="Views" data-source-slide="4">
+<article class="slide-content ra-slide lecture-slide as4-slide"><h2>Why writes through views can be ambiguous</h2><div class="ra-stack"><pre class="ra-code"><code>INSERT INTO v_staffs (first_name, last_name, manager, store_name)
+VALUES ('Lisa', 'Smith', 'Sarah Miller', 'New York');</code></pre>
+<div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Missing staff values</h3><p>The base row also needs required values like a unique email and an active flag.</p></section>
+<section class="ra-card"><h3>Resolve names to keys</h3><p>Which manager and store IDs should be used? Decide how to handle missing or ambiguous matches.</p></section></div>
+<aside class="ra-note">The view combines columns from multiple tables. PostgreSQL cannot infer this requested write from the SELECT definition.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · The PostgreSQL lab uses the public schema. The T-SQL example uses dbo.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Projection views" data-group="Views" data-source-slide="5">
+<article class="slide-content ra-slide lecture-slide as4-slide"><h2>Projection views</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE VIEW v_Storelist AS
+SELECT store_name FROM stores;</code></pre>
+<pre class="ra-code"><code>INSERT INTO v_Storelist (store_name) VALUES ('New Bike Store');</code></pre>
+<aside class="ra-note">The base table generates store_id. Omitted columns such as phone, email and address are nullable. Existing constraints still apply.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · The PostgreSQL lab uses the public schema. The T-SQL example uses dbo.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Effect conformance: See the change in the view" data-group="Views" data-source-slide="6">
+<article class="slide-content ra-slide lecture-slide as4-slide lecture-compact"><h2>Effect conformance: See the change in the view</h2><div class="ra-stack"><pre class="ra-code"><code>INSERT INTO v_Storelist (store_name) VALUES ('New Bike Store');</code></pre>
+<div class="ra-layout ra-layout--two"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Visible before</caption><thead><tr><th scope="col">store_name</th></tr></thead><tbody><tr><td>Santa Cruz Bikes</td></tr><tr><td>Baldwin Bikes</td></tr><tr><td>Rowlett Bikes</td></tr></tbody></table></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Visible after</caption><thead><tr><th scope="col">store_name</th></tr></thead><tbody><tr><td>Santa Cruz Bikes</td></tr><tr><td>Baldwin Bikes</td></tr><tr><td>Rowlett Bikes</td></tr><tr class="ra-row-mark"><td>New Bike Store</td></tr></tbody></table></div></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>New row in the base table</caption><thead><tr><th scope="col">store_id</th><th scope="col">store_name</th><th scope="col">phone</th><th scope="col">email</th></tr></thead><tbody><tr><td>5 (example)</td><td>New Bike Store</td><td>NULL</td><td>NULL</td></tr></tbody></table></div>
+<aside class="ra-note">The view shows the new store as if it were directly inserted into the visible relation.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · The PostgreSQL lab uses the public schema. The T-SQL example uses dbo.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Tuple migration: A write disappears from the view" data-group="Views" data-source-slide="7">
+<article class="slide-content ra-slide lecture-slide as4-slide"><h2>Tuple migration: A write disappears from the view</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>View definition</h3><pre class="ra-code"><code>CREATE VIEW v_productlist2018 AS
+SELECT product_name, brand_id, category_id, model_year, list_price
+FROM products WHERE model_year = 2018;</code></pre></section>
+<section class="ra-card"><h3>Insert a row for a different year</h3><pre class="ra-code"><code>INSERT INTO v_productlist2018
+  (product_name, brand_id, category_id, model_year, list_price)
+VALUES ('My superBike', 1, 1, 2019, 2000.99);</code></pre></section></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Original lecture example</caption><thead><tr><th scope="col">Query</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><td>COUNT(*) on the view</td><td>205</td><td>205</td></tr></tbody></table></div>
+<aside class="ra-note">The new product is in the base table, but it does not satisfy the view filter for 2018.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · The PostgreSQL lab uses the public schema. The T-SQL example uses dbo.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Keep modified rows visible with CHECK OPTION" data-group="Views" data-source-slide="8">
+<article class="slide-content ra-slide lecture-slide as4-slide"><h2>Keep modified rows visible with CHECK OPTION</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Require the 2018 filter</h3><pre class="ra-code"><code>CREATE VIEW v_productlist2018 AS
+SELECT product_name, brand_id, category_id, model_year, list_price
+FROM products WHERE model_year = 2018
+WITH CHECK OPTION;</code></pre></section>
+<section class="ra-card"><h3>Try the 2019 insert</h3><pre class="ra-code"><code>INSERT INTO v_productlist2018
+  (product_name, brand_id, category_id, model_year, list_price)
+VALUES ('My superBike', 1, 1, 2019, 2000.99);</code></pre></section></div>
+<aside class="ra-note">PostgreSQL rejects an insert or update through this view if the resulting row would fail the view predicate. Direct writes to the table are governed by its own constraints.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · The PostgreSQL lab uses the public schema. The T-SQL example uses dbo.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Writes through a join view" data-group="Views" data-source-slide="9">
+<article class="slide-content ra-slide lecture-slide as4-slide"><h2>Writes through a join view</h2><div class="ra-stack"><p>PostgreSQL automatically updates eligible single-relation views. This join view needs an INSTEAD OF trigger.</p>
+<pre class="ra-code"><code>CREATE FUNCTION insert_into_v_staffs() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+  -- Resolve the store and manager, then insert the staff record.
+  RAISE EXCEPTION 'The view insert must be implemented first.';
+END;
+$$;
+CREATE TRIGGER insert_into_v_staffs INSTEAD OF INSERT ON v_staffs
+FOR EACH ROW EXECUTE FUNCTION insert_into_v_staffs();</code></pre>
+<aside class="ra-note">The skeleton is an exercise. The trigger must define how to handle every affected row and reject ambiguous manager or store matches.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL triggers execute a separate function that returns trigger. T-SQL declares the body inline.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="View updates · minimality" data-group="Views" data-source-slide="10">
+<article class="slide-content ra-slide lecture-slide as4-slide"><h2>View updates · minimality</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Requested effect</h3><p>Add one product through a product view.</p></section>
+<section class="ra-card"><h3>Minimal base change</h3><p>Add only the required product row and changes needed for its defined effect.</p></section></div>
+<aside class="ra-note">Creating an unrelated backup of the whole products table as part of this write violates minimality.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="View updates · consistency preservation" data-group="Views" data-source-slide="11">
+<article class="slide-content ra-slide lecture-slide as4-slide"><h2>View updates · consistency preservation</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>View request</h3><p>Insert an employee via a view that hides email.</p></section>
+<section class="ra-card"><h3>Base constraint</h3><p>Staff email is required and unique. The insert needs a valid address or a legitimate default.</p></section></div>
+<aside class="ra-note">A write through a view must respect the same base-table integrity rules.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="View updates · data protection" data-group="Views" data-source-slide="12">
+<article class="slide-content ra-slide lecture-slide as4-slide"><h2>View updates · data protection</h2><div class="ra-stack"><p>A view for one store should expose and affect only that store’s rows.</p>
+<div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Inside the view</h3><p>Add a valid stock row for the store represented by the view.</p></section>
+<section class="ra-card"><h3>Outside the view</h3><p>Prevent a write through this interface from adding stock for a different store.</p></section></div>
+<aside class="ra-note">Design the view predicate, permission grants and any write trigger together.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Aggregation views" data-group="Views" data-source-slide="13">
+<article class="slide-content ra-slide lecture-slide as4-slide"><h2>Aggregation views</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE VIEW v_store_turnover AS
+SELECT o.store_id, SUM(i.list_price * i.quantity * (1 - i.discount)) AS turnover
+FROM order_items AS i
+JOIN orders AS o ON i.order_id = o.order_id
+GROUP BY o.store_id;</code></pre>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Original BikeStore example</caption><thead><tr><th scope="col">store_id</th><th scope="col">turnover</th></tr></thead><tbody><tr><td>3</td><td>867542.2436</td></tr><tr><td>1</td><td>1605823.0365</td></tr><tr><td>2</td><td>5215751.2775</td></tr></tbody></table></div>
+<aside class="ra-note">A turnover total is computed from many line items. Raising the total does not specify which underlying order items to change.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · The PostgreSQL lab uses the public schema. The T-SQL example uses dbo.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Check the effect before making a view writable" data-group="Views" data-source-slide="14">
+<article class="slide-content ra-slide lecture-slide as4-slide"><h2>Check the effect before making a view writable</h2><div class="ra-stack"><div class="ra-layout ra-layout--four"><section class="ra-card"><h3>Required values</h3><p>Can the view supply the keys and required attributes for the base row?</p></section>
+<section class="ra-card"><h3>Visibility</h3><p>Will rows stay within the view’s intended scope after a write?</p></section>
+<section class="ra-card"><h3>Unambiguous changes</h3><p>Can the operation identify which base rows to change and preserve their constraints?</p></section>
+<section class="ra-card"><h3>Derived results</h3><p>Do joins or aggregates combine rows so that a single requested change has multiple interpretations?</p></section></div>
+<aside class="ra-note">An elementary view change should map to a well-defined atomic base change.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Access control" data-group="Access control" data-source-slide="15" data-source-hidden="true">
+<article class="slide-content ra-slide lecture-slide as4-slide"><h2>Access control</h2><div class="ra-stack"><aside class="ra-note">Specify who can perform which operation on a table or view.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Assign rights: Who can do what?" data-group="Access control" data-source-slide="16">
+<article class="slide-content ra-slide lecture-slide as4-slide"><h2>Assign rights: Who can do what?</h2><div class="ra-stack"><div class="ra-layout ra-layout--three"><section class="ra-card"><h3>Who?</h3><p>A user or role.</p></section>
+<section class="ra-card"><h3>What operation?</h3><p>SELECT, INSERT, UPDATE, DELETE or another specific permission.</p></section>
+<section class="ra-card"><h3>On what?</h3><p>A securable such as a table or view.</p></section></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>One rule</caption><thead><tr><th scope="col">Principal</th><th scope="col">Permission</th><th scope="col">Object</th></tr></thead><tbody><tr><td>store_managers</td><td data-sql>SELECT</td><td>dbo.v_store_turnover</td></tr></tbody></table></div></div></article>
+</template>
+<template data-slide lang="en" data-title="Grant rights in PostgreSQL" data-group="Access control" data-source-slide="17">
+<article class="slide-content ra-slide lecture-slide as4-slide"><h2>Grant rights in PostgreSQL</h2><div class="ra-stack"><pre class="ra-code"><code>GRANT SELECT ON TABLE v_store_turnover TO store_managers;</code></pre>
+<div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Assign permissions explicitly</h3><p>Name the needed permissions and the object. Assign them to a database user or role.</p></section>
+<section class="ra-card"><h3>Delegation</h3><p>WITH GRANT OPTION gives the recipient permission to grant the same privilege to others.</p></section></div>
+<aside class="ra-note">Specify individual permissions. ALL PRIVILEGES grants every applicable privilege on the target object.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · The PostgreSQL lab uses the public schema. The T-SQL example uses dbo. PostgreSQL grants and revokes view privileges with ON TABLE. T-SQL can use ON OBJECT::.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Revoke rights and propagated grants" data-group="Access control" data-source-slide="18">
+<article class="slide-content ra-slide lecture-slide as4-slide"><h2>Revoke rights and propagated grants</h2><div class="ra-stack"><pre class="ra-code"><code>REVOKE SELECT ON TABLE v_store_turnover FROM store_managers;</code></pre>
+<div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Restrict revocation</h3><p>Standard SQL distinguishes RESTRICT, which stops a revocation if it would affect dependent grants, from CASCADE.</p></section>
+<section class="ra-card"><h3>Revoke with CASCADE</h3><p>In PostgreSQL, use CASCADE when the permission with grant option has been propagated and those dependent grants must be removed.</p></section></div>
+<aside class="ra-note">A user may still inherit the same permission from another role or grant.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · The PostgreSQL lab uses the public schema. The T-SQL example uses dbo. PostgreSQL grants and revokes view privileges with ON TABLE. T-SQL can use ON OBJECT::.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Put permissions on roles" data-group="Access control" data-source-slide="19">
+<article class="slide-content ra-slide lecture-slide as4-slide"><h2>Put permissions on roles</h2><div class="ra-stack"><div class="ra-route"><span>Database user</span> <b aria-hidden="true">→</b> <span>store_managers</span> <b aria-hidden="true">→</b> <span>SELECT on the view</span></div>
+<pre class="ra-code"><code>CREATE ROLE store_managers;
+GRANT SELECT ON TABLE v_store_turnover TO store_managers;
+GRANT store_managers TO report_user;</code></pre>
+<aside class="ra-note">Define the reporting view first. Changing role membership transfers the set of role permissions without repeating each individual grant.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL grants role membership with GRANT role TO member. T-SQL uses ALTER ROLE … ADD MEMBER. PostgreSQL grants and revokes view privileges with ON TABLE. T-SQL can use ON OBJECT::.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Expose only product names and prices" data-group="Access control" data-source-slide="20">
+<article class="slide-content ra-slide lecture-slide as4-slide"><h2>Expose only product names and prices</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE VIEW v_all_products AS
+SELECT product_name, list_price FROM products;</code></pre>
+<pre class="ra-code"><code>GRANT SELECT ON TABLE v_all_products TO public;
+REVOKE SELECT, INSERT, UPDATE, DELETE ON TABLE products FROM public;</code></pre>
+<aside class="ra-note">This example grants the view to the database public role. Additional grants or role memberships can still give direct access to the base table.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · The PostgreSQL lab uses the public schema. The T-SQL example uses dbo. PostgreSQL grants and revokes view privileges with ON TABLE. T-SQL can use ON OBJECT::.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Test a public-facing view with a limited user" data-group="Access control" data-source-slide="21">
+<article class="slide-content ra-slide lecture-slide as4-slide lecture-compact"><h2>Test a public-facing view with a limited user</h2><div class="ra-stack"><p>A role with LOGIN can connect if it has database access. Every role receives privileges granted to PUBLIC.</p>
+<pre class="ra-code"><code>-- Provision a login role and its credential.
+CREATE ROLE public_web_user LOGIN;
+GRANT USAGE ON SCHEMA public TO public_web_user;</code></pre>
+<div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Direct table read · expected denied</h3><pre class="ra-code"><code>SELECT * FROM products;</code></pre></section>
+<section class="ra-card"><h3>View read · expected allowed</h3><pre class="ra-code"><code>SELECT * FROM v_all_products;</code></pre></section></div>
+<aside class="ra-note">Run the two SELECT statements as the limited user. This result assumes no other effective table permission and a view whose owner can read the table.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL uses a role with LOGIN. SQL Server maps a server login to a separate database user.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Rights assignment in commercial DBMSs" data-group="Access control" data-source-slide="22">
+<article class="slide-content ra-slide lecture-slide as4-slide"><h2>Rights assignment in commercial DBMSs</h2><div class="ra-stack"><div class="ra-layout ra-layout--three"><section class="ra-card"><h3>Database roles and users</h3><p>Maintain database permissions through roles and principals tied to application or staff needs.</p></section>
+<section class="ra-card"><h3>External identity</h3><p>A DBMS can integrate with an operating system or directory service such as Active Directory.</p></section>
+<section class="ra-card"><h3>Teaching environments</h3><p>The Docker database may use a SQL login. A local installation can use Windows credentials when configured for it.</p></section></div>
+<aside class="ra-note">Authentication establishes identity. Authorization determines what that identity can do.</aside></div></article>
+</template>
+</body>
+</html>

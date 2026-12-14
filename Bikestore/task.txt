@@ -1,0 +1,22 @@
+Exercise
+
+Load BikeStore.sql and connect to the bikestore database for Task 1.
+
+Task 1: Recursion
+
+Well, some of the employees didn’t sell anything. Maybe they are managing people instead of doing sales? You need to know, how many people each person is managing and compare their sales. But this is a complex task and you decide to proceed step by step.
+a)	* First, you need a table showing on the left side the name of the person and on the right side who this person is managing. Each tuple is describing one manager-employee relationship. Since Jenette David is managing Layla Terrel indirectly over Venita Daniel, you think about using recursion.
+b)	Add a column to the recursive query from before to show whether an employee is directly managed by a person or via another inline manager. 
+c)	Add for each person managing an employee the next inline manager, so that you know as Fabilola Jackson when you want to manage Layla Terrel, you have to talk to Jannette David. 
+d)	You also need to know as Fabiola Jackson, that if you have an assignment for Layla Terrel your assignment needs to pass over two managers.
+e)	Finally, you can use the recursive query from this task and the last query form the last task to see how many people each employee is managing and what their average turnover per month is. Who is looking suspicious?
+
+Task 2: Cycle detection
+
+Load ../Animals/DB-Exercise14-KH-Animals.sql into a separate scratch database for this historical exercise. For the current Animals dataset and its cycle exercise, see ../Animals/Advanced Recursion SQL Queries_task.sql.
+
+a)	The test script contains the relation animal_eats. Create output showing which animal eats what. For example, Ape eats Frog and Frog eats Fly. So Ape also indirectly eats Fly. Use recursion to complete the task.
+b)	Expand the test data by adding the entry "Fly eats Wolf". Then recognise this circle in the previously implemented recursion and stop the recursion at the appropriate point.
+c)	Expand the recursion so that it is clear whether the animal eats something directly or indirectly. For example, Fly eats Sugarwater directly, while Ape eats Fly indirectly via Frog. 
+d)	Expand the recursion so that it is clear which animal needs to eat which other animal in order to eat something specific. For example, Ape can reach Fly via Frog without having a direct edge to Fly. 
+

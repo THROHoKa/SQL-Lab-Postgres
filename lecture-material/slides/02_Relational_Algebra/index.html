@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2 – Relational models and relational algebra · Datenbanken</title>
+<link rel="stylesheet" href="../theme.css">
+<script src="../player.js" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <symbol id="list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1m-1 6h1m-1 6h1"/></symbol>
+  <symbol id="screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+  <symbol id="pages" viewBox="0 0 24 24"><path d="M12 6c-3-3-6-3-10-2v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-4-1-7-1-10 2v15"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></symbol>
+  <symbol id="collapse" viewBox="0 0 24 24"><path d="M3 9h6V3m12 6h-6V3M9 21v-6H3m12 6v-6h6"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+</svg>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="identity">
+      <button type="button" class="button icon-button index-toggle" id="index-toggle" aria-label="Folienübersicht" aria-controls="sidebar" aria-expanded="false"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#list"/></svg></button>
+      <span class="mark" aria-hidden="true"></span>
+      <div><div class="course">Datenbanken</div><h1>Chapter 2 – Relational models and relational algebra</h1></div>
+    </div>
+    <div class="top-actions">
+      <div class="modes" role="group" aria-label="Ansicht">
+        <button type="button" class="mode" id="present-mode" aria-pressed="true"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#screen"/></svg><span>Vortrag</span></button>
+        <button type="button" class="mode" id="read-mode" aria-pressed="false"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#pages"/></svg><span>Skript</span></button>
+      </div>
+      <button type="button" class="button icon-button" id="fullscreen" title="Vollbild (F)" aria-label="Vollbild"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#expand"/></svg></button>
+    </div>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar" id="sidebar" aria-labelledby="index-title">
+      <div class="index-head">
+        <h2 id="index-title">Folienübersicht</h2>
+        <label class="sr-only" for="search">Folien durchsuchen</label>
+        <input id="search" class="search" type="search" placeholder="Folien durchsuchen …" autocomplete="off">
+      </div>
+      <nav class="index" id="index" aria-label="Folien"></nav>
+      <p class="empty" id="empty" role="status" hidden>Keine passenden Folien.</p>
+    </aside>
+    <button class="shade" type="button" id="shade" aria-label="Folienübersicht schließen"></button>
+    <main class="main">
+      <div class="player" id="player">
+        <div class="viewport" id="viewport"><div class="frame" id="frame" role="region" aria-label="Aktuelle Folie"></div></div>
+        <footer class="controls">
+          <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+          <div id="caption" class="caption" lang="en" aria-hidden="true"></div>
+          <div class="arrows">
+            <button type="button" class="button icon-button" id="previous" title="Zurück (←)" aria-label="Vorherige Folie"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#left"/></svg></button>
+            <span class="counter" id="counter" aria-hidden="true"></span>
+            <button type="button" class="button icon-button next" id="next" title="Weiter (→)" aria-label="Nächste Folie"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#right"/></svg></button>
+            <button type="button" class="button icon-button exit-fullscreen" id="exit-fullscreen" title="Vollbild beenden (Esc)" aria-label="Vollbild beenden"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#collapse"/></svg></button>
+          </div>
+          <span class="sr-only" id="announcement" role="status"></span>
+        </footer>
+      </div>
+      <section id="reader" class="reader" aria-label="Folienskript" hidden>
+        <div class="reader-inner" id="reader-inner">
+          <div class="reader-actions"><button type="button" class="button" id="print">Skript drucken</button></div>
+        </div>
+      </section>
+      <noscript><p>Aktiviere JavaScript, um die Folien zu öffnen.</p></noscript>
+    </main>
+  </div>
+</div>
+<template data-slide data-title="Chapter 2 – Relational models and relational algebra" lang="en" data-group="Relational data model">
+  <div class="slide-cover ra-cover">
+    <div class="slide-cover__brand">
+      <img src="../assets/th-rosenheim.svg" width="152" height="48" alt="Technische Hochschule Rosenheim" lang="de">
+    </div>
+    <div class="slide-cover__panel">
+      <p class="slide-cover__course">Databases lectures · Chapter 2</p>
+      <h2>Relational models<br>and relational algebra</h2>
+      <p class="slide-cover__author">Kai Höfig</p>
+    </div>
+  </div>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide">
+    <h2>Relational algebra, calculus and languages</h2>
+    <div class="ra-stack">
+<div class="ra-layout ra-layout--side">
+<figure class="ra-portrait"><img src="images/edgar-codd.jpg" alt="Edgar F. Codd">
+      <figcaption>In the 1960s and 1970s, Edgar Codd created the relational model that forms the basis for relational databases, which are still a standard of database technology today.</figcaption></figure>
+<ol class="ra-timeline">
+      <li><h3>Theory</h3><p>Relational algebra, tuple relational calculus and domain relational calculus describe queries over relations.</p></li>
+      <li><h3>Practical requirements</h3><p>Real applications also need features such as sorting, grouping and recursion.</p></li>
+      <li><h3>Database languages in practice</h3><p>SQL and Query by Example (QBE) provide practical ways to express database queries.</p></li>
+    </ol>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide">
+    <h2>Relational algebra and SQL</h2>
+    <div class="ra-stack">
+<div class="ra-stack">
+<p class="ra-question">Find the names of students born before 2001.</p>
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>Declarative · What result?</h3><pre class="ra-code"><code>SELECT DISTINCT Name
+FROM Students
+WHERE Birthday &lt; DATE '2001-01-01';</code></pre><p>The database chooses an execution plan.</p></section>
+<section class="ra-card"><h3>Procedural · Which steps?</h3><p class="ra-equation ra-equation--small"><math><mrow><msub><mo>π</mo><mrow><mi>Name</mi></mrow></msub><mo>(</mo><msub><mo>σ</mo><mrow><mi>Birthday</mi><mo>&lt;</mo><mn>2001</mn><mo>-</mo><mn>01</mn><mo>-</mo><mn>01</mn></mrow></msub><mo>(</mo><mi>Students</mi><mo>)</mo><mo>)</mo></mrow></math></p><ol><li>Select the matching rows.</li><li>Project the Name column.</li></ol></section>
+</div>
+<p class="ra-note"><strong>Result</strong> · Miri. Relational calculus describes the result; relational algebra composes operations a query optimizer can transform.</p>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide">
+    <h2>The relational data model</h2>
+    <div class="ra-stack">
+<div class="ra-layout ra-layout--three">
+<section class="ra-card"><h3><span class="ra-counter" aria-hidden="true">1</span>Structure</h3><p>Data is organised as relations.</p></section>
+<section class="ra-card"><h3><span class="ra-counter" aria-hidden="true">2</span>Operations</h3><ul><li>Relational calculus describes the desired result.</li><li>Relational algebra defines operations on relations.</li></ul></section>
+<section class="ra-card"><h3><span class="ra-counter" aria-hidden="true">3</span>Integrity constraints</h3><ul><li>Key constraints</li><li>Referential integrity</li><li>Domain constraints</li></ul></section>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide">
+    <h2>Running example for this lecture</h2>
+    <div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-layout ra-layout--two">
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Students</caption><thead><tr><th class="ra-cell-mark" scope="col">S_ID <span class="ra-chip">PK</span></th><th scope="col">Name</th><th scope="col">Birthday</th></tr></thead><tbody>
+<tr><td class="ra-cell-mark">1</td><td>Max</td><td>14.05.2001</td></tr>
+<tr><td class="ra-cell-mark">2</td><td>Miri</td><td>17.04.2000</td></tr>
+<tr><td class="ra-cell-mark">3</td><td>Sarah</td><td>18.09.2002</td></tr>
+<tr><td class="ra-cell-mark">4</td><td>Ben</td><td>07.06.2002</td></tr>
+</tbody></table></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Grade</caption><thead><tr><th class="ra-cell-mark" scope="col">S_ID <span class="ra-chip">FK</span></th><th scope="col">S_Grade</th><th scope="col">Course</th><th scope="col">Semester</th></tr></thead><tbody>
+<tr><td class="ra-cell-mark">1</td><td>1.0</td><td>DB</td><td>WS23</td></tr>
+<tr><td class="ra-cell-mark">2</td><td>2.3</td><td>DB</td><td>WS23</td></tr>
+<tr><td class="ra-cell-mark">2</td><td>1.3</td><td>OOP</td><td>SS23</td></tr>
+<tr><td class="ra-cell-mark">3</td><td>4.0</td><td>OOP</td><td>SS22</td></tr>
+<tr><td class="ra-cell-mark">4</td><td>3.3</td><td>DB</td><td>WS23</td></tr>
+</tbody></table></div>
+</div>
+<p class="ra-link"><b>Grade.S_ID</b><span aria-hidden="true">→</span><b>Students.S_ID</b> </p>
+<p class="ra-note">Each grade belongs to exactly one student. A student can have zero or more grades.</p>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide">
+    <h2>Representation of relations and terms</h2>
+    <div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-table-frame"><table class="ra-table"><caption>Students · relation name</caption><thead><tr><th scope="col">S_ID</th><th class="ra-cell-mark" scope="col">Name</th><th scope="col">Birthday</th></tr></thead><tbody>
+<tr class="ra-row-mark"><td>1</td><td class="ra-cell-mark"><mark>Max</mark></td><td>14.05.2001</td></tr>
+<tr><td>2</td><td class="ra-cell-mark">Miri</td><td>17.04.2000</td></tr>
+<tr><td>3</td><td class="ra-cell-mark">Sarah</td><td>18.09.2002</td></tr>
+<tr><td>4</td><td class="ra-cell-mark">Ben</td><td>07.06.2002</td></tr>
+</tbody></table></div>
+<div class="ra-layout ra-layout--three">
+<section class="ra-card"><h3>Relation schema</h3><p>The named attributes in the heading.</p></section>
+<section class="ra-card"><h3>Attribute</h3><p><strong>Name</strong> is a column in that heading.</p></section>
+<section class="ra-card"><h3>Tuple and attribute value</h3><p>The highlighted row is a tuple; <strong>Max</strong> is its Name value.</p></section>
+</div>
+<p class="ra-note">The relation instance is the set of tuples in the body.</p>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide">
+    <h2>Definition of the relational data model (1)</h2>
+    <div class="ra-stack">
+<div class="ra-stack">
+<section class="ra-card"><h3><span class="ra-counter" aria-hidden="true">1</span>Relation schema</h3><div class="ra-layout ra-layout--detail">
+<p class="ra-equation ra-equation--small"><math><mrow><mi>R</mi><mo>=</mo><mo>(</mo><msub><mi>A</mi><mrow><mn>1</mn></mrow></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>A</mi><mrow><mi>n</mi></mrow></msub><mo>)</mo></mrow></math></p>
+<p class="ra-equation ra-equation--small"><math><mrow><mi>Students</mi><mo>(</mo><mi>S_ID</mi><mo>,</mo><mi>Name</mi><mo>,</mo><mi>Birthday</mi><mo>)</mo></mrow></math></p>
+</div></section>
+<section class="ra-card"><h3><span class="ra-counter" aria-hidden="true">2</span>Domain function</h3><div class="ra-layout ra-layout--math">
+<p class="ra-equation ra-equation--small"><math><mrow><mi>dom</mi><mo>(</mo><msub><mi>A</mi><mrow><mi>i</mi></mrow></msub><mo>)</mo><mo>=</mo><msub><mi>D</mi><mrow><mi>i</mi></mrow></msub></mrow></math></p>
+<p class="ra-equation ra-equation--small"><math><mrow><mi>dom</mi><mo>(</mo><mi>S_ID</mi><mo>)</mo><mo>=</mo><mi>Integer</mi><mo>,</mo><mi>dom</mi><mo>(</mo><mi>Name</mi><mo>)</mo><mo>=</mo><mi>Text</mi><mo>,</mo><mi>dom</mi><mo>(</mo><mi>Birthday</mi><mo>)</mo><mo>=</mo><mi>Date</mi></mrow></math></p>
+</div></section>
+<section class="ra-card"><h3><span class="ra-counter" aria-hidden="true">3</span>Relational database schema</h3><div class="ra-layout ra-layout--detail">
+<p class="ra-equation ra-equation--small"><math><mrow><mi>S</mi><mo>=</mo><mo>{</mo><msub><mi>R</mi><mrow><mn>1</mn></mrow></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>R</mi><mrow><mi>m</mi></mrow></msub><mo>}</mo></mrow></math></p>
+<p class="ra-equation ra-equation--small"><math><mrow><mi>GradingSystem</mi><mo>=</mo><mo>{</mo><mi>Students</mi><mo>,</mo><mi>Grade</mi><mo>}</mo></mrow></math></p>
+</div><p class="ra-small">Grade has the attributes S_ID, S_Grade, Course and Semester.</p></section>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide">
+    <h2>Definition of the relational data model (2)</h2>
+    <div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-layout ra-layout--detail">
+<div class="ra-table-frame"><table class="ra-table"><caption>Students</caption><thead><tr><th scope="col">Tuple</th><th scope="col">S_ID</th><th class="ra-cell-mark" scope="col">Name</th><th scope="col">Birthday</th></tr></thead><tbody>
+<tr><th class="ra-tuple" scope="row">T<sub>0</sub></th><td>1</td><td class="ra-cell-mark"><mark>Max</mark></td><td>14.05.2001</td></tr>
+<tr><th class="ra-tuple" scope="row">T<sub>1</sub></th><td>2</td><td class="ra-cell-mark">Miri</td><td>17.04.2000</td></tr>
+<tr><th class="ra-tuple" scope="row">T<sub>2</sub></th><td>3</td><td class="ra-cell-mark">Sarah</td><td>18.09.2002</td></tr>
+<tr><th class="ra-tuple" scope="row">T<sub>3</sub></th><td>4</td><td class="ra-cell-mark">Ben</td><td>07.06.2002</td></tr>
+</tbody></table></div>
+<div class="ra-stack">
+<section class="ra-card"><h3>Relation instance</h3><p>A finite set of tuples conforming to a relation schema.</p><p class="ra-equation ra-equation--small"><math><mrow><msub><mi>r</mi><mrow><mi>Students</mi></mrow></msub><mo>=</mo><mo>{</mo><msub><mi>T</mi><mrow><mn>0</mn></mrow></msub><mo>,</mo><msub><mi>T</mi><mrow><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>T</mi><mrow><mn>2</mn></mrow></msub><mo>,</mo><msub><mi>T</mi><mrow><mn>3</mn></mrow></msub><mo>}</mo></mrow></math></p></section>
+<section class="ra-card"><h3>Database instance</h3><p>One relation instance per relation schema.</p><p class="ra-equation ra-equation--small"><math><mrow><msub><mi>d</mi><mrow><mi>GradingSystem</mi></mrow></msub><mo>=</mo><mo>{</mo><msub><mi>r</mi><mrow><mi>Students</mi></mrow></msub><mo>,</mo><msub><mi>r</mi><mrow><mi>Grade</mi></mrow></msub><mo>}</mo></mrow></math></p></section>
+</div>
+</div>
+<p class="ra-note">The labels identify the tuples in this example. The set has no inherent row order.</p>
+<p class="ra-equation ra-equation--small"><math><mrow><msub><mi>T</mi><mrow><mn>0</mn></mrow></msub><mo>(</mo><mi>Name</mi><mo>)</mo><mo>=</mo><mtext>Max</mtext></mrow></math></p>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide">
+    <h2>Key constraints</h2>
+    <div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-layout ra-layout--two">
+<div class="ra-table-frame"><table class="ra-table"><caption>Students</caption><thead><tr><th class="ra-cell-mark" scope="col">S_ID <span class="ra-chip">PK</span></th><th scope="col">Name</th><th scope="col">Birthday</th></tr></thead><tbody>
+<tr><td class="ra-cell-mark">1</td><td>Max</td><td>14.05.2001</td></tr>
+<tr><td class="ra-cell-mark">2</td><td>Miri</td><td>17.04.2000</td></tr>
+<tr><td class="ra-cell-mark">3</td><td>Sarah</td><td>18.09.2002</td></tr>
+<tr><td class="ra-cell-mark">4</td><td>Ben</td><td>07.06.2002</td></tr>
+</tbody></table></div>
+<div class="ra-stack">
+<section class="ra-card"><h3>Guaranteed uniqueness</h3><p>The rules of the domain guarantee a unique S_ID for every student.</p></section>
+<section class="ra-card"><h3>Uniqueness in this sample</h3><p>The sample names happen to be distinct. Two different students could still have the same name.</p></section>
+</div>
+</div>
+<p class="ra-note">A relation can have several candidate keys, including composite keys. One is chosen as the primary key.</p>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide">
+    <h2>Exercise</h2>
+    <div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-layout ra-layout--two">
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Students</caption><thead><tr><th scope="col">S_ID</th><th scope="col">Name</th><th scope="col">Birthday</th></tr></thead><tbody>
+<tr><td>1</td><td>Max</td><td>14.05.2001</td></tr>
+<tr><td>2</td><td>Miri</td><td>17.04.2000</td></tr>
+<tr><td>3</td><td>Sarah</td><td>18.09.2002</td></tr>
+<tr><td>4</td><td>Ben</td><td>07.06.2002</td></tr>
+</tbody></table></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Grade</caption><thead><tr><th scope="col">S_ID</th><th scope="col">S_Grade</th><th scope="col">Course</th><th scope="col">Semester</th></tr></thead><tbody>
+<tr><td>1</td><td>1.0</td><td>DB</td><td>WS23</td></tr>
+<tr><td>2</td><td>2.3</td><td>DB</td><td>WS23</td></tr>
+<tr><td>2</td><td>1.3</td><td>OOP</td><td>SS23</td></tr>
+<tr><td>3</td><td>4.0</td><td>OOP</td><td>SS22</td></tr>
+<tr><td>4</td><td>3.3</td><td>DB</td><td>WS23</td></tr>
+</tbody></table></div>
+</div>
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>Inspect the data</h3><ul><li>Which single attributes are unique in these rows?</li><li>Which attribute combinations are unique?</li></ul></section>
+<section class="ra-card"><h3>Use the domain rules</h3><ul><li>Which are candidate keys?</li><li>Which primary key would you choose for each relation?</li></ul></section>
+</div>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide">
+    <h2>Referential integrity</h2>
+    <div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-flow">
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Grade</caption><thead><tr><th class="ra-cell-mark" scope="col">S_ID <span class="ra-chip">FK</span></th><th scope="col">S_Grade</th><th scope="col">Course</th><th scope="col">Semester</th></tr></thead><tbody>
+<tr><td class="ra-cell-mark">1</td><td>1.0</td><td>DB</td><td>WS23</td></tr>
+<tr class="ra-row-mark"><td class="ra-cell-mark">2</td><td>2.3</td><td>DB</td><td>WS23</td></tr>
+<tr class="ra-row-mark"><td class="ra-cell-mark">2</td><td>1.3</td><td>OOP</td><td>SS23</td></tr>
+<tr><td class="ra-cell-mark">3</td><td>4.0</td><td>OOP</td><td>SS22</td></tr>
+<tr><td class="ra-cell-mark">4</td><td>3.3</td><td>DB</td><td>WS23</td></tr>
+</tbody></table></div>
+<span class="ra-arrow" aria-hidden="true">→</span>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Students</caption><thead><tr><th class="ra-cell-mark" scope="col">S_ID <span class="ra-chip">PK</span></th><th scope="col">Name</th><th scope="col">Birthday</th></tr></thead><tbody>
+<tr><td class="ra-cell-mark">1</td><td>Max</td><td>14.05.2001</td></tr>
+<tr class="ra-row-mark"><td class="ra-cell-mark">2</td><td>Miri</td><td>17.04.2000</td></tr>
+<tr><td class="ra-cell-mark">3</td><td>Sarah</td><td>18.09.2002</td></tr>
+<tr><td class="ra-cell-mark">4</td><td>Ben</td><td>07.06.2002</td></tr>
+</tbody></table></div>
+</div>
+<p class="ra-link"><b>Grade.S_ID</b><span aria-hidden="true">→</span><b>Students.S_ID</b> Both grades with S_ID 2 reference Miri.</p>
+<p class="ra-equation"><math><mrow><msub><mo>π</mo><mrow><mi>S_ID</mi></mrow></msub><mo>(</mo><mi>Grade</mi><mo>)</mo><mo>⊆</mo><msub><mo>π</mo><mrow><mi>S_ID</mi></mrow></msub><mo>(</mo><mi>Students</mi><mo>)</mo></mrow></math></p>
+<p class="ra-note">A foreign-key value identifies a row in the referenced relation.</p>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide">
+    <h2>Structure is set!</h2>
+    <div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-layout ra-layout--two">
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Students</caption><thead><tr><th class="ra-cell-mark" scope="col">S_ID <span class="ra-chip">PK</span></th><th scope="col">Name</th><th scope="col">Birthday</th></tr></thead><tbody>
+<tr><td class="ra-cell-mark">1</td><td>Max</td><td>14.05.2001</td></tr>
+<tr><td class="ra-cell-mark">2</td><td>Miri</td><td>17.04.2000</td></tr>
+<tr><td class="ra-cell-mark">3</td><td>Sarah</td><td>18.09.2002</td></tr>
+<tr><td class="ra-cell-mark">4</td><td>Ben</td><td>07.06.2002</td></tr>
+</tbody></table></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Grade</caption><thead><tr><th class="ra-cell-mark" scope="col">S_ID <span class="ra-chip">FK</span></th><th scope="col">S_Grade</th><th scope="col">Course</th><th scope="col">Semester</th></tr></thead><tbody>
+<tr><td class="ra-cell-mark">1</td><td>1.0</td><td>DB</td><td>WS23</td></tr>
+<tr><td class="ra-cell-mark">2</td><td>2.3</td><td>DB</td><td>WS23</td></tr>
+<tr><td class="ra-cell-mark">2</td><td>1.3</td><td>OOP</td><td>SS23</td></tr>
+<tr><td class="ra-cell-mark">3</td><td>4.0</td><td>OOP</td><td>SS22</td></tr>
+<tr><td class="ra-cell-mark">4</td><td>3.3</td><td>DB</td><td>WS23</td></tr>
+</tbody></table></div>
+</div>
+<div class="ra-layout ra-layout--three">
+<section class="ra-card"><h3>Schema and instance</h3><p>The schema gives the attribute names and domains. The instance is the current set of tuples.</p></section>
+<section class="ra-card"><h3>Tuple and value</h3><p>A tuple is one row. An attribute value is one named entry in that tuple.</p></section>
+<section class="ra-card"><h3>Keys and references</h3><p>A key identifies a tuple. A foreign key refers to a key in another relation.</p></section>
+</div>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en" data-group="Query operations">
+  <article class="slide-content ra-slide">
+    <h2>How do I generate relations from base relations?</h2>
+    <div class="ra-stack">
+<div class="ra-stack">
+<p class="ra-question">Which students can we recommend as tutors because they have a grade better than 2.0?</p>
+<div class="ra-layout ra-layout--two">
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Students</caption><thead><tr><th scope="col">S_ID</th><th scope="col">Name</th><th scope="col">Birthday</th></tr></thead><tbody>
+<tr><td>1</td><td>Max</td><td>14.05.2001</td></tr>
+<tr><td>2</td><td>Miri</td><td>17.04.2000</td></tr>
+<tr><td>3</td><td>Sarah</td><td>18.09.2002</td></tr>
+<tr><td>4</td><td>Ben</td><td>07.06.2002</td></tr>
+</tbody></table></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Grade</caption><thead><tr><th scope="col">S_ID</th><th scope="col">S_Grade</th><th scope="col">Course</th><th scope="col">Semester</th></tr></thead><tbody>
+<tr><td>1</td><td>1.0</td><td>DB</td><td>WS23</td></tr>
+<tr><td>2</td><td>2.3</td><td>DB</td><td>WS23</td></tr>
+<tr><td>2</td><td>1.3</td><td>OOP</td><td>SS23</td></tr>
+<tr><td>3</td><td>4.0</td><td>OOP</td><td>SS22</td></tr>
+<tr><td>4</td><td>3.3</td><td>DB</td><td>WS23</td></tr>
+</tbody></table></div>
+</div>
+<div class="ra-route"><span>Base relations</span><b aria-hidden="true">→</b><span>Query operations</span><b aria-hidden="true">→</b><span>Result relation</span></div>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide">
+    <h2>Query operations on tables</h2>
+    <div class="ra-stack">
+<div class="ra-stack">
+<p class="ra-note">Relational algebra combines operations on relations to compute new relations from base relations.</p>
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>Values</h3><p>The relations in the database supply the inputs.</p></section>
+<section class="ra-card"><h3>Operations</h3><p>An operation produces a relation, which can be used as input to another operation.</p></section>
+</div>
+<p>Together the values and operations form an algebra that underlies declarative query languages such as SQL.</p>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide">
+    <h2>Relational algebra · Overview</h2>
+    <div class="ra-stack">
+<div class="ra-layout ra-layout--three">
+<section class="ra-card"><h3><span class="ra-operator">π</span>Projection</h3><p>Keep selected columns.</p><p class="ra-equation ra-equation--small"><math><mrow><msub><mo>π</mo><mrow><mi>Name</mi></mrow></msub><mo>(</mo><mi>Students</mi><mo>)</mo></mrow></math></p></section>
+<section class="ra-card"><h3><span class="ra-operator">σ</span>Selection</h3><p>Keep rows that satisfy a predicate.</p><p class="ra-equation ra-equation--small"><math><mrow><msub><mo>σ</mo><mrow><mi>Course</mi><mo>=</mo><mi>DB</mi></mrow></msub><mo>(</mo><mi>Grade</mi><mo>)</mo></mrow></math></p></section>
+<section class="ra-card"><h3><span class="ra-operator">×</span>Cross product</h3><p>Pair each row of one relation with each row of the other.</p><p class="ra-equation ra-equation--small"><math><mrow><mi>Students</mi><mo>×</mo><mi>Grade</mi></mrow></math></p></section>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide">
+    <h2>Projection · π</h2>
+    <div class="ra-stack">
+<div class="ra-stack">
+<p class="ra-note">Projection keeps the named attributes. Under set semantics, duplicate result tuples appear once.</p>
+<div class="ra-flow">
+<div class="ra-table-frame"><table class="ra-table"><caption>R</caption><thead><tr><th class="ra-cell-mark" scope="col">A</th><th scope="col">B</th></tr></thead><tbody>
+<tr><td class="ra-cell-mark">1</td><td>2</td></tr>
+<tr><td class="ra-cell-mark">1</td><td>3</td></tr>
+<tr><td class="ra-cell-mark">3</td><td>4</td></tr>
+</tbody></table></div>
+<span class="ra-arrow" aria-hidden="true">→</span>
+<div class="ra-table-frame"><table class="ra-table"><caption><math><mrow><msub><mo>π</mo><mrow><mi>A</mi></mrow></msub><mo>(</mo><mi>R</mi><mo>)</mo></mrow></math></caption><thead><tr><th class="ra-cell-mark" scope="col">A</th></tr></thead><tbody>
+<tr><td class="ra-cell-mark">1</td></tr>
+<tr><td class="ra-cell-mark">3</td></tr>
+</tbody></table></div>
+</div>
+<p class="ra-equation"><math><mrow><msub><mo>π</mo><mrow><mi>A</mi></mrow></msub><mo>(</mo><mi>R</mi><mo>)</mo><mo>=</mo><mo>{</mo><mo>(</mo><mn>1</mn><mo>)</mo><mo>,</mo><mo>(</mo><mn>3</mn><mo>)</mo><mo>}</mo></mrow></math></p>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide">
+    <h2>Projection · Augmentation</h2>
+    <div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-flow ra-flow--three">
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>R</caption><thead><tr><th class="ra-cell-mark" scope="col">A</th><th class="ra-cell-mark" scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead><tbody>
+<tr><td class="ra-cell-mark">1</td><td class="ra-cell-mark">2</td><td>3</td><td>4</td></tr>
+<tr><td class="ra-cell-mark">1</td><td class="ra-cell-mark">2</td><td>4</td><td>5</td></tr>
+<tr><td class="ra-cell-mark">6</td><td class="ra-cell-mark">7</td><td>8</td><td>9</td></tr>
+</tbody></table></div>
+<span class="ra-arrow" aria-hidden="true">→</span>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption><math><mrow><msub><mo>π</mo><mrow><mi>A</mi><mo>,</mo><mi>B</mi></mrow></msub><mo>(</mo><mi>R</mi><mo>)</mo></mrow></math></caption><thead><tr><th class="ra-cell-mark" scope="col">A</th><th scope="col">B</th></tr></thead><tbody>
+<tr><td class="ra-cell-mark">1</td><td>2</td></tr>
+<tr><td class="ra-cell-mark">6</td><td>7</td></tr>
+</tbody></table></div>
+<span class="ra-arrow" aria-hidden="true">→</span>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption><math><mrow><msub><mo>π</mo><mrow><mi>A</mi></mrow></msub><mo>(</mo><mi>R</mi><mo>)</mo></mrow></math></caption><thead><tr><th class="ra-cell-mark" scope="col">A</th></tr></thead><tbody>
+<tr><td class="ra-cell-mark">1</td></tr>
+<tr><td class="ra-cell-mark">6</td></tr>
+</tbody></table></div>
+</div>
+<p class="ra-equation"><math><mrow><msub><mo>π</mo><mrow><mi>A</mi></mrow></msub><mo>(</mo><msub><mo>π</mo><mrow><mi>A</mi><mo>,</mo><mi>B</mi></mrow></msub><mo>(</mo><mi>R</mi><mo>)</mo><mo>)</mo><mo>=</mo><msub><mo>π</mo><mrow><mi>A</mi></mrow></msub><mo>(</mo><mi>R</mi><mo>)</mo></mrow></math></p>
+<p class="ra-note">When the second projection selects a subset of the first, the direct projection produces the same result.</p>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide">
+    <h2>Selection · σ</h2>
+    <div class="ra-stack">
+<div class="ra-stack">
+<p class="ra-note">A selection preserves the schema and keeps only rows that satisfy the predicate.</p>
+<div class="ra-flow">
+<div class="ra-table-frame"><table class="ra-table"><caption>R</caption><thead><tr><th class="ra-cell-mark" scope="col">A</th><th scope="col">B</th></tr></thead><tbody>
+<tr class="ra-row-mark"><td class="ra-cell-mark">1</td><td>2</td></tr>
+<tr class="ra-row-mark"><td class="ra-cell-mark">1</td><td>3</td></tr>
+<tr><td class="ra-cell-mark">3</td><td>4</td></tr>
+</tbody></table></div>
+<span class="ra-arrow" aria-hidden="true">→</span>
+<div class="ra-table-frame"><table class="ra-table"><caption><math><mrow><msub><mo>σ</mo><mrow><mi>A</mi><mo>=</mo><mn>1</mn></mrow></msub><mo>(</mo><mi>R</mi><mo>)</mo></mrow></math></caption><thead><tr><th scope="col">A</th><th scope="col">B</th></tr></thead><tbody>
+<tr class="ra-row-mark"><td>1</td><td>2</td></tr>
+<tr class="ra-row-mark"><td>1</td><td>3</td></tr>
+</tbody></table></div>
+</div>
+<p class="ra-cheatsheet">Predicates can use =, ≠, &lt;, ≤, &gt; and ≥, combined with AND, OR and NOT.</p>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide">
+    <h2>Selection · Commutativity</h2>
+    <div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-branch"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>R</caption><thead><tr><th scope="col">A</th><th scope="col">B</th></tr></thead><tbody>
+<tr><td>1</td><td>2</td></tr>
+<tr><td>1</td><td>3</td></tr>
+<tr class="ra-row-mark"><td>1</td><td>4</td></tr>
+<tr><td>2</td><td>5</td></tr>
+<tr><td>3</td><td>4</td></tr>
+</tbody></table></div><div class="ra-branch__paths"><div><p><strong>Filter A first</strong></p><p class="ra-equation"><math><mrow><msub><mo>σ</mo><mrow><mi>B</mi><mo>=</mo><mn>4</mn></mrow></msub><mo>(</mo><msub><mo>σ</mo><mrow><mi>A</mi><mo>=</mo><mn>1</mn></mrow></msub><mo>(</mo><mi>R</mi><mo>)</mo><mo>)</mo></mrow></math></p></div><div><p><strong>Filter B first</strong></p><p class="ra-equation"><math><mrow><msub><mo>σ</mo><mrow><mi>A</mi><mo>=</mo><mn>1</mn></mrow></msub><mo>(</mo><msub><mo>σ</mo><mrow><mi>B</mi><mo>=</mo><mn>4</mn></mrow></msub><mo>(</mo><mi>R</mi><mo>)</mo><mo>)</mo></mrow></math></p></div></div><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Both paths</caption><thead><tr><th scope="col">A</th><th scope="col">B</th></tr></thead><tbody>
+<tr class="ra-row-mark"><td>1</td><td>4</td></tr>
+</tbody></table></div></div>
+<p class="ra-note">Both orders keep exactly the rows that satisfy A = 1 and B = 4.</p>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide">
+    <h2>Selection · Transposition</h2>
+    <div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-layout ra-layout--two">
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>R</caption><thead><tr><th class="ra-cell-mark" scope="col">A</th><th class="ra-cell-mark" scope="col">B</th><th scope="col">C</th></tr></thead><tbody>
+<tr class="ra-row-mark"><td class="ra-cell-mark">1</td><td class="ra-cell-mark">2</td><td>3</td></tr>
+<tr><td class="ra-cell-mark">4</td><td class="ra-cell-mark">5</td><td>6</td></tr>
+<tr><td class="ra-cell-mark">7</td><td class="ra-cell-mark">8</td><td>9</td></tr>
+</tbody></table></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Result of both paths</caption><thead><tr><th scope="col">A</th><th scope="col">B</th></tr></thead><tbody>
+<tr class="ra-row-mark"><td>1</td><td>2</td></tr>
+</tbody></table></div>
+</div>
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>Select, then project</h3><p class="ra-equation ra-equation--small"><math><mrow><msub><mo>π</mo><mrow><mi>A</mi><mo>,</mo><mi>B</mi></mrow></msub><mo>(</mo><msub><mo>σ</mo><mrow><mi>A</mi><mo>=</mo><mn>1</mn></mrow></msub><mo>(</mo><mi>R</mi><mo>)</mo><mo>)</mo></mrow></math></p></section>
+<section class="ra-card"><h3>Project, then select</h3><p class="ra-equation ra-equation--small"><math><mrow><msub><mo>σ</mo><mrow><mi>A</mi><mo>=</mo><mn>1</mn></mrow></msub><mo>(</mo><msub><mo>π</mo><mrow><mi>A</mi><mo>,</mo><mi>B</mi></mrow></msub><mo>(</mo><mi>R</mi><mo>)</mo><mo>)</mo></mrow></math></p></section>
+</div>
+<p class="ra-note">The projection can move before the selection only if it keeps the attributes needed by the predicate.</p>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide">
+    <h2>Cross product · ×</h2>
+    <div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-flow">
+<div class="ra-layout ra-layout--two">
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>R</caption><thead><tr><th class="ra-cell-mark" scope="col">A</th></tr></thead><tbody>
+<tr><td class="ra-cell-mark">1</td></tr>
+<tr><td class="ra-cell-mark">2</td></tr>
+</tbody></table></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>S</caption><thead><tr><th class="ra-cell-mark" scope="col">B</th></tr></thead><tbody>
+<tr><td class="ra-cell-mark">x</td></tr>
+<tr><td class="ra-cell-mark">y</td></tr>
+<tr><td class="ra-cell-mark">z</td></tr>
+</tbody></table></div>
+</div>
+<span class="ra-arrow" aria-hidden="true">→</span>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>R × S</caption><thead><tr><th scope="col">A</th><th scope="col">B</th></tr></thead><tbody>
+<tr class="ra-row-mark"><td>1</td><td>x</td></tr>
+<tr class="ra-row-mark"><td>1</td><td>y</td></tr>
+<tr class="ra-row-mark"><td>1</td><td>z</td></tr>
+<tr><td>2</td><td>x</td></tr>
+<tr><td>2</td><td>y</td></tr>
+<tr><td>2</td><td>z</td></tr>
+</tbody></table></div>
+</div>
+<div class="ra-layout ra-layout--two">
+<p class="ra-note"><strong>A = 1</strong> → (1, x), (1, y), (1, z)</p>
+<p class="ra-note"><strong>A = 2</strong> → (2, x), (2, y), (2, z)</p>
+</div>
+<p class="ra-small">Two rows paired with three rows make six tuples. Qualify any shared attribute names with the relation name.</p>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide">
+    <h2>From base relations to a tutor list</h2>
+    <div class="ra-stack">
+<div class="ra-stack">
+<p class="ra-question">Recommend students who have at least one grade better than 2.0.</p>
+<div class="ra-layout ra-layout--two">
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Students</caption><thead><tr><th class="ra-cell-mark" scope="col">S_ID <span class="ra-chip">PK</span></th><th scope="col">Name</th><th scope="col">Birthday</th></tr></thead><tbody>
+<tr><td class="ra-cell-mark">1</td><td>Max</td><td>14.05.2001</td></tr>
+<tr><td class="ra-cell-mark">2</td><td>Miri</td><td>17.04.2000</td></tr>
+<tr><td class="ra-cell-mark">3</td><td>Sarah</td><td>18.09.2002</td></tr>
+<tr><td class="ra-cell-mark">4</td><td>Ben</td><td>07.06.2002</td></tr>
+</tbody></table></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Grade</caption><thead><tr><th class="ra-cell-mark" scope="col">S_ID <span class="ra-chip">FK</span></th><th scope="col">S_Grade</th><th scope="col">Course</th><th scope="col">Semester</th></tr></thead><tbody>
+<tr><td class="ra-cell-mark">1</td><td>1.0</td><td>DB</td><td>WS23</td></tr>
+<tr><td class="ra-cell-mark">2</td><td>2.3</td><td>DB</td><td>WS23</td></tr>
+<tr><td class="ra-cell-mark">2</td><td>1.3</td><td>OOP</td><td>SS23</td></tr>
+<tr><td class="ra-cell-mark">3</td><td>4.0</td><td>OOP</td><td>SS22</td></tr>
+<tr><td class="ra-cell-mark">4</td><td>3.3</td><td>DB</td><td>WS23</td></tr>
+</tbody></table></div>
+</div>
+<div class="ra-route"><span>Students × Grade</span><b aria-hidden="true">→</b><span>Match S_ID and filter grades</span><b aria-hidden="true">→</b><span>Project tutor names</span></div>
+<p class="ra-note">Start with the candidate pairs. Keep pairs belonging to the same student.</p>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide">
+    <h2>Tutor list · Worked solution</h2>
+    <div class="ra-stack">
+<div class="ra-stack">
+<p class="ra-equation ra-equation--small"><math><mrow><msub><mo>π</mo><mrow><mi>Name</mi></mrow></msub><mo>(</mo><msub><mo>σ</mo><mrow><mi>Students.S_ID</mi><mo>=</mo><mi>Grade.S_ID</mi><mo>∧</mo><mi>S_Grade</mi><mo>&lt;</mo><mn>2.0</mn></mrow></msub><mo>(</mo><mi>Students</mi><mo>×</mo><mi>Grade</mi><mo>)</mo><mo>)</mo></mrow></math></p>
+<div class="ra-flow">
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Matching records</caption><thead><tr><th class="ra-cell-mark" scope="col">S_ID</th><th scope="col">Name</th><th class="ra-cell-mark" scope="col">S_Grade</th><th scope="col">Course</th></tr></thead><tbody>
+<tr><td class="ra-cell-mark">1</td><td>Max</td><td class="ra-cell-mark">1.0</td><td>DB</td></tr>
+<tr><td class="ra-cell-mark">2</td><td>Miri</td><td class="ra-cell-mark">1.3</td><td>OOP</td></tr>
+</tbody></table></div>
+<span class="ra-arrow" aria-hidden="true">→</span>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Tutor names</caption><thead><tr><th class="ra-cell-mark" scope="col">Name</th></tr></thead><tbody>
+<tr><td class="ra-cell-mark">Max</td></tr>
+<tr><td class="ra-cell-mark">Miri</td></tr>
+</tbody></table></div>
+</div>
+<p class="ra-note">A smaller numeric grade is better in this example. Match each grade to its student before projecting the name.</p>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide">
+    <h2>Another example · Find the grandchildren</h2>
+    <div class="ra-stack">
+<div class="ra-stack">
+<p class="ra-question">List each person together with their child and grandchild.</p>
+<div class="ra-table-frame"><table class="ra-table"><caption>Parent–child relation</caption><thead><tr><th scope="col">Person</th><th scope="col">Child</th></tr></thead><tbody>
+<tr><td>Charles the Great</td><td>Louis the Pious</td></tr>
+<tr><td>Louis the Pious</td><td>Lothar the I</td></tr>
+<tr><td>Louis the Pious</td><td>Charles the Bald</td></tr>
+<tr><td>Lothar the I</td><td>Louis the II</td></tr>
+</tbody></table></div>
+<p class="ra-note">Use the same relation twice: once for the parent–child link and once for the child–grandchild link.</p>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide">
+    <h2>Another example · Worked solution</h2>
+    <div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-route"><span>R₁.Person</span><b aria-hidden="true">→</b><span>R₁.Child = R₂.Person</span><b aria-hidden="true">→</b><span>R₂.Child</span></div>
+<div class="ra-table-frame"><table class="ra-table"><caption>Parent–child–grandchild</caption><thead><tr><th scope="col">Person</th><th class="ra-cell-mark" scope="col">Child</th><th scope="col">Grandchild</th></tr></thead><tbody>
+<tr><td>Charles the Great</td><td class="ra-cell-mark">Louis the Pious</td><td>Lothar the I</td></tr>
+<tr><td>Charles the Great</td><td class="ra-cell-mark">Louis the Pious</td><td>Charles the Bald</td></tr>
+<tr><td>Louis the Pious</td><td class="ra-cell-mark">Lothar the I</td><td>Louis the II</td></tr>
+</tbody></table></div>
+<p class="ra-equation ra-equation--small"><math><mrow><msub><mo>π</mo><mrow><mi>R1.Person</mi><mo>,</mo><mi>R1.Child</mi><mo>,</mo><mi>R2.Child</mi></mrow></msub><mo>(</mo><msub><mo>σ</mo><mrow><mi>R1.Child</mi><mo>=</mo><mi>R2.Person</mi></mrow></msub><mo>(</mo><mi>R1</mi><mo>×</mo><mi>R2</mi><mo>)</mo><mo>)</mo></mrow></math></p>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en" data-group="Set operations">
+  <article class="slide-content ra-slide">
+    <h2>Set operations · Union</h2>
+    <div class="ra-stack">
+<div class="ra-stack">
+<p class="ra-note">Keep every tuple that occurs in either relation. The shared tuple appears once.</p>
+<div class="ra-layout ra-layout--three">
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>R</caption><thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead><tbody>
+<tr><td>1</td><td>2</td><td>3</td></tr>
+<tr class="ra-row-mark"><td>4</td><td>5</td><td>6</td></tr>
+</tbody></table></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>S</caption><thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead><tbody>
+<tr class="ra-row-mark"><td>4</td><td>5</td><td>6</td></tr>
+<tr><td>7</td><td>8</td><td>9</td></tr>
+</tbody></table></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>R ∪ S</caption><thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead><tbody>
+<tr><td>1</td><td>2</td><td>3</td></tr>
+<tr class="ra-row-mark"><td>4</td><td>5</td><td>6</td></tr>
+<tr><td>7</td><td>8</td><td>9</td></tr>
+</tbody></table></div>
+</div>
+<p class="ra-small">Use corresponding attributes with compatible domains.</p>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide">
+    <h2>Example · Union</h2>
+    <div class="ra-stack">
+<div class="ra-stack">
+<p class="ra-question">Which student IDs belong to students born before 2001 or with a DB grade better than 2.0?</p>
+<div class="ra-layout ra-layout--two">
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Students</caption><thead><tr><th scope="col">S_ID</th><th scope="col">Name</th><th scope="col">Birthday</th></tr></thead><tbody>
+<tr><td>1</td><td>Max</td><td>14.05.2001</td></tr>
+<tr><td>2</td><td>Miri</td><td>17.04.2000</td></tr>
+<tr><td>3</td><td>Sarah</td><td>18.09.2002</td></tr>
+<tr><td>4</td><td>Ben</td><td>07.06.2002</td></tr>
+</tbody></table></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Grade</caption><thead><tr><th scope="col">S_ID</th><th scope="col">S_Grade</th><th scope="col">Course</th><th scope="col">Semester</th></tr></thead><tbody>
+<tr><td>1</td><td>1.0</td><td>DB</td><td>WS23</td></tr>
+<tr><td>2</td><td>2.3</td><td>DB</td><td>WS23</td></tr>
+<tr><td>2</td><td>1.3</td><td>OOP</td><td>SS23</td></tr>
+<tr><td>3</td><td>4.0</td><td>OOP</td><td>SS22</td></tr>
+<tr><td>4</td><td>3.3</td><td>DB</td><td>WS23</td></tr>
+</tbody></table></div>
+</div>
+<div class="ra-route"><span>Select on Birthday</span><b aria-hidden="true">→</b><span>Select on Course and S_Grade</span><b aria-hidden="true">→</b><span>Project S_ID and take the union</span></div>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide">
+    <h2>Example · Union solution</h2>
+    <div class="ra-stack">
+<div class="ra-stack">
+<p class="ra-equation ra-equation--small"><math><mrow><msub><mo>π</mo><mrow><mi>S_ID</mi></mrow></msub><mo>(</mo><msub><mo>σ</mo><mrow><mi>Birthday</mi><mo>&lt;</mo><mn>2001</mn><mo>-</mo><mn>01</mn><mo>-</mo><mn>01</mn></mrow></msub><mo>(</mo><mi>Students</mi><mo>)</mo><mo>)</mo><mo>∪</mo><msub><mo>π</mo><mrow><mi>S_ID</mi></mrow></msub><mo>(</mo><msub><mo>σ</mo><mrow><mi>Course</mi><mo>=</mo><mi>DB</mi><mo>∧</mo><mi>S_Grade</mi><mo>&lt;</mo><mn>2.0</mn></mrow></msub><mo>(</mo><mi>Grade</mi><mo>)</mo><mo>)</mo></mrow></math></p>
+<div class="ra-layout ra-layout--three">
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Born before 2001</caption><thead><tr><th scope="col">S_ID</th></tr></thead><tbody>
+<tr><td>2</td></tr>
+</tbody></table></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>DB grade better than 2.0</caption><thead><tr><th scope="col">S_ID</th></tr></thead><tbody>
+<tr><td>1</td></tr>
+</tbody></table></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Union result</caption><thead><tr><th class="ra-cell-mark" scope="col">S_ID</th></tr></thead><tbody>
+<tr><td class="ra-cell-mark">1</td></tr>
+<tr><td class="ra-cell-mark">2</td></tr>
+</tbody></table></div>
+</div>
+<p class="ra-note">Miri qualifies through the birth-date condition. Max qualifies through the DB grade.</p>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide">
+    <h2>Set operations · Difference</h2>
+    <div class="ra-stack">
+<div class="ra-stack">
+<p class="ra-note">Keep tuples in R that do not occur in S. The inputs have a direction: R − S starts from R.</p>
+<div class="ra-layout ra-layout--three">
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>R</caption><thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead><tbody>
+<tr><td>1</td><td>2</td><td>3</td></tr>
+<tr class="ra-row-mark"><td>4</td><td>5</td><td>6</td></tr>
+</tbody></table></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>S</caption><thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead><tbody>
+<tr class="ra-row-mark"><td>4</td><td>5</td><td>6</td></tr>
+<tr><td>7</td><td>8</td><td>9</td></tr>
+</tbody></table></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>R − S</caption><thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead><tbody>
+<tr><td>1</td><td>2</td><td>3</td></tr>
+</tbody></table></div>
+</div>
+<p class="ra-small">Use corresponding attributes with compatible domains.</p>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide">
+    <h2>Set operations · Intersection</h2>
+    <div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-stack">
+<p class="ra-note">Keep tuples common to both relations.</p>
+<div class="ra-layout ra-layout--three">
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>R</caption><thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead><tbody>
+<tr><td>1</td><td>2</td><td>3</td></tr>
+<tr class="ra-row-mark"><td>4</td><td>5</td><td>6</td></tr>
+</tbody></table></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>S</caption><thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead><tbody>
+<tr class="ra-row-mark"><td>4</td><td>5</td><td>6</td></tr>
+<tr><td>7</td><td>8</td><td>9</td></tr>
+</tbody></table></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>R ∩ S</caption><thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead><tbody>
+<tr class="ra-row-mark"><td>4</td><td>5</td><td>6</td></tr>
+</tbody></table></div>
+</div>
+<p class="ra-small">Use corresponding attributes with compatible domains.</p>
+</div>
+<p class="ra-equation"><math><mrow><mi>R</mi><mo>∩</mo><mi>S</mi><mo>=</mo><mi>R</mi><mo>−</mo><mo>(</mo><mi>R</mi><mo>−</mo><mi>S</mi><mo>)</mo></mrow></math></p>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide">
+    <h2>Set operations · Laws for transformation</h2>
+    <div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>Apply the set operation first</h3><p class="ra-equation ra-equation--small"><math><mrow><msub><mo>σ</mo><mrow><mi>A</mi><mo>=</mo><mn>4</mn></mrow></msub><mo>(</mo><mi>R</mi><mo>∪</mo><mi>S</mi><mo>)</mo></mrow></math></p></section>
+<section class="ra-card"><h3>Apply selection first</h3><p class="ra-equation ra-equation--small"><math><mrow><msub><mo>σ</mo><mrow><mi>A</mi><mo>=</mo><mn>4</mn></mrow></msub><mo>(</mo><mi>R</mi><mo>)</mo><mo>∪</mo><msub><mo>σ</mo><mrow><mi>A</mi><mo>=</mo><mn>4</mn></mrow></msub><mo>(</mo><mi>S</mi><mo>)</mo></mrow></math></p></section>
+</div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Same result in both cases</caption><thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead><tbody>
+<tr class="ra-row-mark"><td>4</td><td>5</td><td>6</td></tr>
+</tbody></table></div>
+<p class="ra-note">Selection distributes over union, intersection and difference when the predicate applies to both inputs.</p>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide">
+    <h2>Relational Algebra Summary</h2>
+    <div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-summary"><span class="ra-operator">π</span><strong>Projection</strong><span>Keep Name → Max, Miri, Sarah, Ben</span></div>
+<div class="ra-summary"><span class="ra-operator">σ</span><strong>Selection</strong><span>Keep Course = DB → three grade rows</span></div>
+<div class="ra-summary"><span class="ra-operator">×</span><strong>Cross product</strong><span>Pair 2 rows with 3 rows → 6 tuples</span></div>
+<div class="ra-summary"><span class="ra-operator">∪</span><strong>Union</strong><span>Combine {1, 2} and {2, 3} → {1, 2, 3}</span></div>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en" data-group="Application and discussion">
+  <article class="slide-content ra-slide">
+    <h2>Application example · Match the keys</h2>
+    <div class="ra-stack">
+<div class="ra-stack">
+<p class="ra-question">Find bicycles made in Germany with a size of 22 inches.</p>
+<div class="ra-layout ra-layout--wide">
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Bike (B)</caption><thead><tr><th scope="col">BName <span class="ra-chip">PK</span></th><th class="ra-cell-mark" scope="col">BManufacturer <span class="ra-chip">FK</span></th><th scope="col">BSize</th></tr></thead><tbody>
+<tr><td>Stereo 150</td><td class="ra-cell-mark">Cube</td><td>22</td></tr>
+<tr><td>Balance bike</td><td class="ra-cell-mark">Puky</td><td>8</td></tr>
+</tbody></table></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Manufacturer (M)</caption><thead><tr><th class="ra-cell-mark" scope="col">MName <span class="ra-chip">PK</span></th><th class="ra-cell-mark" scope="col">MCountry <span class="ra-chip">FK</span></th></tr></thead><tbody>
+<tr><td class="ra-cell-mark">Cube</td><td class="ra-cell-mark">49</td></tr>
+<tr><td class="ra-cell-mark">Puky</td><td class="ra-cell-mark">49</td></tr>
+<tr><td class="ra-cell-mark">Yeti Cycles</td><td class="ra-cell-mark">1</td></tr>
+</tbody></table></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Country (C)</caption><thead><tr><th class="ra-cell-mark" scope="col">CCode <span class="ra-chip">PK</span></th><th scope="col">CName</th></tr></thead><tbody>
+<tr><td class="ra-cell-mark">49</td><td>DE</td></tr>
+<tr><td class="ra-cell-mark">1</td><td>USA</td></tr>
+</tbody></table></div>
+</div>
+<p class="ra-link"><b>Bike.BManufacturer</b><span aria-hidden="true">→</span><b>Manufacturer.MName</b> </p>
+<p class="ra-link"><b>Manufacturer.MCountry</b><span aria-hidden="true">→</span><b>Country.CCode</b> </p>
+<p class="ra-note">The two references follow the path from a bicycle to its manufacturer and then to its country.</p>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide">
+    <h2>Application example · Derive the result</h2>
+    <div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-layout ra-layout--wide">
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Bike (B)</caption><thead><tr><th scope="col">BName <span class="ra-chip">PK</span></th><th class="ra-cell-mark" scope="col">BManufacturer <span class="ra-chip">FK</span></th><th scope="col">BSize</th></tr></thead><tbody>
+<tr><td>Stereo 150</td><td class="ra-cell-mark">Cube</td><td>22</td></tr>
+<tr><td>Balance bike</td><td class="ra-cell-mark">Puky</td><td>8</td></tr>
+</tbody></table></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Manufacturer (M)</caption><thead><tr><th class="ra-cell-mark" scope="col">MName <span class="ra-chip">PK</span></th><th class="ra-cell-mark" scope="col">MCountry <span class="ra-chip">FK</span></th></tr></thead><tbody>
+<tr><td class="ra-cell-mark">Cube</td><td class="ra-cell-mark">49</td></tr>
+<tr><td class="ra-cell-mark">Puky</td><td class="ra-cell-mark">49</td></tr>
+<tr><td class="ra-cell-mark">Yeti Cycles</td><td class="ra-cell-mark">1</td></tr>
+</tbody></table></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Country (C)</caption><thead><tr><th class="ra-cell-mark" scope="col">CCode <span class="ra-chip">PK</span></th><th scope="col">CName</th></tr></thead><tbody>
+<tr><td class="ra-cell-mark">49</td><td>DE</td></tr>
+<tr><td class="ra-cell-mark">1</td><td>USA</td></tr>
+</tbody></table></div>
+</div>
+<p class="ra-equation ra-equation--small"><math><mrow><msub><mo>π</mo><mrow><mi>BName</mi></mrow></msub><mo>(</mo><msub><mo>σ</mo><mrow><mi>BSize</mi><mo>=</mo><mn>22</mn><mo>∧</mo><mi>CName</mi><mo>=</mo><mi>DE</mi></mrow></msub><mo>(</mo><msub><mo>σ</mo><mrow><mi>BManufacturer</mi><mo>=</mo><mi>MName</mi><mo>∧</mo><mi>MCountry</mi><mo>=</mo><mi>CCode</mi></mrow></msub><mo>(</mo><mi>B</mi><mo>×</mo><mi>M</mi><mo>×</mo><mi>C</mi><mo>)</mo><mo>)</mo><mo>)</mo></mrow></math></p>
+<div class="ra-layout ra-layout--three">
+<section class="ra-card"><h3><span class="ra-counter" aria-hidden="true">1</span>Match the keys</h3><p>Keep the correct manufacturer and country for each bicycle.</p></section>
+<section class="ra-card"><h3><span class="ra-counter" aria-hidden="true">2</span>Apply the filters</h3><p>Keep size 22 and country DE.</p></section>
+<section class="ra-card"><h3><span class="ra-counter" aria-hidden="true">3</span>Project BName</h3><p><strong>Stereo 150</strong></p></section>
+</div>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide">
+    <h2>Independence and completeness</h2>
+    <div class="ra-stack">
+<div class="ra-stack">
+<section class="ra-card"><h3>Relational completeness</h3><p>A query language is relationally complete if it can express every operation of relational algebra.</p></section>
+<section class="ra-card"><h3>An independent, complete basis</h3><p class="ra-equation"><math><mrow><mi>Ω</mi><mo>=</mo><mo>{</mo><mi>π</mi><mo>,</mo><mi>σ</mi><mo>,</mo><mo>×</mo><mo>,</mo><mo>∪</mo><mo>,</mo><mo>−</mo><mo>}</mo></mrow></math></p><p>No operation in the basis can be omitted without losing completeness. An alternative basis uses join and renaming in place of the cross product.</p></section>
+<p class="ra-note">A language is relationally complete if it can express all operations in the basis. SQL is relationally complete.</p>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide">
+    <h2>Discussion</h2>
+    <div class="ra-stack">
+<ol class="ra-questions"><li class="ra-card"><span class="ra-counter" aria-hidden="true">1</span>Which structural elements of the relational data model are we familiar with?</li><li class="ra-card"><span class="ra-counter" aria-hidden="true">2</span>What relational algebra operations are there?</li><li class="ra-card"><span class="ra-counter" aria-hidden="true">3</span>Which set of relational algebra operations is relationally complete and independent? Why is this important?</li><li class="ra-card"><span class="ra-counter" aria-hidden="true">4</span>Which integrity constraints do we know from the relational data model?</li></ol>
+    </div>
+  </article>
+</template>
+</body>
+</html>

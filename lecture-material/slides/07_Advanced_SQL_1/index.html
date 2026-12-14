@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced SQL · Part 1 · Databases</title>
+<link rel="stylesheet" href="../theme.css">
+<script src="../player.js" defer></script>
+<script src="../SQL-Test/query.js" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <symbol id="list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1m-1 6h1m-1 6h1"/></symbol>
+  <symbol id="screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+  <symbol id="pages" viewBox="0 0 24 24"><path d="M12 6c-3-3-6-3-10-2v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-4-1-7-1-10 2v15"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></symbol>
+  <symbol id="collapse" viewBox="0 0 24 24"><path d="M3 9h6V3m12 6h-6V3M9 21v-6H3m12 6v-6h6"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+</svg>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="identity">
+      <button type="button" class="button icon-button index-toggle" id="index-toggle" aria-label="Folienübersicht" aria-controls="sidebar" aria-expanded="false"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#list"/></svg></button>
+      <span class="mark" aria-hidden="true"></span>
+      <div><div class="course">Databases</div><h1>Advanced SQL · Part 1</h1></div>
+    </div>
+    <div class="top-actions">
+      <div class="modes" role="group" aria-label="Ansicht">
+        <button type="button" class="mode" id="present-mode" aria-pressed="true"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#screen"/></svg><span>Vortrag</span></button>
+        <button type="button" class="mode" id="read-mode" aria-pressed="false"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#pages"/></svg><span>Skript</span></button>
+      </div>
+      <button type="button" class="button icon-button" id="fullscreen" title="Vollbild (F)" aria-label="Vollbild"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#expand"/></svg></button>
+    </div>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar" id="sidebar" aria-labelledby="index-title">
+      <div class="index-head">
+        <h2 id="index-title">Folienübersicht</h2>
+        <label class="sr-only" for="search">Folien durchsuchen</label>
+        <input id="search" class="search" type="search" placeholder="Folien durchsuchen …" autocomplete="off">
+      </div>
+      <nav class="index" id="index" aria-label="Folien"></nav>
+      <p class="empty" id="empty" role="status" hidden>Keine passenden Folien.</p>
+    </aside>
+    <button class="shade" type="button" id="shade" aria-label="Folienübersicht schließen"></button>
+    <main class="main">
+      <div class="player" id="player">
+        <div class="viewport" id="viewport"><div class="frame" id="frame" role="region" aria-label="Aktuelle Folie"></div></div>
+        <footer class="controls">
+          <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+          <div id="caption" class="caption" lang="en" aria-hidden="true"></div>
+          <div class="arrows">
+            <button type="button" class="button icon-button" id="previous" title="Zurück (←)" aria-label="Vorherige Folie"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#left"/></svg></button>
+            <span class="counter" id="counter" aria-hidden="true"></span>
+            <button type="button" class="button icon-button next" id="next" title="Weiter (→)" aria-label="Nächste Folie"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#right"/></svg></button>
+            <button type="button" class="button icon-button exit-fullscreen" id="exit-fullscreen" title="Vollbild beenden (Esc)" aria-label="Vollbild beenden"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#collapse"/></svg></button>
+          </div>
+          <span class="sr-only" id="announcement" role="status"></span>
+        </footer>
+      </div>
+      <section id="reader" class="reader" aria-label="Folienskript" hidden>
+        <div class="reader-inner" id="reader-inner">
+          <div class="reader-actions"><button type="button" class="button" id="print">Skript drucken</button></div>
+        </div>
+      </section>
+      <noscript><p>Aktiviere JavaScript, um die Folien zu öffnen.</p></noscript>
+    </main>
+  </div>
+</div>
+<template data-slide lang="en" data-title="Advanced SQL · Part 1" data-group="BikeStore and aggregation" data-source-slide="1">
+<div class="slide-cover">
+<div class="slide-cover__brand"><img src="../assets/th-rosenheim.svg" width="152" height="48" alt="Technische Hochschule Rosenheim" lang="de"></div>
+<div class="slide-cover__panel"><p class="slide-cover__course">Databases · Chapter 7</p><h2>Advanced SQL · Part 1</h2><p class="slide-cover__author">Aggregates, outer joins, top-k and sorting<br>Kai Höfig</p></div>
+</div>
+</template>
+<template data-slide lang="en" data-title="The BikeStore sample database" data-group="BikeStore and aggregation" data-source-slide="2">
+<article class="slide-content ra-slide lecture-slide as1-slide"><h2>The BikeStore sample database</h2><div class="ra-stack"><figure class="as1-schema"><img src="images/bikestore.png" alt="Crow’s Foot diagram for the BikeStore sales and production schemas. Customers place orders, orders have items, items reference products, and stores hold product stock."><figcaption>BikeStore sample schema · <a href="https://www.sqlservertutorial.net/sql-server-sample-database/">SQL Server Tutorial</a></figcaption></figure>
+<aside class="ra-note">Crow’s Foot marks make the key relationships and multiplicities compact enough for technical documentation.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="SQL core: Logical query processing" data-group="BikeStore and aggregation" data-source-slide="3">
+<article class="slide-content ra-slide lecture-slide as1-slide"><h2>SQL core: Logical query processing</h2><div class="ra-stack"><div class="ra-route"><span>FROM</span> <b aria-hidden="true">→</b> <span>WHERE</span> <b aria-hidden="true">→</b> <span>GROUP BY</span> <b aria-hidden="true">→</b> <span>HAVING</span> <b aria-hidden="true">→</b> <span>SELECT</span> <b aria-hidden="true">→</b> <span>ORDER BY</span></div>
+<div class="ra-layout ra-layout--three"><section class="ra-card"><h3>Build and filter input</h3><p>FROM selects sources and aliases. JOIN combines sources. WHERE applies row predicates, including subqueries.</p></section>
+<section class="ra-card"><h3>Group and filter summaries</h3><p>GROUP BY forms groups. HAVING applies group predicates.</p></section>
+<section class="ra-card"><h3>Shape the result</h3><p>SELECT computes output columns and expressions. ORDER BY defines the result order.</p></section></div>
+<aside class="ra-note">This is the logical order for the clauses shown. The query optimizer chooses a physical execution plan.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Aggregate functions and grouping" data-group="BikeStore and aggregation" data-source-slide="4">
+<article class="slide-content ra-slide lecture-slide as1-slide"><h2>Aggregate functions and grouping</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>One aggregate for the input</h3><p>Find the overall average list price or the total number of customers.</p></section>
+<section class="ra-card"><h3>One aggregate per group</h3><p>Find the average price by product group or the total order value per customer.</p></section></div>
+<pre class="ra-code"><code>SELECT COUNT(*) AS Customer_count
+FROM customers;</code></pre>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Customer count</caption><thead><tr><th scope="col">Dataset</th><th scope="col">Customer_count</th></tr></thead><tbody><tr><td>Original lecture snapshot</td><td>1445</td></tr><tr><td>SQL Lab BikeStore</td><td>727</td></tr></tbody></table></div></div></article>
+</template>
+<template data-slide lang="en" data-title="How many animals are in the zoo?" data-group="BikeStore and aggregation" data-sql-example="ch07-1-4">
+<article class="slide-content sql-demo lecture-demo as1-slide"><h2>How many animals are in the zoo?</h2><p class="sql-demo__lead">COUNT(*) counts every row in the selected input.</p><div class="sql-demo__grid"><form class="sql-demo__panel" data-sql-form data-sql-example="ch07-1-4">
+<label class="sql-demo__label">SQL query<textarea name="sql" rows="8" maxlength="10000" spellcheck="false" autocapitalize="off" autocomplete="off">SELECT COUNT(*) AS Animals
+FROM Animal;</textarea></label>
+<div class="sql-demo__actions"><button type="submit" class="button next">Run query</button><button type="reset" class="button">Reset example</button></div>
+</form><section class="sql-demo__panel sql-demo__result" aria-label="Query result">
+<h3>Query result</h3><p data-sql-feedback role="status">Example result · 1 row shown</p>
+<div class="sql-demo__table" data-sql-output tabindex="0" role="region" aria-label="Result rows"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Animals</th></tr></thead><tbody><tr><td>24</td></tr></tbody></table></div></div>
+</section></div><p class="sql-demo__tip"><strong>Try it</strong> · Compare the total with the number in one compound by adding a WHERE condition.</p>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · The PostgreSQL lab uses the public schema. The T-SQL example uses dbo.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Aggregate functions in Transact-SQL" data-group="BikeStore and aggregation" data-source-slide="5">
+<article class="slide-content ra-slide lecture-slide as1-slide"><h2>Aggregate functions in Transact-SQL</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Core aggregate functions</caption><thead><tr><th scope="col">Function</th><th scope="col">Result</th></tr></thead><tbody><tr><td>COUNT(*)</td><td>Number of input rows</td></tr><tr><td>COUNT(expression)</td><td>Number of non-NULL expression values</td></tr><tr><td>SUM, AVG</td><td>Sum or arithmetic mean of numeric values</td></tr><tr><td>MIN, MAX</td><td>Smallest or largest value</td></tr><tr><td>STDEV, VAR</td><td>Sample standard deviation or variance</td></tr></tbody></table></div>
+<aside class="ra-note">Use a column or a scalar expression as the argument. COUNT also supports * to count rows.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="DISTINCT, ALL and NULL in aggregates" data-group="BikeStore and aggregation" data-source-slide="6">
+<article class="slide-content ra-slide lecture-slide as1-slide"><h2>DISTINCT, ALL and NULL in aggregates</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>DISTINCT</h3><p>Discard duplicate argument values before aggregation.</p>
+<pre class="ra-code"><code>COUNT(DISTINCT state)</code></pre></section>
+<section class="ra-card"><h3>ALL</h3><p>Keep duplicate argument values. This is the default where ALL is supported.</p>
+<pre class="ra-code"><code>SUM(ALL list_price)</code></pre></section></div>
+<aside class="ra-note">The aggregates in this example skip NULL argument values. COUNT(*) counts rows regardless of their column values.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Aggregate functions · examples" data-group="BikeStore and aggregation" data-source-slide="7">
+<article class="slide-content ra-slide lecture-slide as1-slide"><h2>Aggregate functions · examples</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>How many states?</h3><pre class="ra-code"><code>SELECT COUNT(DISTINCT state)
+FROM customers;</code></pre></section>
+<section class="ra-card"><h3>Longest planned delivery</h3><pre class="ra-code"><code>SELECT MAX(required_date - order_date)
+FROM orders;</code></pre></section></div>
+<section class="ra-card"><h3>Count the customers with a phone number</h3><pre class="ra-code"><code>SELECT COUNT(*) FROM customers WHERE phone IS NOT NULL;
+SELECT COUNT(phone) FROM customers;</code></pre></section></div><aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · Subtracting two PostgreSQL date values returns days. T-SQL uses DATEDIFF(day, …).</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Aggregates in a subquery" data-group="BikeStore and aggregation" data-source-slide="8">
+<article class="slide-content ra-slide lecture-slide as1-slide"><h2>Aggregates in a subquery</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Use one value as a filter</h3><pre class="ra-code"><code>SELECT product_name
+FROM products
+WHERE list_price &gt; (
+  SELECT AVG(list_price)
+  FROM products
+);</code></pre></section>
+<section class="ra-card"><h3>Use one value in a calculation</h3><pre class="ra-code"><code>SELECT p.product_name,
+       p.list_price - a.price AS Difference
+FROM products AS p
+CROSS JOIN (
+  SELECT AVG(list_price) AS price
+  FROM products
+) AS a;</code></pre></section></div>
+<aside class="ra-note">The inner query returns one aggregate value. The outer query can compare each product against it.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Grouping with GROUP BY" data-group="BikeStore and aggregation" data-source-slide="9">
+<article class="slide-content ra-slide lecture-slide as1-slide lecture-compact"><h2>Grouping with GROUP BY</h2><div class="ra-stack"><pre class="ra-code"><code>SELECT brand_id, COUNT(product_name) AS Product_count
+FROM products
+GROUP BY brand_id;</code></pre>
+<div class="ra-layout ra-layout--detail"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>BikeStore excerpt</caption><thead><tr><th scope="col">brand_id</th><th scope="col">product_name</th></tr></thead><tbody><tr><td>4</td><td>Pure Cycles Vine 8-Speed - 2016</td></tr><tr><td>4</td><td>Pure Cycles Western 3-Speed - Women&#x27;s - 2015/2016</td></tr><tr><td>4</td><td>Pure Cycles William 3-Speed - 2016</td></tr><tr><td>5</td><td>Ritchey Timberwolf Frameset - 2016</td></tr></tbody></table></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Counts for this excerpt</caption><thead><tr><th scope="col">brand_id</th><th scope="col">Product_count</th></tr></thead><tbody><tr><td>4</td><td>3</td></tr><tr><td>5</td><td>1</td></tr></tbody></table></div></div></div></article>
+</template>
+<template data-slide lang="en" data-title="How many animals live in each compound?" data-group="BikeStore and aggregation" data-sql-example="ch07-1-9">
+<article class="slide-content sql-demo lecture-demo as1-slide"><h2>How many animals live in each compound?</h2><p class="sql-demo__lead">GROUP BY returns one row per compound, with a count for that group.</p><div class="sql-demo__grid"><form class="sql-demo__panel" data-sql-form data-sql-example="ch07-1-9">
+<label class="sql-demo__label">SQL query<textarea name="sql" rows="8" maxlength="10000" spellcheck="false" autocapitalize="off" autocomplete="off">SELECT CompoundName AS Compound, COUNT(*) AS Animals
+FROM Animal
+GROUP BY CompoundName
+ORDER BY CompoundName;</textarea></label>
+<div class="sql-demo__actions"><button type="submit" class="button next">Run query</button><button type="reset" class="button">Reset example</button></div>
+</form><section class="sql-demo__panel sql-demo__result" aria-label="Query result">
+<h3>Query result</h3><p data-sql-feedback role="status">Example result · 2 rows shown</p>
+<div class="sql-demo__table" data-sql-output tabindex="0" role="region" aria-label="Result rows"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Compound</th><th scope="col">Animals</th></tr></thead><tbody><tr><td>Bird House</td><td>3</td></tr><tr><td>Grassland Paddock</td><td>2</td></tr></tbody></table></div></div>
+</section></div><p class="sql-demo__tip"><strong>Try it</strong> · Order by COUNT(*) DESC, CompoundName to rank the compounds.</p>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · The PostgreSQL lab uses the public schema. The T-SQL example uses dbo.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Grouping · the example query" data-group="Grouping and group filters" data-source-slide="10">
+<article class="slide-content ra-slide lecture-slide as1-slide"><h2>Grouping · the example query</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>REL · selected input rows</caption><thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><td>1</td><td>2</td><td>4</td><td>5</td></tr><tr><td>2</td><td>3</td><td>3</td><td>4</td></tr><tr><td>3</td><td>3</td><td>4</td><td>5</td></tr><tr><td>3</td><td>3</td><td>6</td><td>7</td></tr><tr><td>4</td><td>3</td><td>4</td><td>1</td></tr><tr><td>5</td><td>4</td><td>4</td><td>3</td></tr></tbody></table></div>
+<pre class="ra-code"><code>SELECT A, SUM(D) AS D_TOTAL
+FROM REL
+WHERE A &lt;= 4
+GROUP BY A, B
+HAVING SUM(D) &lt; 10
+   AND MAX(C) = 4;</code></pre></div>
+<div class="ra-route"><span>FROM + WHERE</span> <b aria-hidden="true">→</b> <span>GROUP BY</span> <b aria-hidden="true">→</b> <span>HAVING</span> <b aria-hidden="true">→</b> <span>SELECT</span></div></div></article>
+</template>
+<template data-slide lang="en" data-title="Grouping · 1. Filter the rows" data-group="Grouping and group filters" data-source-slide="11">
+<article class="slide-content ra-slide lecture-slide as1-slide"><h2>Grouping · 1. Filter the rows</h2><div class="ra-stack"><p>Read REL. WHERE keeps the rows where A ≤ 4.</p>
+<div class="ra-layout ra-layout--two"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Input REL</caption><thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><td>1</td><td>2</td><td>4</td><td>5</td></tr><tr><td>2</td><td>3</td><td>3</td><td>4</td></tr><tr><td>3</td><td>3</td><td>4</td><td>5</td></tr><tr><td>3</td><td>3</td><td>6</td><td>7</td></tr><tr><td>4</td><td>3</td><td>4</td><td>1</td></tr><tr class="ra-row-mark"><td>5</td><td>4</td><td>4</td><td>3</td></tr></tbody></table></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Rows that pass WHERE</caption><thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><td>1</td><td>2</td><td>4</td><td>5</td></tr><tr><td>2</td><td>3</td><td>3</td><td>4</td></tr><tr><td>3</td><td>3</td><td>4</td><td>5</td></tr><tr><td>3</td><td>3</td><td>6</td><td>7</td></tr><tr><td>4</td><td>3</td><td>4</td><td>1</td></tr></tbody></table></div></div>
+<aside class="ra-note">The marked input row fails the predicate. The intermediate table illustrates logical processing.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Grouping · 2. Form groups" data-group="Grouping and group filters" data-source-slide="12">
+<article class="slide-content ra-slide lecture-slide as1-slide"><h2>Grouping · 2. Form groups</h2><div class="ra-stack"><p>Group the rows by the pair (A, B). For each group, calculate the aggregates needed by HAVING and SELECT.</p>
+<div class="ra-layout ra-layout--two"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Rows after WHERE</caption><thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead><tbody><tr class="ra-row-mark"><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr class="ra-row-mark"><td>1</td><td>2</td><td>4</td><td>5</td></tr><tr><td>2</td><td>3</td><td>3</td><td>4</td></tr><tr><td>3</td><td>3</td><td>4</td><td>5</td></tr><tr><td>3</td><td>3</td><td>6</td><td>7</td></tr><tr><td>4</td><td>3</td><td>4</td><td>1</td></tr></tbody></table></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Groups and aggregate values</caption><thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">Rows</th><th scope="col">SUM(D)</th><th scope="col">MAX(C)</th></tr></thead><tbody><tr class="ra-row-mark"><td>1</td><td>2</td><td>2</td><td>9</td><td>4</td></tr><tr><td>2</td><td>3</td><td>1</td><td>4</td><td>3</td></tr><tr><td>3</td><td>3</td><td>2</td><td>12</td><td>6</td></tr><tr><td>4</td><td>3</td><td>1</td><td>1</td><td>4</td></tr></tbody></table></div></div>
+<aside class="ra-note">The highlighted group contains two rows. D totals 9 and its highest C is 4.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Grouping · 3. Filter the groups" data-group="Grouping and group filters" data-source-slide="13">
+<article class="slide-content ra-slide lecture-slide as1-slide"><h2>Grouping · 3. Filter the groups</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Test SUM(D) &lt; 10 and MAX(C) = 4</caption><thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">Rows</th><th scope="col">SUM(D)</th><th scope="col">MAX(C)</th></tr></thead><tbody><tr class="ra-row-mark"><td>1</td><td>2</td><td>2</td><td>9</td><td>4</td></tr><tr><td>2</td><td>3</td><td>1</td><td>4</td><td>3</td></tr><tr><td>3</td><td>3</td><td>2</td><td>12</td><td>6</td></tr><tr class="ra-row-mark"><td>4</td><td>3</td><td>1</td><td>1</td><td>4</td></tr></tbody></table></div>
+<div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Keep (1, 2) and (4, 3)</h3><p>Both pass the total and the maximum tests.</p></section>
+<section class="ra-card"><h3>Remove (2, 3) and (3, 3)</h3><p>The first group has MAX(C) = 3. The second has SUM(D) = 12 and MAX(C) = 6.</p></section></div></div></article>
+</template>
+<template data-slide lang="en" data-title="Grouping · 4. Project the result" data-group="Grouping and group filters" data-source-slide="14">
+<article class="slide-content ra-slide lecture-slide as1-slide"><h2>Grouping · 4. Project the result</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Groups that pass HAVING</caption><thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">Rows</th><th scope="col">SUM(D)</th><th scope="col">MAX(C)</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>2</td><td>9</td><td>4</td></tr><tr><td>4</td><td>3</td><td>1</td><td>1</td><td>4</td></tr></tbody></table></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Result</caption><thead><tr><th scope="col">A</th><th scope="col">D_TOTAL</th></tr></thead><tbody><tr><td>1</td><td>9</td></tr><tr><td>4</td><td>1</td></tr></tbody></table></div></div>
+<aside class="ra-note">SELECT returns A and the aggregate under its alias D_TOTAL. B is used for grouping but does not appear in the result.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Filter groups with HAVING" data-group="Grouping and group filters" data-source-slide="15">
+<article class="slide-content ra-slide lecture-slide as1-slide"><h2>Filter groups with HAVING</h2><div class="ra-stack"><p>Find customers with more than one order.</p>
+<pre class="ra-code"><code>SELECT c.first_name, c.last_name, COUNT(*) AS orders
+FROM customers AS c
+JOIN orders AS o ON o.customer_id = c.customer_id
+GROUP BY c.customer_id, c.first_name, c.last_name
+HAVING COUNT(*) &gt; 1;</code></pre>
+<aside class="ra-note">WHERE filters input rows. HAVING filters the groups after aggregation. Include the customer ID to keep customers with the same name separate.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Which compounds have more than one animal?" data-group="Grouping and group filters" data-sql-example="ch07-1-15">
+<article class="slide-content sql-demo lecture-demo as1-slide"><h2>Which compounds have more than one animal?</h2><p class="sql-demo__lead">HAVING applies the threshold after the animals have been counted per compound.</p><div class="sql-demo__grid"><form class="sql-demo__panel" data-sql-form data-sql-example="ch07-1-15">
+<label class="sql-demo__label">SQL query<textarea name="sql" rows="8" maxlength="10000" spellcheck="false" autocapitalize="off" autocomplete="off">SELECT CompoundName AS Compound, COUNT(*) AS Animals
+FROM Animal
+GROUP BY CompoundName
+HAVING COUNT(*) &gt; 1
+ORDER BY Animals DESC, CompoundName;</textarea></label>
+<div class="sql-demo__actions"><button type="submit" class="button next">Run query</button><button type="reset" class="button">Reset example</button></div>
+</form><section class="sql-demo__panel sql-demo__result" aria-label="Query result">
+<h3>Query result</h3><p data-sql-feedback role="status">Example result · 2 rows shown</p>
+<div class="sql-demo__table" data-sql-output tabindex="0" role="region" aria-label="Result rows"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Compound</th><th scope="col">Animals</th></tr></thead><tbody><tr><td>Bird House</td><td>3</td></tr><tr><td>Nocturnal House</td><td>3</td></tr></tbody></table></div></div>
+</section></div><p class="sql-demo__tip"><strong>Try it</strong> · Change the minimum from 1 to 5 and run again.</p>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · The PostgreSQL lab uses the public schema. The T-SQL example uses dbo.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Exercise: Grouping order values" data-group="Grouping and group filters" data-source-slide="16">
+<article class="slide-content ra-slide lecture-slide as1-slide"><h2>Exercise: Grouping order values</h2><div class="ra-stack"><p>Show customer names and the gross value of each order placed in 2017.</p>
+<aside class="ra-note">Use one row per order. Which joins supply the customer name and item price? Which key distinguishes orders from the same customer on the same day?</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Solution: Grouping order values" data-group="Grouping and group filters" data-source-slide="17">
+<article class="slide-content ra-slide lecture-slide as1-slide"><h2>Solution: Grouping order values</h2><div class="ra-stack"><pre class="ra-code"><code>SELECT c.first_name, c.last_name, o.order_id, o.order_date,
+       SUM(i.list_price * i.quantity) AS order_value
+FROM orders AS o
+JOIN customers AS c ON c.customer_id = o.customer_id
+JOIN order_items AS i ON i.order_id = o.order_id
+WHERE o.order_date &gt;= &#x27;20170101&#x27; AND o.order_date &lt; &#x27;20180101&#x27;
+GROUP BY c.first_name, c.last_name, o.order_id, o.order_date;</code></pre>
+<aside class="ra-note">The half-open interval covers 2017. Including order_id keeps orders on the same day separate.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Exercise: Average order value per customer" data-group="Grouping and group filters" data-source-slide="18">
+<article class="slide-content ra-slide lecture-slide as1-slide lecture-compact"><h2>Exercise: Average order value per customer</h2><div class="ra-stack"><p>Find each customer’s average order value across all years. Compute one total per order, then average the totals.</p>
+<pre class="ra-code"><code>WITH order_sums AS (
+  SELECT o.customer_id, o.order_id,
+         SUM(i.list_price * i.quantity) AS order_value
+  FROM orders AS o
+  JOIN order_items AS i ON i.order_id = o.order_id
+  GROUP BY o.customer_id, o.order_id
+)
+SELECT c.first_name, c.last_name, AVG(s.order_value) AS average_value
+FROM customers AS c
+JOIN order_sums AS s ON s.customer_id = c.customer_id
+GROUP BY c.customer_id, c.first_name, c.last_name;</code></pre></div></article>
+</template>
+<template data-slide lang="en" data-title="Nesting aggregate calculations" data-group="Grouping and group filters" data-source-slide="19">
+<article class="slide-content ra-slide lecture-slide as1-slide"><h2>Nesting aggregate calculations</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Same query level · invalid</h3><pre class="ra-code"><code>SELECT SUM(AVG(x))
+FROM Y;</code></pre></section>
+<section class="ra-card"><h3>Two query levels · valid</h3><pre class="ra-code"><code>SELECT SUM(group_mean)
+FROM (
+  SELECT AVG(x) AS group_mean
+  FROM Y GROUP BY group_id
+) AS groups;</code></pre></section></div>
+<aside class="ra-note">Compute the inner aggregate per group in a subquery. The outer aggregate sees those results as rows.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="What can SELECT and HAVING reference?" data-group="Grouping and group filters" data-source-slide="20">
+<article class="slide-content ra-slide lecture-slide as1-slide"><h2>What can SELECT and HAVING reference?</h2><div class="ra-stack"><pre class="ra-code"><code>SELECT SUM(a), SUM(b), SUM(c), d, e, f
+FROM Z
+GROUP BY d, e, f
+HAVING d = 1 OR SUM(a) = 2;</code></pre>
+<div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Grouped values</h3><p>d, e and f are fixed within a group. You can return them directly.</p></section>
+<section class="ra-card"><h3>Aggregate values</h3><p>a, b and c can vary within a group. Aggregate them to produce one value per group.</p></section></div></div></article>
+</template>
+<template data-slide lang="en" data-title="Equi join and natural join" data-group="Joins and unmatched rows" data-source-slide="21">
+<article class="slide-content ra-slide lecture-slide as1-slide"><h2>Equi join and natural join</h2><div class="ra-stack"><p>An equi join matches rows by equality. In Transact-SQL, state that equality explicitly in ON.</p>
+<pre class="ra-code"><code>SELECT s.store_name, f.staff_id
+FROM stores AS s
+JOIN staffs AS f ON f.store_id = s.store_id;</code></pre>
+<aside class="ra-note">Swapping the two inputs keeps the same matching pairs. SQL dialects with NATURAL JOIN infer matches from shared column names. Transact-SQL uses explicit joins.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Theta join" data-group="Joins and unmatched rows" data-source-slide="22">
+<article class="slide-content ra-slide lecture-slide as1-slide"><h2>Theta join</h2><div class="ra-stack"><pre class="ra-code"><code>SELECT s.store_name, i.product_id
+FROM stores AS s
+JOIN stocks AS i
+  ON i.store_id = s.store_id
+ AND i.quantity &lt;= 0;</code></pre>
+<aside class="ra-note">The join condition can combine key equality with another predicate. Here, the result contains stock rows at or below zero quantity.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Semi join" data-group="Joins and unmatched rows" data-source-slide="23">
+<article class="slide-content ra-slide lecture-slide as1-slide"><h2>Semi join</h2><div class="ra-stack"><p>Return customers that have at least one matching order, once per customer.</p>
+<pre class="ra-code"><code>SELECT c.*
+FROM customers AS c
+WHERE EXISTS (
+  SELECT 1 FROM orders AS o
+  WHERE o.customer_id = c.customer_id
+);</code></pre>
+<aside class="ra-note">EXISTS tests for a match without multiplying a customer by their number of orders. Swapping the inputs gives the corresponding right-side test.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Which animals are recorded as hunters?" data-group="Joins and unmatched rows" data-sql-example="ch07-1-23">
+<article class="slide-content sql-demo lecture-demo as1-slide"><h2>Which animals are recorded as hunters?</h2><p class="sql-demo__lead">EXISTS returns each animal once when it has at least one matching row in Relishes.</p><div class="sql-demo__grid"><form class="sql-demo__panel" data-sql-form data-sql-example="ch07-1-23">
+<label class="sql-demo__label">SQL query<textarea name="sql" rows="8" maxlength="10000" spellcheck="false" autocapitalize="off" autocomplete="off">SELECT a.Name AS Animal
+FROM Animal AS a
+WHERE EXISTS (
+  SELECT 1 FROM Relishes AS r
+  WHERE r.HunterName = a.Name
+)
+ORDER BY a.Name;</textarea></label>
+<div class="sql-demo__actions"><button type="submit" class="button next">Run query</button><button type="reset" class="button">Reset example</button></div>
+</form><section class="sql-demo__panel sql-demo__result" aria-label="Query result">
+<h3>Query result</h3><p data-sql-feedback role="status">Example result · 2 rows shown</p>
+<div class="sql-demo__table" data-sql-output tabindex="0" role="region" aria-label="Result rows"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Animal</th></tr></thead><tbody><tr><td>Atlas the Lion</td></tr><tr><td>Brook the Otter</td></tr></tbody></table></div></div>
+</section></div><p class="sql-demo__tip"><strong>Try it</strong> · Change r.HunterName to r.PreyName to check the other role.</p>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · The PostgreSQL lab uses the public schema. The T-SQL example uses dbo.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Inner join · matched pairs" data-group="Joins and unmatched rows" data-source-slide="24">
+<article class="slide-content ra-slide lecture-slide as1-slide"><h2>Inner join · matched pairs</h2><div class="ra-stack"><pre class="ra-code"><code>SELECT p.product_name, i.quantity
+FROM products AS p
+JOIN stocks AS i ON i.product_id = p.product_id;</code></pre>
+<aside class="ra-note">The result contains every matching product–stock pair. How could you find products without a stock row?</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Left join · keep every row from the left" data-group="Joins and unmatched rows" data-source-slide="25">
+<article class="slide-content ra-slide lecture-slide as1-slide lecture-compact"><h2>Left join · keep every row from the left</h2><div class="ra-stack"><pre class="ra-code"><code>SELECT c.email, o.order_id
+FROM customers AS c
+LEFT JOIN orders AS o ON o.customer_id = c.customer_id;</code></pre>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>BikeStore excerpt from the original slides</caption><thead><tr><th scope="col">email</th><th scope="col">order_id</th></tr></thead><tbody><tr><td>lezlie.lamb@gmail.com</td><td>558</td></tr><tr><td>ivette.estes@gmail.com</td><td>616</td></tr><tr><td>ester.acevedo@gmail.com</td><td>1424</td></tr><tr class="ra-row-mark"><td>jj@aol.com</td><td>NULL</td></tr><tr class="ra-row-mark"><td>miber@hotmail.com</td><td>NULL</td></tr><tr class="ra-row-mark"><td>wanita.douvenport@hotmail.com</td><td>NULL</td></tr></tbody></table></div>
+<aside class="ra-note">For customers without orders, the order columns contain NULL.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Which animals have recorded prey?" data-group="Joins and unmatched rows" data-sql-example="ch07-1-25">
+<article class="slide-content sql-demo lecture-demo as1-slide"><h2>Which animals have recorded prey?</h2><p class="sql-demo__lead">LEFT JOIN preserves animals without prey records and fills the missing prey column with NULL.</p><div class="sql-demo__grid"><form class="sql-demo__panel" data-sql-form data-sql-example="ch07-1-25">
+<label class="sql-demo__label">SQL query<textarea name="sql" rows="8" maxlength="10000" spellcheck="false" autocapitalize="off" autocomplete="off">SELECT a.Name AS Animal, r.PreyName AS Prey
+FROM Animal AS a
+LEFT JOIN Relishes AS r ON r.HunterName = a.Name
+ORDER BY a.Name, r.PreyName;</textarea></label>
+<div class="sql-demo__actions"><button type="submit" class="button next">Run query</button><button type="reset" class="button">Reset example</button></div>
+</form><section class="sql-demo__panel sql-demo__result" aria-label="Query result">
+<h3>Query result</h3><p data-sql-feedback role="status">Example result · 2 rows shown</p>
+<div class="sql-demo__table" data-sql-output tabindex="0" role="region" aria-label="Result rows"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Animal</th><th scope="col">Prey</th></tr></thead><tbody><tr><td>Atlas the Lion</td><td>Fern the Antelope</td></tr><tr><td>Atlas the Lion</td><td>Maple the Zebra</td></tr></tbody></table></div></div>
+</section></div><p class="sql-demo__tip"><strong>Try it</strong> · Change LEFT JOIN to INNER JOIN and see which rows disappear.</p>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · The PostgreSQL lab uses the public schema. The T-SQL example uses dbo.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Exercise: Left join" data-group="Joins and unmatched rows" data-source-slide="26">
+<article class="slide-content ra-slide lecture-slide as1-slide"><h2>Exercise: Left join</h2><div class="ra-stack"><p>Show every customer and the total value of their orders, after discount. Customers without orders should have a total of zero.</p>
+<aside class="ra-note">Which table should be first? What does SUM return when there are no item values to add?</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Solution: Left join" data-group="Joins and unmatched rows" data-source-slide="27">
+<article class="slide-content ra-slide lecture-slide as1-slide"><h2>Solution: Left join</h2><div class="ra-stack"><pre class="ra-code"><code>SELECT c.first_name, c.last_name,
+       COALESCE(SUM(i.list_price * i.quantity * (1 - i.discount)), 0)
+         AS order_value
+FROM customers AS c
+LEFT JOIN orders AS o ON o.customer_id = c.customer_id
+LEFT JOIN order_items AS i ON i.order_id = o.order_id
+GROUP BY c.customer_id, c.first_name, c.last_name
+ORDER BY order_value, c.customer_id;</code></pre>
+<aside class="ra-note">The multiplier (1 − discount) gives the price paid. COALESCE turns the missing sum into zero.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Left join · only the unmatched rows" data-group="Joins and unmatched rows" data-source-slide="28">
+<article class="slide-content ra-slide lecture-slide as1-slide"><h2>Left join · only the unmatched rows</h2><div class="ra-stack"><pre class="ra-code"><code>SELECT c.email, o.order_id
+FROM customers AS c
+LEFT JOIN orders AS o ON o.customer_id = c.customer_id
+WHERE o.order_id IS NULL;</code></pre>
+<aside class="ra-note">Use a column from the right input that cannot be NULL in real rows, such as its primary key.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Right join · switch the preserved side" data-group="Joins and unmatched rows" data-source-slide="29">
+<article class="slide-content ra-slide lecture-slide as1-slide"><h2>Right join · switch the preserved side</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Preserve customers on the right</h3><pre class="ra-code"><code>SELECT c.email, o.order_id
+FROM orders AS o
+RIGHT JOIN customers AS c
+  ON o.customer_id = c.customer_id
+WHERE o.order_id IS NULL;</code></pre></section>
+<section class="ra-card"><h3>Equivalent left join</h3><pre class="ra-code"><code>SELECT c.email, o.order_id
+FROM customers AS c
+LEFT JOIN orders AS o
+  ON o.customer_id = c.customer_id
+WHERE o.order_id IS NULL;</code></pre></section></div>
+<aside class="ra-note">Both queries find customers who have no matching order.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Full outer join · preserve both sides" data-group="Joins and unmatched rows" data-source-slide="30">
+<article class="slide-content ra-slide lecture-slide as1-slide"><h2>Full outer join · preserve both sides</h2><div class="ra-stack"><pre class="ra-code"><code>SELECT c.customer_id, c.email, o.order_id
+FROM customers AS c
+FULL OUTER JOIN orders AS o ON o.customer_id = c.customer_id
+WHERE o.order_id IS NULL OR c.customer_id IS NULL;</code></pre>
+<aside class="ra-note">The WHERE filter keeps unmatched customers and unmatched orders. Removing it also returns the matching pairs.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Outer joins · compare the result" data-group="Joins and unmatched rows" data-source-slide="31">
+<article class="slide-content ra-slide lecture-slide as1-slide"><h2>Outer joins · compare the result</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Which input rows contribute?</caption><thead><tr><th scope="col">Operation</th><th scope="col">Matching pairs</th><th scope="col">Unmatched left</th><th scope="col">Unmatched right</th></tr></thead><tbody><tr><td data-sql>INNER JOIN</td><td>Yes</td><td>—</td><td>—</td></tr><tr><td data-sql>LEFT JOIN</td><td>Yes</td><td>Yes</td><td>—</td></tr><tr><td data-sql>RIGHT JOIN</td><td>Yes</td><td>—</td><td>Yes</td></tr><tr><td data-sql>FULL OUTER JOIN</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><td>Left anti join</td><td>—</td><td>Yes</td><td>—</td></tr><tr><td>Right anti join</td><td>—</td><td>—</td><td>Yes</td></tr><tr><td>Full outer join + unmatched filter</td><td>—</td><td>Yes</td><td>Yes</td></tr></tbody></table></div>
+<aside class="ra-note">Matching pairs can multiply rows. The comparison describes join output, including the NULL placeholders for a missing side.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Build a left join with UNION ALL" data-group="Joins and unmatched rows" data-source-slide="32">
+<article class="slide-content ra-slide lecture-slide as1-slide lecture-compact"><h2>Build a left join with UNION ALL</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Left join</h3><pre class="ra-code"><code>SELECT c.email, o.order_id
+FROM customers AS c
+LEFT JOIN orders AS o
+  ON o.customer_id = c.customer_id;</code></pre></section>
+<section class="ra-card"><h3>Matching and unmatched branches</h3><pre class="ra-code"><code>SELECT c.email, o.order_id
+FROM customers AS c
+JOIN orders AS o
+  ON o.customer_id = c.customer_id
+UNION ALL
+SELECT c.email, CAST(NULL AS INT)
+FROM customers AS c
+WHERE NOT EXISTS (
+  SELECT 1 FROM orders AS o
+  WHERE o.customer_id = c.customer_id
+);</code></pre></section></div>
+<aside class="ra-note">UNION ALL preserves row multiplicity. NOT EXISTS tests the unmatched branch without a NULL-sensitive NOT IN.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Sorting with ORDER BY" data-group="Sorting, top-k and NULL" data-source-slide="33">
+<article class="slide-content ra-slide lecture-slide as1-slide"><h2>Sorting with ORDER BY</h2><div class="ra-stack"><pre class="ra-code"><code>SELECT order_id, order_date, order_status, customer_id
+FROM orders
+ORDER BY order_date DESC, order_status ASC, customer_id ASC;</code></pre>
+<div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Primary sort</h3><p>Use the most recent order date first.</p></section>
+<section class="ra-card"><h3>Tie breakers</h3><p>Sort equal dates by status, then customer ID. ASC is the default.</p></section></div>
+<aside class="ra-note">Ordinary SELECT queries can sort by an available input column without returning it. SELECT DISTINCT and set operations have additional rules.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL sorts NULL last for ASC and first for DESC by default. T-SQL treats NULL as the lowest value.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Sorting by an aggregate" data-group="Sorting, top-k and NULL" data-source-slide="34">
+<article class="slide-content ra-slide lecture-slide as1-slide"><h2>Sorting by an aggregate</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Repeat the expression</h3><pre class="ra-code"><code>SELECT customer_id, COUNT(*) AS orders
+FROM orders
+GROUP BY customer_id
+ORDER BY COUNT(*) DESC;</code></pre></section>
+<section class="ra-card"><h3>Use the output alias</h3><pre class="ra-code"><code>SELECT customer_id, COUNT(*) AS orders
+FROM orders
+GROUP BY customer_id
+ORDER BY orders DESC;</code></pre></section></div>
+<aside class="ra-note">ORDER BY can see SELECT aliases. PostgreSQL also accepts output aliases in GROUP BY. WHERE and HAVING require input columns or expressions.</aside></div><aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL accepts output aliases in ORDER BY and GROUP BY. T-SQL accepts them in ORDER BY.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="The LIMIT clause" data-group="Sorting, top-k and NULL" data-source-slide="35">
+<article class="slide-content ra-slide lecture-slide as1-slide"><h2>The LIMIT clause</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Latest three orders</h3><pre class="ra-code"><code>SELECT *
+FROM orders
+ORDER BY order_date DESC, order_id DESC
+LIMIT 3;</code></pre></section>
+<section class="ra-card"><h3>Top three customers by gross value</h3><pre class="ra-code"><code>SELECT o.customer_id,
+       SUM(i.list_price * i.quantity) AS value
+FROM orders AS o
+JOIN order_items AS i ON i.order_id = o.order_id
+GROUP BY o.customer_id
+ORDER BY value DESC, o.customer_id
+LIMIT 3;</code></pre></section></div>
+<aside class="ra-note">Use ORDER BY to define the ranking. A unique final tie breaker makes the selection repeatable.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL places LIMIT after ORDER BY. T-SQL places TOP immediately after SELECT.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Which compounds house the most animals?" data-group="Sorting, top-k and NULL" data-sql-example="ch07-1-35">
+<article class="slide-content sql-demo lecture-demo as1-slide"><h2>Which compounds house the most animals?</h2><p class="sql-demo__lead">LIMIT 3 keeps the first three compound groups after sorting by animal count.</p><div class="sql-demo__grid"><form class="sql-demo__panel" data-sql-form data-sql-example="ch07-1-35">
+<label class="sql-demo__label">SQL query<textarea name="sql" rows="8" maxlength="10000" spellcheck="false" autocapitalize="off" autocomplete="off">SELECT CompoundName AS Compound,
+       COUNT(*) AS Animals
+FROM Animal
+GROUP BY CompoundName
+ORDER BY Animals DESC, CompoundName
+LIMIT 3;</textarea></label>
+<div class="sql-demo__actions"><button type="submit" class="button next">Run query</button><button type="reset" class="button">Reset example</button></div>
+</form><section class="sql-demo__panel sql-demo__result" aria-label="Query result">
+<h3>Query result</h3><p data-sql-feedback role="status">Example result · 2 rows shown</p>
+<div class="sql-demo__table" data-sql-output tabindex="0" role="region" aria-label="Result rows"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Compound</th><th scope="col">Animals</th></tr></thead><tbody><tr><td>Bird House</td><td>3</td></tr><tr><td>Nocturnal House</td><td>3</td></tr></tbody></table></div></div>
+</section></div><p class="sql-demo__tip"><strong>Try it</strong> · Change LIMIT 3 to LIMIT 5 to extend the ranking.</p>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · The PostgreSQL lab uses the public schema. The T-SQL example uses dbo. PostgreSQL places LIMIT after ORDER BY. T-SQL places TOP immediately after SELECT.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Top-k without LIMIT" data-group="Sorting, top-k and NULL" data-source-slide="36">
+<article class="slide-content ra-slide lecture-slide as1-slide lecture-compact"><h2>Top-k without LIMIT</h2><div class="ra-stack"><pre class="ra-code"><code>SELECT o.order_id, o.customer_id, o.order_date
+FROM orders AS o
+WHERE (
+  SELECT COUNT(*)
+  FROM orders AS newer
+  WHERE newer.order_date &gt; o.order_date
+     OR (newer.order_date = o.order_date AND newer.order_id &gt; o.order_id)
+) &lt; 3
+ORDER BY o.order_date DESC, o.order_id DESC;</code></pre>
+<aside class="ra-note">Keep orders with fewer than three rows ahead of them. The newest order has zero ahead and must be included.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · The dialect-specific shortcut is LIMIT in PostgreSQL and TOP in T-SQL.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Top-k · rank, filter and sort" data-group="Sorting, top-k and NULL" data-source-slide="37">
+<article class="slide-content ra-slide lecture-slide as1-slide lecture-compact"><h2>Top-k · rank, filter and sort</h2><div class="ra-stack"><div class="ra-route"><span>Build input</span> <b aria-hidden="true">→</b> <span>Calculate a rank</span> <b aria-hidden="true">→</b> <span>Keep ranks ≤ k</span> <b aria-hidden="true">→</b> <span>Sort by rank</span></div>
+<pre class="ra-code"><code>WITH ranked AS (
+  SELECT order_id, customer_id, order_date,
+         ROW_NUMBER() OVER (ORDER BY order_date DESC, order_id DESC) AS position
+  FROM orders
+)
+SELECT order_id, customer_id, order_date
+FROM ranked WHERE position &lt;= 3
+ORDER BY position;</code></pre>
+<aside class="ra-note">ROW_NUMBER provides an explicit position. An order ID breaks date ties.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Handling NULL values" data-group="Sorting, top-k and NULL" data-source-slide="38">
+<article class="slide-content ra-slide lecture-slide as1-slide"><h2>Handling NULL values</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Meaning and tests</h3><p>NULL may indicate a missing, unknown or inapplicable value. Use IS NULL or IS NOT NULL.</p>
+<pre class="ra-code"><code>SELECT * FROM orders WHERE customer_id IS NULL;</code></pre></section>
+<section class="ra-card"><h3>Expressions and comparisons</h3><p>Arithmetic with NULL generally returns NULL. Ordinary comparisons to NULL yield UNKNOWN. WHERE keeps only TRUE.</p></section></div>
+<aside class="ra-note">Aggregates such as COUNT(column) skip NULL values. COUNT(*) still counts the row.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL sorts NULL last for ASC and first for DESC by default. T-SQL treats NULL as the lowest value.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Three-valued logic" data-group="Sorting, top-k and NULL" data-source-slide="39">
+<article class="slide-content ra-slide lecture-slide as1-slide"><h2>Three-valued logic</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>AND</caption><thead><tr><th scope="col">AND</th><th scope="col">TRUE</th><th scope="col">UNKNOWN</th><th scope="col">FALSE</th></tr></thead><tbody><tr><td>TRUE</td><td>TRUE</td><td>UNKNOWN</td><td>FALSE</td></tr><tr><td>UNKNOWN</td><td>UNKNOWN</td><td>UNKNOWN</td><td>FALSE</td></tr><tr><td>FALSE</td><td>FALSE</td><td>FALSE</td><td>FALSE</td></tr></tbody></table></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>OR</caption><thead><tr><th scope="col">OR</th><th scope="col">TRUE</th><th scope="col">UNKNOWN</th><th scope="col">FALSE</th></tr></thead><tbody><tr><td>TRUE</td><td>TRUE</td><td>TRUE</td><td>TRUE</td></tr><tr><td>UNKNOWN</td><td>TRUE</td><td>UNKNOWN</td><td>UNKNOWN</td></tr><tr><td>FALSE</td><td>TRUE</td><td>UNKNOWN</td><td>FALSE</td></tr></tbody></table></div></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>NOT</caption><thead><tr><th scope="col">Input</th><th scope="col">Result</th></tr></thead><tbody><tr><td>TRUE</td><td>FALSE</td></tr><tr><td>UNKNOWN</td><td>UNKNOWN</td></tr><tr><td>FALSE</td><td>TRUE</td></tr></tbody></table></div>
+<aside class="ra-note">UNKNOWN survives negation. An IS NULL test returns TRUE or FALSE.</aside></div></article>
+</template>
+</body>
+</html>

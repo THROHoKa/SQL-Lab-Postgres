@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transaction Management · Databases</title>
+<link rel="stylesheet" href="../theme.css">
+<script src="../player.js" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <symbol id="list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1m-1 6h1m-1 6h1"/></symbol>
+  <symbol id="screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+  <symbol id="pages" viewBox="0 0 24 24"><path d="M12 6c-3-3-6-3-10-2v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-4-1-7-1-10 2v15"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></symbol>
+  <symbol id="collapse" viewBox="0 0 24 24"><path d="M3 9h6V3m12 6h-6V3M9 21v-6H3m12 6v-6h6"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+</svg>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="identity">
+      <button type="button" class="button icon-button index-toggle" id="index-toggle" aria-label="Folienübersicht" aria-controls="sidebar" aria-expanded="false"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#list"/></svg></button>
+      <span class="mark" aria-hidden="true"></span>
+      <div><div class="course">Databases</div><h1>Transaction Management</h1></div>
+    </div>
+    <div class="top-actions">
+      <div class="modes" role="group" aria-label="Ansicht">
+        <button type="button" class="mode" id="present-mode" aria-pressed="true"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#screen"/></svg><span>Vortrag</span></button>
+        <button type="button" class="mode" id="read-mode" aria-pressed="false"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#pages"/></svg><span>Skript</span></button>
+      </div>
+      <button type="button" class="button icon-button" id="fullscreen" title="Vollbild (F)" aria-label="Vollbild"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#expand"/></svg></button>
+    </div>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar" id="sidebar" aria-labelledby="index-title">
+      <div class="index-head">
+        <h2 id="index-title">Folienübersicht</h2>
+        <label class="sr-only" for="search">Folien durchsuchen</label>
+        <input id="search" class="search" type="search" placeholder="Folien durchsuchen …" autocomplete="off">
+      </div>
+      <nav class="index" id="index" aria-label="Folien"></nav>
+      <p class="empty" id="empty" role="status" hidden>Keine passenden Folien.</p>
+    </aside>
+    <button class="shade" type="button" id="shade" aria-label="Folienübersicht schließen"></button>
+    <main class="main">
+      <div class="player" id="player">
+        <div class="viewport" id="viewport"><div class="frame" id="frame" role="region" aria-label="Aktuelle Folie"></div></div>
+        <footer class="controls">
+          <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+          <div id="caption" class="caption" lang="en" aria-hidden="true"></div>
+          <div class="arrows">
+            <button type="button" class="button icon-button" id="previous" title="Zurück (←)" aria-label="Vorherige Folie"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#left"/></svg></button>
+            <span class="counter" id="counter" aria-hidden="true"></span>
+            <button type="button" class="button icon-button next" id="next" title="Weiter (→)" aria-label="Nächste Folie"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#right"/></svg></button>
+            <button type="button" class="button icon-button exit-fullscreen" id="exit-fullscreen" title="Vollbild beenden (Esc)" aria-label="Vollbild beenden"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#collapse"/></svg></button>
+          </div>
+          <span class="sr-only" id="announcement" role="status"></span>
+        </footer>
+      </div>
+      <section id="reader" class="reader" aria-label="Folienskript" hidden>
+        <div class="reader-inner" id="reader-inner">
+          <div class="reader-actions"><button type="button" class="button" id="print">Skript drucken</button></div>
+        </div>
+      </section>
+      <noscript><p>Aktiviere JavaScript, um die Folien zu öffnen.</p></noscript>
+    </main>
+  </div>
+</div>
+<template data-slide lang="en" data-title="Transaction Management" data-group="Transactions and ACID" data-source-slide="1">
+<div class="slide-cover">
+<div class="slide-cover__brand"><img src="../assets/th-rosenheim.svg" width="152" height="48" alt="Technische Hochschule Rosenheim" lang="de"></div>
+<div class="slide-cover__panel"><p class="slide-cover__course">Databases · Chapter 8</p><h2>Transaction Management</h2><p class="slide-cover__author">Kai Höfig</p></div>
+</div>
+</template>
+<template data-slide lang="en" data-title="Transactions · chapter outline" data-group="Transactions and ACID" data-source-slide="2">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Transactions · chapter outline</h2><div class="ra-stack"><div class="ra-layout ra-layout--four"><section class="ra-card"><h3>Transactions and ACID</h3><p>What makes a group of reads and writes one unit?</p></section>
+<section class="ra-card"><h3>Concurrency and serialisability</h3><p>When is it safe to interleave operations?</p></section>
+<section class="ra-card"><h3>Locking</h3><p>How can a lock protocol control concurrent access?</p></section>
+<section class="ra-card"><h3>Isolation levels</h3><p>Which effects does SQL allow a transaction to observe?</p></section></div>
+<p class="ra-small">Reading: CompleteBook §§6.6 and 7, and the Beaver Book, Chapter 12.</p></div></article>
+</template>
+<template data-slide lang="en" data-title="Where transactions matter" data-group="Transactions and ACID" data-source-slide="3">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Where transactions matter</h2><div class="ra-stack"><div class="ra-layout ra-layout--three"><section class="ra-card"><h3>Flight bookings</h3><p>Two travel agencies see the same seat as free. A successful booking must reserve it only once.</p></section>
+<section class="ra-card"><h3>Bank transfers</h3><p>Concurrent transfers from one account must preserve both debits and credits.</p></section>
+<section class="ra-card"><h3>Statistics</h3><p>A report should read a coherent set of data while other users make changes.</p></section></div></div></article>
+</template>
+<template data-slide lang="en" data-title="What is a transaction?" data-group="Transactions and ACID" data-source-slide="4">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>What is a transaction?</h2><div class="ra-stack"><p>A transaction is a sequence of operations that the database treats as one unit. A successful transaction takes the database from one consistent state to another.</p>
+<div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Semantic integrity</h3><p>The resulting database satisfies its constraints and the intended business rules.</p></section>
+<section class="ra-card"><h3>Processing integrity</h3><p>Concurrent access does not introduce results that the application cannot account for.</p></section></div></div></article>
+</template>
+<template data-slide lang="en" data-title="Consistency across reads and writes" data-group="Transactions and ACID" data-source-slide="5">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Consistency across reads and writes</h2><div class="ra-stack"><div class="ra-route"><span>Read input</span> <b aria-hidden="true">→</b> <span>Apply the change</span> <b aria-hidden="true">→</b> <span>Check the rules</span></div>
+<div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Commit</h3><p>The transaction completes and the result becomes durable.</p></section>
+<section class="ra-card"><h3>Rollback</h3><p>Reject the changes if the operation cannot complete consistently.</p></section></div>
+<aside class="ra-note">Reads use SELECT. Writes can use INSERT, UPDATE or DELETE.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Two goals for concurrency" data-group="Transactions and ACID" data-source-slide="6">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Two goals for concurrency</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Correctness</h3><p>Concurrent execution must preserve the rules and results expected by the application. Executing one complete transaction at a time gives a baseline.</p></section>
+<section class="ra-card"><h3>Throughput and latency</h3><p>Serial execution can leave work waiting unnecessarily. Interleave independent operations to keep the system responsive.</p></section></div></div></article>
+</template>
+<template data-slide lang="en" data-title="ACID properties" data-group="Transactions and ACID" data-source-slide="7">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>ACID properties</h2><div class="ra-stack"><div class="ra-layout ra-layout--four"><section class="ra-card"><h3>Atomicity</h3><p>All the changes of a transaction take effect together, or they are undone.</p></section>
+<section class="ra-card"><h3>Consistency</h3><p>A correct transaction preserves the database’s rules.</p></section>
+<section class="ra-card"><h3>Isolation</h3><p>Concurrent effects are controlled. At serializable isolation the result is consistent with a serial order.</p></section>
+<section class="ra-card"><h3>Durability</h3><p>Committed changes survive the failures covered by the DBMS durability guarantees.</p></section></div></div></article>
+</template>
+<template data-slide lang="en" data-title="Transaction control" data-group="Transactions and ACID" data-source-slide="8">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Transaction control</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>SQL Server transaction lifecycle</caption><thead><tr><th scope="col">Command or mode</th><th scope="col">Effect</th></tr></thead><tbody><tr><td data-sql>BEGIN TRANSACTION</td><td>Start an explicit unit of work.</td></tr><tr><td data-sql>COMMIT</td><td>End the unit successfully.</td></tr><tr><td data-sql>ROLLBACK</td><td>Undo the unit’s changes.</td></tr><tr><td>Autocommit</td><td>Each individual statement runs in its own transaction by default.</td></tr></tbody></table></div>
+<aside class="ra-note">Some modes start transactions implicitly. Use explicit boundaries in the following examples so you can see which statements are grouped.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Example: A transfer must preserve the total" data-group="Transactions and ACID" data-source-slide="9">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Example: A transfer must preserve the total</h2><div class="ra-stack"><pre class="ra-code"><code>BEGIN TRANSACTION;
+UPDATE Accounts SET Balance = Balance - 200 WHERE AccountNo = &#x27;K1&#x27;;
+UPDATE Accounts SET Balance = Balance + 200 WHERE AccountNo = &#x27;K2&#x27;;
+COMMIT;</code></pre>
+<aside class="ra-note">Between the two statements the total is temporarily €200 lower in this transaction. At commit, the debit and credit balance. The example assumes both accounts exist.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="The simplified read/write model" data-group="Transactions and ACID" data-source-slide="10">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>The simplified read/write model</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>T · €200 from K1 to K2</h3><pre class="ra-code" data-non-sql><code>read(K1, x); x := x - 200
+write(x, K1)
+read(K2, y); y := y + 200
+write(y, K2)
+commit</code></pre></section>
+<section class="ra-card"><h3>S · €100 from K1 to K3</h3><pre class="ra-code" data-non-sql><code>read(K1, u); u := u - 100
+write(u, K1)
+read(K3, v); v := v + 100
+write(v, K3)
+commit</code></pre></section></div>
+<aside class="ra-note">read(A, x) loads A into local x. write(x, A) stores x back to A.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Serial execution: S before T" data-group="Transactions and ACID" data-source-slide="11">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Serial execution: S before T</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Account balances: K1, K2, K3</caption><thead><tr><th scope="col">Step</th><th scope="col">S</th><th scope="col">T</th><th scope="col">Balances</th></tr></thead><tbody><tr><td>1</td><td>Read K1 = 1,000</td><td>—</td><td>1,000 · 1,000 · 1,000</td></tr><tr><td>2</td><td>Write K1 = 900</td><td>—</td><td>900 · 1,000 · 1,000</td></tr><tr><td>3</td><td>Write K3 = 1,100 and commit</td><td>—</td><td>900 · 1,000 · 1,100</td></tr><tr><td>4</td><td>—</td><td>Read K1 = 900</td><td>900 · 1,000 · 1,100</td></tr><tr><td>5</td><td>—</td><td>Write K1 = 700</td><td>700 · 1,000 · 1,100</td></tr><tr class="ra-row-mark"><td>6</td><td>—</td><td>Write K2 = 1,200 and commit</td><td>700 · 1,200 · 1,100</td></tr></tbody></table></div>
+<aside class="ra-note">The transfers preserve the total of €3,000. T waits until S commits.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Interleaved execution: A lost debit" data-group="Transactions and ACID" data-source-slide="12">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Interleaved execution: A lost debit</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Account balances: K1, K2, K3</caption><thead><tr><th scope="col">Step</th><th scope="col">S</th><th scope="col">T</th><th scope="col">Balances</th></tr></thead><tbody><tr><td>1</td><td>Read K1 = 1,000</td><td>—</td><td>1,000 · 1,000 · 1,000</td></tr><tr><td>2</td><td>—</td><td>Read K1 = 1,000</td><td>1,000 · 1,000 · 1,000</td></tr><tr><td>3</td><td>Write K1 = 900</td><td>—</td><td>900 · 1,000 · 1,000</td></tr><tr class="ra-row-mark"><td>4</td><td>—</td><td>Write K1 = 800</td><td>800 · 1,000 · 1,000</td></tr><tr><td>5</td><td>Write K3 = 1,100</td><td>—</td><td>800 · 1,000 · 1,100</td></tr><tr class="ra-row-mark"><td>6</td><td>—</td><td>Write K2 = 1,200</td><td>800 · 1,200 · 1,100</td></tr></tbody></table></div>
+<aside class="ra-note">T overwrites S’s debit using its own earlier read. The result totals €3,100. Complete execution of both transactions does not, by itself, guarantee isolation.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="The goal: A correct interleaving" data-group="Transactions and ACID" data-source-slide="13">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>The goal: A correct interleaving</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Serial</h3><p>S finishes and then T begins. The total stays €3,000, with K1 = €700.</p></section>
+<section class="ra-card"><h3>Unsafe interleaving</h3><p>S and T both read K1 before either debit is recorded. One of the debits is overwritten.</p></section></div>
+<aside class="ra-note">Allow work on independent data to overlap while preserving the ordering required for shared data.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Which concurrent operations conflict?" data-group="Concurrency anomalies" data-source-slide="14">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Which concurrent operations conflict?</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Two operations on the same logical item</caption><thead><tr><th scope="col">First operation</th><th scope="col">Second operation</th><th scope="col">Conflict?</th></tr></thead><tbody><tr><td>Read</td><td>Read</td><td>No</td></tr><tr><td>Read</td><td>Write</td><td>Yes</td></tr><tr><td>Write</td><td>Read</td><td>Yes</td></tr><tr><td>Write</td><td>Write</td><td>Yes</td></tr></tbody></table></div>
+<aside class="ra-note">A conflict requires two different transactions, the same data item and at least one write.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Static and dynamic allocation" data-group="Concurrency anomalies" data-source-slide="15">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Static and dynamic allocation</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Static allocation</h3><p>Identify what the transaction will access before it runs. If you only know a transfer needs some account, the reservation can be too broad.</p></section>
+<section class="ra-card"><h3>Dynamic allocation</h3><p>Identify the actual account at runtime. Finer-grained allocation allows more overlap but the complete set of locks may be unknown in advance.</p></section></div></div></article>
+</template>
+<template data-slide lang="en" data-title="The precedence graph" data-group="Concurrency anomalies" data-source-slide="16">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>The precedence graph</h2><div class="ra-stack"><p>For each ordered pair of conflicting operations, add an edge from the earlier operation’s transaction to the later operation’s transaction.</p>
+<div class="ra-layout ra-layout--two"><section class="ra-card"><h3>T₁ → T₂</h3><p>T₁ writes A before T₂ reads it. This edge alone is acyclic.</p></section>
+<section class="ra-card"><h3>T₁ → T₂ → T₁</h3><p>If T₂ also writes B before T₁ reads B, the added edge forms a cycle.</p></section></div>
+<aside class="ra-note">An acyclic precedence graph proves conflict serialisability. An edge indicates a conflict ordering, even when the graph is acyclic.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Lost update · step 1" data-group="Concurrency anomalies" data-source-slide="17" data-print-group="lost-update">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Lost update · step 1</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Two increments of A</caption><thead><tr><th scope="col">Step</th><th scope="col">T₁</th><th scope="col">T₂</th><th scope="col">Stored A</th></tr></thead><tbody><tr class="ra-row-mark"><td>1</td><td>read(A, x) → 10</td><td>—</td><td>10</td></tr></tbody></table></div>
+<aside class="ra-note">T₁ reads A into its local variable x. A stays at 10.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Lost update · step 2" data-group="Concurrency anomalies" data-source-slide="18" data-print-group="lost-update">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Lost update · step 2</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Two increments of A</caption><thead><tr><th scope="col">Step</th><th scope="col">T₁</th><th scope="col">T₂</th><th scope="col">Stored A</th></tr></thead><tbody><tr><td>1</td><td>read(A, x) → 10</td><td>—</td><td>10</td></tr><tr class="ra-row-mark"><td>2</td><td>—</td><td>read(A, y) → 10</td><td>10</td></tr></tbody></table></div>
+<aside class="ra-note">T₂ independently reads 10 into y.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Lost update · step 3" data-group="Concurrency anomalies" data-source-slide="19" data-print-group="lost-update">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Lost update · step 3</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Two increments of A</caption><thead><tr><th scope="col">Step</th><th scope="col">T₁</th><th scope="col">T₂</th><th scope="col">Stored A</th></tr></thead><tbody><tr><td>1</td><td>read(A, x) → 10</td><td>—</td><td>10</td></tr><tr><td>2</td><td>—</td><td>read(A, y) → 10</td><td>10</td></tr><tr class="ra-row-mark"><td>3</td><td>x := x + 1</td><td>—</td><td>10</td></tr></tbody></table></div>
+<aside class="ra-note">T₁ computes 11 in x. The stored value of A has not changed yet.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Lost update · step 4" data-group="Concurrency anomalies" data-source-slide="20" data-print-group="lost-update">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Lost update · step 4</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Two increments of A</caption><thead><tr><th scope="col">Step</th><th scope="col">T₁</th><th scope="col">T₂</th><th scope="col">Stored A</th></tr></thead><tbody><tr><td>1</td><td>read(A, x) → 10</td><td>—</td><td>10</td></tr><tr><td>2</td><td>—</td><td>read(A, y) → 10</td><td>10</td></tr><tr><td>3</td><td>x := x + 1</td><td>—</td><td>10</td></tr><tr class="ra-row-mark"><td>4</td><td>—</td><td>y := y + 1</td><td>10</td></tr></tbody></table></div>
+<aside class="ra-note">T₂ also computes 11. Both calculations started from 10.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Lost update · step 5" data-group="Concurrency anomalies" data-source-slide="21" data-print-group="lost-update">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Lost update · step 5</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Two increments of A</caption><thead><tr><th scope="col">Step</th><th scope="col">T₁</th><th scope="col">T₂</th><th scope="col">Stored A</th></tr></thead><tbody><tr><td>1</td><td>read(A, x) → 10</td><td>—</td><td>10</td></tr><tr><td>2</td><td>—</td><td>read(A, y) → 10</td><td>10</td></tr><tr><td>3</td><td>x := x + 1</td><td>—</td><td>10</td></tr><tr><td>4</td><td>—</td><td>y := y + 1</td><td>10</td></tr><tr class="ra-row-mark"><td>5</td><td>write(x, A)</td><td>—</td><td>11</td></tr></tbody></table></div>
+<aside class="ra-note">T₁ saves x to A. The earlier read by T₂ precedes this write, adding T₂ → T₁.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Lost update · step 6" data-group="Concurrency anomalies" data-source-slide="22" data-print-group="lost-update">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Lost update · step 6</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Two increments of A</caption><thead><tr><th scope="col">Step</th><th scope="col">T₁</th><th scope="col">T₂</th><th scope="col">Stored A</th></tr></thead><tbody><tr><td>1</td><td>read(A, x) → 10</td><td>—</td><td>10</td></tr><tr><td>2</td><td>—</td><td>read(A, y) → 10</td><td>10</td></tr><tr><td>3</td><td>x := x + 1</td><td>—</td><td>10</td></tr><tr><td>4</td><td>—</td><td>y := y + 1</td><td>10</td></tr><tr class="ra-row-mark"><td>5</td><td>write(x, A)</td><td>—</td><td>11</td></tr></tbody></table></div>
+<aside class="ra-note">Before T₂ writes, its local value is already stale. T₁’s earlier read will precede T₂’s write.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Lost update · step 7" data-group="Concurrency anomalies" data-source-slide="23" data-print-group="lost-update">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Lost update · step 7</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Two increments of A</caption><thead><tr><th scope="col">Step</th><th scope="col">T₁</th><th scope="col">T₂</th><th scope="col">Stored A</th></tr></thead><tbody><tr><td>1</td><td>read(A, x) → 10</td><td>—</td><td>10</td></tr><tr><td>2</td><td>—</td><td>read(A, y) → 10</td><td>10</td></tr><tr><td>3</td><td>x := x + 1</td><td>—</td><td>10</td></tr><tr><td>4</td><td>—</td><td>y := y + 1</td><td>10</td></tr><tr><td>5</td><td>write(x, A)</td><td>—</td><td>11</td></tr><tr class="ra-row-mark"><td>6</td><td>—</td><td>write(y, A)</td><td>11</td></tr></tbody></table></div>
+<aside class="ra-note">T₂ saves y. A stays 11 although two serial increments give 12.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Lost update · step 8" data-group="Concurrency anomalies" data-source-slide="24" data-print-group="lost-update">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Lost update · step 8</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Two increments of A</caption><thead><tr><th scope="col">Step</th><th scope="col">T₁</th><th scope="col">T₂</th><th scope="col">Stored A</th></tr></thead><tbody><tr><td>1</td><td>read(A, x) → 10</td><td>—</td><td>10</td></tr><tr><td>2</td><td>—</td><td>read(A, y) → 10</td><td>10</td></tr><tr><td>3</td><td>x := x + 1</td><td>—</td><td>10</td></tr><tr><td>4</td><td>—</td><td>y := y + 1</td><td>10</td></tr><tr><td>5</td><td>write(x, A)</td><td>—</td><td>11</td></tr><tr class="ra-row-mark"><td>6</td><td>—</td><td>write(y, A)</td><td>11</td></tr></tbody></table></div>
+<aside class="ra-note">T₂ reads before T₁ writes, and T₁ reads before T₂ writes. The two edges form a cycle.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Dirty read: A read follows an uncommitted write" data-group="Concurrency anomalies" data-source-slide="25">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Dirty read: A read follows an uncommitted write</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>A and B</caption><thead><tr><th scope="col">Step</th><th scope="col">T₁</th><th scope="col">T₂</th></tr></thead><tbody><tr><td>1</td><td>Read A, divide it by 100</td><td>—</td></tr><tr><td>2</td><td>Write temporary A</td><td>—</td></tr><tr class="ra-row-mark"><td>3</td><td>—</td><td>Read temporary A</td></tr><tr><td>4</td><td>—</td><td>Add that value to B and commit</td></tr><tr><td>5</td><td>Abort and restore A</td><td>—</td></tr></tbody></table></div>
+<aside class="ra-note">T₂ uses a value that never commits. A dirty read can occur with a single write-to-read dependency.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Unrepeatable read: A write between two reads" data-group="Concurrency anomalies" data-source-slide="26">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Unrepeatable read: A write between two reads</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Same row read twice</caption><thead><tr><th scope="col">Step</th><th scope="col">T₁</th><th scope="col">T₂</th></tr></thead><tbody><tr class="ra-row-mark"><td>1</td><td>Read A = 100</td><td>—</td></tr><tr><td>2</td><td>—</td><td>Write A = 50 and update C</td></tr><tr><td>3</td><td>—</td><td>Commit</td></tr><tr class="ra-row-mark"><td>4</td><td>Read A again → 50</td><td>—</td></tr></tbody></table></div>
+<aside class="ra-note">A second read of A returns a different committed value. A calculation that mixes an earlier A with later data such as C can observe an inconsistent combination.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Phantom: The matching row set changes" data-group="Concurrency anomalies" data-source-slide="27">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Phantom: The matching row set changes</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Customer bonus example</caption><thead><tr><th scope="col">Step</th><th scope="col">T₁</th><th scope="col">T₂</th></tr></thead><tbody><tr><td>1</td><td>Count Customer rows → X</td><td>—</td></tr><tr class="ra-row-mark"><td>2</td><td>—</td><td>Insert Meier and commit</td></tr><tr class="ra-row-mark"><td>3</td><td>Apply Bonus + 10000 / X</td><td>—</td></tr><tr><td>4</td><td>Commit</td><td>—</td></tr></tbody></table></div>
+<aside class="ra-note">The original count and the later UPDATE can operate on different row sets. Predicate protection may cover ranges of keys as well as existing rows.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Concurrency anomalies · summary" data-group="Concurrency anomalies" data-source-slide="28">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Concurrency anomalies · summary</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>What each anomaly changes</caption><thead><tr><th scope="col">Anomaly</th><th scope="col">What happens</th></tr></thead><tbody><tr><td>Lost update</td><td>One write overwrites another change made after its input was read.</td></tr><tr><td>Dirty read</td><td>A transaction reads another transaction’s uncommitted change.</td></tr><tr><td>Unrepeatable read</td><td>Rereading an existing row yields a later committed value.</td></tr><tr><td>Phantom</td><td>Re-evaluating the predicate finds a changed set of rows.</td></tr></tbody></table></div></div></article>
+</template>
+<template data-slide lang="en" data-title="Serialisability" data-group="Serialisability" data-source-slide="29">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Serialisability</h2><div class="ra-stack"><div class="ra-route"><span>Transactions</span> <b aria-hidden="true">→</b> <span>Concurrency</span> <b aria-hidden="true">→</b> <span>Serialisability</span> <b aria-hidden="true">→</b> <span>Locking</span> <b aria-hidden="true">→</b> <span>Isolation levels</span></div>
+<aside class="ra-note">Which interleavings provide the same effect as executing the transactions one at a time?</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Three executions of the same two transfers" data-group="Serialisability" data-source-slide="30">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Three executions of the same two transfers</h2><div class="ra-stack"><p>T₁ moves 10 from A to B. T₂ moves 20 from B to C. Both begin with A = B = C = 10.</p>
+<div class="ra-layout ra-layout--three"><section class="ra-card"><h3>1 · Serial</h3><p>T₁ debits A and credits B, then T₂ debits B and credits C.</p></section>
+<section class="ra-card"><h3>2 · Correct interleaving</h3><p>T₁ reads A, T₂ reads B, then T₁ writes A and T₂ debits B. T₁ reads the updated B, credits it, and T₂ credits C.</p></section>
+<section class="ra-card"><h3>3 · Lost update</h3><p>T₁ debits A. Both read B = 10. T₂ writes −10, then T₁ overwrites B with 20. T₂ credits C.</p></section></div>
+<aside class="ra-note">These abstract schedules do not enforce a nonnegative intermediate B.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Serialisability: Compare against a serial execution" data-group="Serialisability" data-source-slide="31">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Serialisability: Compare against a serial execution</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Effects of the three schedules</caption><thead><tr><th scope="col">Execution</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">Sum</th></tr></thead><tbody><tr><td>Initial</td><td>10</td><td>10</td><td>10</td><td>30</td></tr><tr><td>1 · T₁ then T₂</td><td>0</td><td>0</td><td>30</td><td>30</td></tr><tr><td>2 · Interleaved</td><td>0</td><td>0</td><td>30</td><td>30</td></tr><tr class="ra-row-mark"><td>3 · Lost update</td><td>0</td><td>20</td><td>30</td><td>50</td></tr></tbody></table></div>
+<aside class="ra-note">A serialisable execution has the required equivalence to some serial schedule. Equality of one final numerical total alone is insufficient to establish equivalence.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Read/write notation" data-group="Serialisability" data-source-slide="32">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Read/write notation</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Operations in the model</caption><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>rᵢ(x)</td><td>Transaction Tᵢ reads item x.</td></tr><tr><td>wᵢ(x)</td><td>Transaction Tᵢ writes item x.</td></tr><tr><td>cᵢ</td><td>Tᵢ commits.</td></tr><tr><td>aᵢ</td><td>Tᵢ aborts.</td></tr></tbody></table></div>
+<aside class="ra-note">A complete transaction is a finite sequence of reads and writes ending with commit or abort.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Schedules and complete schedules" data-group="Serialisability" data-source-slide="33">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Schedules and complete schedules</h2><div class="ra-stack"><p>A schedule interleaves operations while preserving each transaction’s own order. A prefix can stop before all transactions finish.</p>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Example</caption><thead><tr><th scope="col">Prefix</th><th scope="col">Completion</th></tr></thead><tbody><tr><td>r₁(x) r₂(x) w₁(x)</td><td>r₂(y) a₁ w₂(y) c₂</td></tr></tbody></table></div>
+<aside class="ra-note">This example completes both transactions by appending the second column to the prefix.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Serial schedules" data-group="Serialisability" data-source-slide="34">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Serial schedules</h2><div class="ra-stack"><p>A serial schedule places all operations of one transaction together before the next starts.</p>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Two possible serial orders</caption><thead><tr><th scope="col">Schedule</th><th scope="col">Operations</th></tr></thead><tbody><tr><td>T₁ then T₂</td><td>r₁(x) w₁(x) c₁ · r₂(x) w₂(x) c₂</td></tr><tr><td>T₂ then T₁</td><td>r₂(x) w₂(x) c₂ · r₁(x) w₁(x) c₁</td></tr></tbody></table></div>
+<aside class="ra-note">For n transactions, a serial schedule corresponds to a permutation of their order.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="The correctness criterion" data-group="Serialisability" data-source-slide="35">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>The correctness criterion</h2><div class="ra-stack"><p>An interleaving is serialisable if it is equivalent under the chosen criterion to some serial schedule of those transactions.</p>
+<div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Optimistic approaches</h3><p>Let transactions proceed, check for incompatible interactions and retry when needed.</p></section>
+<section class="ra-card"><h3>Pessimistic approaches</h3><p>Use a protocol to block incompatible operations before they proceed.</p></section></div>
+<aside class="ra-note">For conflict equivalence, the relative order of every conflicting pair must match. The precedence graph provides the test.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Locking protocols" data-group="Locking protocols" data-source-slide="36">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Locking protocols</h2><div class="ra-stack"><div class="ra-route"><span>Transactions</span> <b aria-hidden="true">→</b> <span>Concurrency</span> <b aria-hidden="true">→</b> <span>Serialisability</span> <b aria-hidden="true">→</b> <span>Locking</span> <b aria-hidden="true">→</b> <span>Isolation levels</span></div>
+<aside class="ra-note">Control access to shared items while allowing compatible operations to overlap.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Why use a locking protocol?" data-group="Locking protocols" data-source-slide="37">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Why use a locking protocol?</h2><div class="ra-stack"><p>A lock manager grants or delays access based on active locks and the requested lock mode.</p>
+<div class="ra-route"><span>Request lock</span> <b aria-hidden="true">→</b> <span>Check compatibility</span> <b aria-hidden="true">→</b> <span>Grant or wait</span> <b aria-hidden="true">→</b> <span>Release</span></div>
+<aside class="ra-note">Individual compatible locks are not enough. A protocol such as two-phase locking controls when locks can be acquired and released.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Read and write locks" data-group="Locking protocols" data-source-slide="38">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Read and write locks</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Elementary lock compatibility</caption><thead><tr><th scope="col">Requested / held</th><th scope="col">Shared (read)</th><th scope="col">Exclusive (write)</th></tr></thead><tbody><tr><td>Shared (read)</td><td>Compatible</td><td>Wait</td></tr><tr><td>Exclusive (write)</td><td>Wait</td><td>Wait</td></tr></tbody></table></div>
+<aside class="ra-note">Use rl(x) for a read lock, wl(x) for a write lock, and u(x) for unlocking the item.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Rules for acquiring locks" data-group="Locking protocols" data-source-slide="39">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Rules for acquiring locks</h2><div class="ra-stack"><ul><li>Hold a shared or exclusive lock before reading a locked item under this model.</li><li>Hold the exclusive lock before writing.</li><li>Grant a new lock only if it is compatible with locks held by other transactions.</li><li>An upgrade to exclusive requires compatibility. Under 2PL, once any lock has been released, acquire no new lock.</li></ul>
+<aside class="ra-note">The protocol determines lock lifetime. Strict variants hold locks through commit or rollback.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Deadlock: A cycle of waiting" data-group="Locking protocols" data-source-slide="40">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Deadlock: A cycle of waiting</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Two sessions wait for each other</caption><thead><tr><th scope="col">Step</th><th scope="col">T₁</th><th scope="col">T₂</th></tr></thead><tbody><tr><td>1</td><td>Lock x</td><td>—</td></tr><tr><td>2</td><td>—</td><td>Lock y</td></tr><tr class="ra-row-mark"><td>3</td><td>Request y → wait</td><td>—</td></tr><tr class="ra-row-mark"><td>4</td><td>—</td><td>Request x → wait</td></tr></tbody></table></div>
+<aside class="ra-note">T₁ waits for T₂, and T₂ waits for T₁. The DBMS needs to prevent the cycle or choose a transaction to abort.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Detect and resolve a deadlock" data-group="Locking protocols" data-source-slide="41">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Detect and resolve a deadlock</h2><div class="ra-stack"><p>A wait-for edge points from a blocked transaction to the session holding the incompatible lock.</p>
+<figure class="tm-chart"><svg viewBox="0 0 720 228" role="img"
+aria-label="T₂ waits for T₁ and T₃. T₁ waits for T₄ and T₃ waits for T₆. T₄ and T₆ wait for T₅. The new edge T₅ to T₂ creates two cycles.">
+<defs><marker id="wait-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7Z"/></marker></defs>
+<g class="tm-wait-edges" marker-end="url(#wait-arrow)">
+<path d="M334 54H185"/><path d="M386 54H535"/><path d="M158 80V152"/><path d="M562 80V152"/>
+<path d="M184 179H333"/><path d="M536 179H387"/><path class="tm-new-edge" d="M360 152V82"/>
+</g>
+<g class="tm-wait-nodes"><circle cx="158" cy="54" r="26"/><circle cx="360" cy="54" r="26"/><circle cx="562" cy="54" r="26"/>
+<circle cx="158" cy="179" r="26"/><circle cx="360" cy="179" r="26"/><circle cx="562" cy="179" r="26"/>
+<text x="158" y="54">T₁</text><text x="360" y="54">T₂</text><text x="562" y="54">T₃</text>
+<text x="158" y="179">T₄</text><text x="360" y="179">T₅</text><text x="562" y="179">T₆</text></g>
+<text class="tm-new-label" x="377" y="126">New wait</text></svg>
+<figcaption>The added wait T₅ → T₂ closes two cycles.</figcaption></figure>
+<aside class="ra-note">Choose a transaction to abort. Selection can consider age, rollback cost, priority and which cycles it breaks.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Why locking each write is insufficient" data-group="Locking protocols" data-source-slide="42">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Why locking each write is insufficient</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Each write has a lock, but the orders disagree</caption><thead><tr><th scope="col">Step</th><th scope="col">T₁</th><th scope="col">T₂</th></tr></thead><tbody><tr><td>1</td><td>Lock x, write x, unlock x</td><td>—</td></tr><tr><td>2</td><td>—</td><td>Lock x, write x, unlock x</td></tr><tr class="ra-row-mark"><td>3</td><td>—</td><td>Lock y, write y, unlock y</td></tr><tr class="ra-row-mark"><td>4</td><td>Lock y, write y, unlock y</td><td>—</td></tr></tbody></table></div>
+<aside class="ra-note">For x, the precedence is T₁ → T₂. For y, it is T₂ → T₁. Early release followed by a new acquisition permits a cycle.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Two-phase locking · 2PL" data-group="Locking protocols" data-source-slide="43">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Two-phase locking · 2PL</h2><div class="ra-stack"><figure class="tm-chart"><svg viewBox="0 0 720 161" role="img" aria-label="Acquire in the growing phase. Release in the shrinking phase.">
+<path class="tm-axes" d="M45 18v118h635"/><polyline points="45,136 45,118 130,118 130,95 217,95 217,62 305,62 305,35 399,35 399,62 496,62 496,95 575,95 575,136 668,136"/><text x="54" y="16">Locks held</text><text x="626" y="154">Time</text>
+</svg><figcaption>Acquire in the growing phase. Release in the shrinking phase.</figcaption></figure>
+<aside class="ra-note">No transaction can acquire a lock after releasing one. 2PL guarantees conflict serialisability, but it can still deadlock.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Deadlocks and cascading rollback" data-group="Locking protocols" data-source-slide="44">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Deadlocks and cascading rollback</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Deadlock during acquisition</h3><p>T₁ holds U and requests O. T₂ holds O and requests U. Each is blocked by the other.</p></section>
+<section class="ra-card"><h3>Cascading rollback after early release</h3><p>T₂ writes O₂ and releases it. T₁ then reads O₂. If T₂ later aborts, T₁ has depended on its uncommitted data.</p></section></div>
+<aside class="ra-note">Basic 2PL handles conflict ordering. Lock lifetime also matters for what other transactions can see.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Strict two-phase locking" data-group="Locking protocols" data-source-slide="45">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Strict two-phase locking</h2><div class="ra-stack"><figure class="tm-chart"><svg viewBox="0 0 720 161" role="img" aria-label="Hold write locks until commit or rollback. Here all locks are released together.">
+<path class="tm-axes" d="M45 18v118h635"/><polyline points="45,136 45,118 130,118 130,95 217,95 217,62 305,62 305,35 560,35 560,136 668,136"/><text x="54" y="16">Locks held</text><text x="626" y="154">Time</text>
+</svg><figcaption>Hold write locks until commit or rollback. Here all locks are released together.</figcaption></figure>
+<aside class="ra-note">Strict 2PL prevents a transaction from reading or overwriting another transaction’s uncommitted writes. Holding all locks to the end is often called rigorous 2PL. Deadlock is still possible.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Conservative two-phase locking" data-group="Locking protocols" data-source-slide="46">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Conservative two-phase locking</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><figure class="tm-chart"><svg viewBox="0 0 720 161" role="img" aria-label="Conservative 2PL: request all locks before starting.">
+<path class="tm-axes" d="M45 18v118h635"/><polyline points="45,136 45,35 390,35 390,62 490,62 490,95 575,95 575,136 668,136"/><text x="54" y="16">Locks held</text><text x="626" y="154">Time</text>
+</svg><figcaption>Conservative 2PL: request all locks before starting.</figcaption></figure>
+<figure class="tm-chart"><svg viewBox="0 0 720 161" role="img" aria-label="Conservative plus strict: acquire together and hold write locks to completion.">
+<path class="tm-axes" d="M45 18v118h635"/><polyline points="45,136 45,35 560,35 560,136 668,136"/><text x="54" y="16">Locks held</text><text x="626" y="154">Time</text>
+</svg><figcaption>Conservative plus strict: acquire together and hold write locks to completion.</figcaption></figure></div>
+<aside class="ra-note">Acquiring the entire lock set at once avoids a hold-and-wait cycle. It requires predicting the relevant objects and can reduce concurrency.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Additional lock modes" data-group="Locking protocols" data-source-slide="47">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Additional lock modes</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Row and key locks</h3><ul><li>S · shared read</li><li>U · update intent on a resource</li><li>X · exclusive write</li></ul></section>
+<section class="ra-card"><h3>Hierarchy and intent</h3><ul><li>IS · intent shared</li><li>IX · intent exclusive</li><li>SIX · shared with intent exclusive</li></ul></section></div>
+<aside class="ra-note">Intent locks coordinate lock levels. A DBMS can use different compatibility rules for different lock modes.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="SQL isolation levels" data-group="SQL isolation levels" data-source-slide="48">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>SQL isolation levels</h2><div class="ra-stack"><div class="ra-route"><span>Transactions</span> <b aria-hidden="true">→</b> <span>Concurrency</span> <b aria-hidden="true">→</b> <span>Serialisability</span> <b aria-hidden="true">→</b> <span>Locking</span> <b aria-hidden="true">→</b> <span>Isolation levels</span></div>
+<aside class="ra-note">Choose an isolation level based on which concurrent effects the transaction can tolerate.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Specify an isolation level" data-group="SQL isolation levels" data-source-slide="49">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Specify an isolation level</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Standard SQL form</h3><pre class="ra-code"><code>BEGIN;
+SET TRANSACTION ISOLATION LEVEL SERIALIZABLE,
+  READ WRITE;</code></pre></section>
+<section class="ra-card"><h3>Specify the level in BEGIN</h3><pre class="ra-code"><code>BEGIN ISOLATION LEVEL SERIALIZABLE READ WRITE;
+-- Read and write the protected data.
+COMMIT;</code></pre></section></div>
+<aside class="ra-note">The four standard names are READ UNCOMMITTED, READ COMMITTED, REPEATABLE READ and SERIALIZABLE. Exact implementation depends on the DBMS.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL can set transaction characteristics in BEGIN. SQL Server commonly sets the isolation level at session scope before BEGIN.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="What each PostgreSQL isolation level allows" data-group="SQL isolation levels" data-source-slide="50">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>What each PostgreSQL isolation level allows</h2><div class="ra-stack"><div class="ra-layout ra-layout--four"><section class="ra-card"><h3>READ UNCOMMITTED</h3><p>Behaves like READ COMMITTED. Dirty reads are prevented.</p></section>
+<section class="ra-card"><h3>READ COMMITTED</h3><p>Dirty reads are excluded. Later statements may see newly committed values.</p></section>
+<section class="ra-card"><h3>REPEATABLE READ</h3><p>Reads use a transaction snapshot. Both repeated reads and matching row sets remain stable.</p></section>
+<section class="ra-card"><h3>SERIALIZABLE</h3><p>Serializable snapshot isolation can abort transactions that cannot commit in a serial order.</p></section></div>
+<aside class="ra-note">PostgreSQL’s default READ COMMITTED uses a fresh snapshot for each statement.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL treats READ UNCOMMITTED as READ COMMITTED and avoids phantoms at REPEATABLE READ. SQL Server differs on both.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Isolation levels · anomaly comparison" data-group="SQL isolation levels" data-source-slide="51">
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Isolation levels · anomaly comparison</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Read phenomena and a read–modify–write example</caption><thead><tr><th scope="col">Isolation level</th><th scope="col">Dirty read</th><th scope="col">Unrepeatable read</th><th scope="col">Phantom</th><th scope="col">Lost update¹</th></tr></thead><tbody><tr><td>Read uncommitted</td><td>Prevented</td><td>Possible</td><td>Possible</td><td>Possible</td></tr><tr><td>Read committed</td><td>Prevented</td><td>Possible</td><td>Possible</td><td>Possible</td></tr><tr><td>Repeatable read</td><td>Prevented</td><td>Prevented</td><td>Prevented</td><td>Prevented¹</td></tr><tr><td>Serializable</td><td>Prevented</td><td>Prevented</td><td>Prevented</td><td>Prevented¹</td></tr></tbody></table></div>
+<aside class="ra-note">¹ This column describes a read and a later write of the same row within one SQL Server transaction. At REPEATABLE READ or SERIALIZABLE, a conflicting update can require a retry. The three read phenomena are the standard comparison.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL treats READ UNCOMMITTED as READ COMMITTED and prevents phantom reads at REPEATABLE READ.</aside>
+</article>
+</template>
+</body>
+</html>

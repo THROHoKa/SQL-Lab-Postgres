@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapiteltitel · Datenbanken</title>
+<link rel="stylesheet" href="../theme.css">
+<script src="../player.js" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <symbol id="list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1m-1 6h1m-1 6h1"/></symbol>
+  <symbol id="screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+  <symbol id="pages" viewBox="0 0 24 24"><path d="M12 6c-3-3-6-3-10-2v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-4-1-7-1-10 2v15"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></symbol>
+  <symbol id="collapse" viewBox="0 0 24 24"><path d="M3 9h6V3m12 6h-6V3M9 21v-6H3m12 6v-6h6"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+</svg>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="identity">
+      <button type="button" class="button icon-button index-toggle" id="index-toggle" aria-label="Folienübersicht" aria-controls="sidebar" aria-expanded="false"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#list"/></svg></button>
+      <span class="mark" aria-hidden="true"></span>
+      <div><div class="course">Datenbanken</div><h1>Kapiteltitel</h1></div>
+    </div>
+    <div class="top-actions">
+      <div class="modes" role="group" aria-label="Ansicht">
+        <button type="button" class="mode" id="present-mode" aria-pressed="true"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#screen"/></svg><span>Vortrag</span></button>
+        <button type="button" class="mode" id="read-mode" aria-pressed="false"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#pages"/></svg><span>Skript</span></button>
+      </div>
+      <button type="button" class="button icon-button" id="fullscreen" title="Vollbild (F)" aria-label="Vollbild"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#expand"/></svg></button>
+    </div>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar" id="sidebar" aria-labelledby="index-title">
+      <div class="index-head">
+        <h2 id="index-title">Folienübersicht</h2>
+        <label class="sr-only" for="search">Folien durchsuchen</label>
+        <input id="search" class="search" type="search" placeholder="Folien durchsuchen …" autocomplete="off">
+      </div>
+      <nav class="index" id="index" aria-label="Folien"></nav>
+      <p class="empty" id="empty" role="status" hidden>Keine passenden Folien.</p>
+    </aside>
+    <button class="shade" type="button" id="shade" aria-label="Folienübersicht schließen"></button>
+    <main class="main">
+      <div class="player" id="player">
+        <div class="viewport" id="viewport"><div class="frame" id="frame" role="region" aria-label="Aktuelle Folie"></div></div>
+        <footer class="controls">
+          <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+          <div id="caption" class="caption" lang="en" aria-hidden="true"></div>
+          <div class="arrows">
+            <button type="button" class="button icon-button" id="previous" title="Zurück (←)" aria-label="Vorherige Folie"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#left"/></svg></button>
+            <span class="counter" id="counter" aria-hidden="true"></span>
+            <button type="button" class="button icon-button next" id="next" title="Weiter (→)" aria-label="Nächste Folie"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#right"/></svg></button>
+            <button type="button" class="button icon-button exit-fullscreen" id="exit-fullscreen" title="Vollbild beenden (Esc)" aria-label="Vollbild beenden"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#collapse"/></svg></button>
+          </div>
+          <span class="sr-only" id="announcement" role="status"></span>
+        </footer>
+      </div>
+      <section id="reader" class="reader" aria-label="Folienskript" hidden>
+        <div class="reader-inner" id="reader-inner">
+          <div class="reader-actions"><button type="button" class="button" id="print">Skript drucken</button></div>
+        </div>
+      </section>
+      <noscript><p>Aktiviere JavaScript, um die Folien zu öffnen.</p></noscript>
+    </main>
+  </div>
+</div>
+<!-- Für einen neuen Foliensatz diesen Ordner kopieren und die Inhalte ersetzen.
+     HTML-Folien werden in der Reihenfolge der template-Elemente angezeigt. -->
+<template data-slide lang="de">
+  <div class="slide-cover">
+    <div class="slide-cover__brand">
+      <img src="../assets/th-rosenheim.svg" width="152" height="48" alt="Technische Hochschule Rosenheim" lang="de">
+    </div>
+    <div class="slide-cover__panel">
+      <!-- Optionales Titelfoto. Für einen Titel ohne Foto dieses Element entfernen. -->
+      <img class="slide-cover__photo" src="../assets/kapitelfoto.jpg" width="1400" height="1011" alt="">
+      <p class="slide-cover__course">Datenbanken</p>
+      <h2>Kapiteltitel</h2>
+      <p class="slide-cover__author">Name der Lehrperson</p>
+    </div>
+  </div>
+</template>
+<template data-slide lang="de">
+  <article class="slide-content">
+    <h2>Inhaltsfolie</h2>
+    <p>Hier steht eine kurze Einleitung zum Thema.</p>
+    <table>
+      <thead><tr><th scope="col">Begriff</th><th scope="col">Bedeutung</th></tr></thead>
+      <tbody><tr><td>Primärschlüssel</td><td>Identifiziert eine Zeile eindeutig.</td></tr></tbody>
+    </table>
+    <pre><code>SELECT id, name FROM students;</code></pre>
+    <aside class="slide-callout"><strong>Merksatz</strong> · Ein Primärschlüssel ist eindeutig.</aside>
+  </article>
+</template>
+
+<template data-slide lang="de">
+  <article class="slide-content">
+    <h2>Agenda</h2>
+    <ol class="agenda" role="list">
+      <li><span class="agenda__number" aria-hidden="true">01</span><h3>Grundlagen</h3><p>Begriffe und typische Anwendungsfälle</p></li>
+      <li><span class="agenda__number" aria-hidden="true">02</span><h3>Modellierung</h3><p>Tabellen, Schlüssel und Beziehungen</p></li>
+      <li><span class="agenda__number" aria-hidden="true">03</span><h3>Übung</h3><p>Ein Modell an einem Beispiel anwenden</p></li>
+    </ol>
+  </article>
+</template>
+<template data-slide lang="de">
+  <article class="slide-content">
+    <h2>Beispiele im Vergleich</h2>
+    <ul class="image-gallery" role="list">
+      <li class="image-gallery__contain">
+        <a href="images/rezepttabelle.png" target="_blank" rel="noopener">
+          <img src="images/rezepttabelle.png" width="1047" height="397" alt="Tabelle mit Zutaten und Rezeptdaten">
+          <span class="image-gallery__label">Rezepttabelle</span>
+        </a>
+      </li>
+      <li class="image-gallery__contain">
+        <a href="images/relationen.png" target="_blank" rel="noopener">
+          <img src="images/relationen.png" width="624" height="453" alt="Drei Tabellen für Produkte, Zutaten und Anteile">
+          <span class="image-gallery__label">Relationen</span>
+        </a>
+      </li>
+      <li class="image-gallery__contain">
+        <a href="images/indexstruktur.png" target="_blank" rel="noopener">
+          <img src="images/indexstruktur.png" width="607" height="332" alt="Baumdiagramm einer Indexstruktur">
+          <span class="image-gallery__label">Indexstruktur</span>
+        </a>
+      </li>
+    </ul>
+  </article>
+</template>
+</body>
+</html>

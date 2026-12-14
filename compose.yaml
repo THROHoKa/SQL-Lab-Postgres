@@ -1,0 +1,106 @@
+name: demo-databases-postgres
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: "${DEMO_SQL_PASSWORD:?Run the installer first}"
+    ports:
+      - "127.0.0.1:${SQL_PORT:-15432}:5432"
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  load-datasets:
+    image: postgres:17
+    entrypoint: ["/bin/bash", "/course/scripts/load-databases.sh"]
+    environment:
+      PGPASSWORD: "${DEMO_SQL_PASSWORD:?Run the installer first}"
+      QUIZ_DB_PASSWORD: "${QUIZ_DB_PASSWORD:?Run the installer first}"
+    volumes:
+      - .:/course:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    profiles: ["setup"]
+
+  dbgate:
+    image: dbgate/dbgate:latest
+    environment:
+      CONNECTIONS: course
+      SKIP_ALL_AUTH: "1"
+      LABEL_course: Demo databases (PostgreSQL)
+      SERVER_course: postgres
+      PORT_course: "5432"
+      USER_course: postgres
+      PASSWORD_course: "${DEMO_SQL_PASSWORD:?Run the installer first}"
+      ENGINE_course: postgres@dbgate-plugin-postgres
+    ports:
+      - "127.0.0.1:${DBGATE_PORT:-3002}:3000"
+    volumes:
+      - dbgate-data:/root/.dbgate
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('node:http').get('http://127.0.0.1:3000/', r => {r.resume();process.exitCode = r.statusCode < 400 ? 0 : 1}).on('error', () => {process.exitCode=1})"]
+      interval: 5s
+      timeout: 7s
+      retries: 24
+    restart: unless-stopped
+
+  slides:
+    build: ./slides-service
+    environment:
+      SLIDES_REPOSITORY_URL: "${SLIDES_REPOSITORY_URL:-}"
+      SLIDES_LOCAL_SOURCE: /lecture/slides
+      SLIDES_REPOSITORY_PATH: "${SLIDES_REPOSITORY_PATH:-lecture-material/slides}"
+      SLIDES_REF: "${SLIDES_REF:-main}"
+      SLIDE_SQL_SERVICE_URL: http://lab:8081
+    ports:
+      - "127.0.0.1:${SLIDES_PORT:-8092}:8090"
+    volumes:
+      - slides-data:/var/lib/lecture-slides
+      - ./lecture-material:/lecture:ro
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8091/healthz').then(r => { process.exitCode = r.ok ? 0 : 1 }).catch(() => { process.exitCode = 1 })"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+    restart: unless-stopped
+
+  lab:
+    build: ./portal
+    environment:
+      QUIZ_DB_PASSWORD: "${QUIZ_DB_PASSWORD:?Run the installer first}"
+      DBGATE_PORT: "${DBGATE_PORT:-3002}"
+      SLIDES_SERVICE_URL: http://slides:8091
+      SLIDES_PORT: "${SLIDES_PORT:-8092}"
+    ports:
+      - "127.0.0.1:${LAB_PORT:-8082}:8080"
+    volumes:
+      - type: bind
+        source: .
+        target: /course
+        read_only: true
+    depends_on:
+      postgres:
+        condition: service_healthy
+      slides:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/healthz').then(r => { process.exitCode = r.ok ? 0 : 1 }).catch(() => { process.exitCode = 1 })"]
+      interval: 5s
+      timeout: 12s
+      retries: 24
+    restart: unless-stopped
+
+volumes:
+  pg-data:
+  dbgate-data:
+  slides-data:

@@ -1,0 +1,6613 @@
+-- Worked solutions. Run BikeStore.sql and select the BikeStore database.
+-- Expected output lists every row. NULL marks a missing value.
+-- Row order may vary with database collation and where sort values tie.
+
+-- Connect to the BikeStore database before running this file.
+
+-- BikeStores | Basic SQL Queries
+-- Run this file in the BikeStore database.
+
+-- One-table queries
+
+-- Combine first and last names and display the state in uppercase.
+-- Exercise 01. Display each customer's full name and uppercase state. Sort by last name, then
+-- first name.
+-- Return: Customer, State.
+SELECT CONCAT(first_name, ' ', last_name) AS Customer,
+       UPPER(state) AS State
+FROM customers
+ORDER BY last_name, first_name;
+-- Expected result with the demo data (727 rows)
+-- Customer | State
+-- Bettyann Acosta | NY
+-- Corinna Adams | NY
+-- Elinore Aguilar | TX
+-- Alisia Albert | TX
+-- Barry Albert | NY
+-- Jamaal Albert | CA
+-- Cher Alston | NY
+-- Chere Alston | NY
+-- Lise Alvarado | NY
+-- Kristen Alvarez | NY
+-- Lavonne Anderson | NY
+-- Nubia Anderson | NY
+-- Shanelle Anderson | NY
+-- Bennett Armstrong | NY
+-- Tonda Armstrong | NY
+-- Elmo Arnold | NY
+-- Renay Atkins | NY
+-- Sherie Ayala | CA
+-- Kandace Ayers | CA
+-- Delma Bailey | CA
+-- Rita Bailey | NY
+-- Jamaal Baker | NY
+-- Vernita Ball | CA
+-- Earline Ballard | NY
+-- Bobbi Banks | NY
+-- Joann Barber | CA
+-- Romana Barnes | NY
+-- Shaunda Barnett | TX
+-- Edris Barrett | NY
+-- Theresia Barron | NY
+-- Alanna Barry | TX
+-- Laureen Barry | NY
+-- Mica Barry | NY
+-- Anton Barton | NY
+-- Susann Bass | NY
+-- Katharina Bates | CA
+-- Tonja Bean | NY
+-- Alline Beasley | NY
+-- Lorrie Becker | TX
+-- Almeta Benjamin | NY
+-- Marry Benjamin | TX
+-- Beryl Bennett | CA
+-- Mark Benton | NY
+-- Shenna Benton | NY
+-- Joshua Berg | NY
+-- Lory Berg | NY
+-- Monika Berg | CA
+-- Marguerite Berger | CA
+-- Vonda Berger | CA
+-- Jone Bernard | CA
+-- Kallie Best | NY
+-- Penni Best | CA
+-- Jovita Bishop | NY
+-- Keitha Black | NY
+-- Jerald Blackwell | NY
+-- Adena Blake | NY
+-- Kaley Blanchard | CA
+-- Sheree Blanchard | NY
+-- Michel Blankenship | TX
+-- Jerome Bolton | NY
+-- Marni Bolton | NY
+-- Danielle Bond | NY
+-- Kiesha Bond | CA
+-- Lenita Bonner | CA
+-- Jeni Booker | CA
+-- Carter Booth | NY
+-- Kermit Bowman | TX
+-- Coleman Boyd | TX
+-- Christiane Bradford | NY
+-- Yanira Bradshaw | NY
+-- Melia Brady | NY
+-- Linnie Branch | NY
+-- Jessika Bray | CA
+-- Buford Bridges | NY
+-- Chantell Bridges | NY
+-- Keri Bridges | TX
+-- Janella Bright | NY
+-- Mercedez Brooks | CA
+-- Jonna Brown | NY
+-- Mercy Brown | NY
+-- Stephanie Browning | TX
+-- Philip Bryan | CA
+-- Barry Buckner | NY
+-- Jenniffer Bullock | NY
+-- Kristel Bullock | NY
+-- Ricki Bullock | NY
+-- Leigh Burke | NY
+-- Amparo Burks | NY
+-- Debra Burks | NY
+-- Lanita Burton | CA
+-- Kathyrn Bush | NY
+-- Lamar Bush | NY
+-- Timothy Byers | NY
+-- Ramiro Byerston | NY
+-- Evelina Byrd | NY
+-- Shiela Calderon | CA
+-- Gilbert Calhoun | NY
+-- Kellye Campbell | NY
+-- Charlyn Cantrell | NY
+-- Rochell Cantrell | NY
+-- Shirely Cantrell | NY
+-- Dwain Carlson | NY
+-- Cameron Carroll | TX
+-- Dalia Carson | NY
+-- Domingo Casey | CA
+-- Emmett Casey | NY
+-- Angele Castro | CA
+-- Jasper Castro | TX
+-- Thad Castro | NY
+-- Dollie Cervantes | TX
+-- Sung Chambers | NY
+-- Ulrike Chan | NY
+-- Vinnie Chan | NY
+-- Heather Chaney | NY
+-- Casimira Chapman | NY
+-- Trinidad Chapman | NY
+-- Ken Charles | NY
+-- Randolph Chase | CA
+-- Hildegarde Christensen | NY
+-- Laurence Christian | NY
+-- Jeffry Church | CA
+-- Cassidy Clark | NY
+-- Garret Clay | TX
+-- Serafina Clemons | NY
+-- Zulema Clemons | CA
+-- Ehtel Cobb | NY
+-- Letty Cobb | NY
+-- Pearlie Cochran | CA
+-- Shasta Combs | NY
+-- Caridad Compton | CA
+-- Ghislaine Compton | NY
+-- Minnie Compton | NY
+-- Allie Conley | CA
+-- Anya Contreras | NY
+-- Loyce Conway | NY
+-- Erlene Cook | NY
+-- Ardelia Cooley | CA
+-- Tommie Cooley | NY
+-- Bernardina Cooper | NY
+-- Jina Cooper | NY
+-- Rory Cooper | CA
+-- Abram Copeland | TX
+-- Lavinia Cotton | NY
+-- Alissa Craft | NY
+-- Hugh Craft | NY
+-- Laverne Craft | NY
+-- Hayden Cross | CA
+-- Tena Cruz | NY
+-- Jaqueline Cummings | NY
+-- Marcene Curtis | NY
+-- Latosha Dalton | CA
+-- Tiesha Daniel | NY
+-- Jule Davenport | CA
+-- Marlen Dawson | NY
+-- Marquerite Dawson | TX
+-- Viva Dawson | NY
+-- Jaimee Day | NY
+-- Ophelia Decker | NY
+-- Rubin Decker | NY
+-- Gilma Dejesus | NY
+-- Faustino Delacruz | NY
+-- Joesph Delacruz | CA
+-- Cicely Deleon | NY
+-- Kiara Deleon | CA
+-- Vivian Deleon | NY
+-- Mia Delgado | CA
+-- Collen Dennis | CA
+-- Kylee Dickson | NY
+-- Juliane Dillard | CA
+-- Thalia Dillard | TX
+-- Latonya Dixon | TX
+-- Magali Dixon | NY
+-- Vallie Dixon | TX
+-- Melita Dominguez | NY
+-- Octavia Donaldson | NY
+-- Wanita Douvenport | NY
+-- Cira Downs | CA
+-- Ladawn Downs | TX
+-- Janae Doyle | NY
+-- Johanna Doyle | NY
+-- Mirella Duffy | TX
+-- Jacquline Duncan | NY
+-- Tora Dunlap | NY
+-- Cris Dunn | NY
+-- Aubrey Durham | NY
+-- Margene Eaton | NY
+-- Shauna Edwards | NY
+-- Alishia Elliott | NY
+-- Thurman Ellis | CA
+-- Ingeborg Ellison | NY
+-- Lizette Ellison | NY
+-- Caleb England | CA
+-- Kaylee English | NY
+-- Vikki Erickson | NY
+-- Garry Espinoza | TX
+-- Lucas Estes | CA
+-- Pandora Estes | NY
+-- Jutta Everett | NY
+-- Mellisa Farley | NY
+-- Oralia Farley | CA
+-- Mazie Fernandez | NY
+-- Zella Fernandez | NY
+-- Genny Fields | NY
+-- Jesica Fields | NY
+-- Susannah Fields | NY
+-- Parthenia Figueroa | NY
+-- Ashleigh Finch | NY
+-- Lurlene Finch | NY
+-- Judith Finley | NY
+-- Edra Fitzgerald | NY
+-- Louise Flowers | NY
+-- Ai Forbes | NY
+-- Doreatha Ford | NY
+-- Carissa Foreman | NY
+-- Merrie Fowler | NY
+-- Pamala Fowler | NY
+-- Phillis Fowler | NY
+-- Tonisha Fowler | NY
+-- Kellie Franco | NY
+-- Letitia Franco | NY
+-- Marilyn Frank | NY
+-- Shawnna Frank | NY
+-- Cindie Franklin | CA
+-- Lonna Franks | CA
+-- Kathie Freeman | NY
+-- Jeanice Frost | NY
+-- Venessa Frost | NY
+-- Luke Fuller | NY
+-- Veronique Fulton | NY
+-- Risa Gallagher | CA
+-- Abby Gamble | NY
+-- Raymonde Garcia | NY
+-- Myrtle Gardner | NY
+-- Willow Gardner | CA
+-- Mark Garrett | NY
+-- Joeann Garrison | CA
+-- Kandace Giles | NY
+-- Yang Giles | TX
+-- Casey Gill | NY
+-- Crystle Gilliam | NY
+-- Delfina Gilliam | NY
+-- Thad Gilliam | NY
+-- Bettie Glover | TX
+-- Majorie Glover | CA
+-- Noble Glover | NY
+-- Chi Goff | CA
+-- Vernell Goff | NY
+-- Felicidad Golden | NY
+-- Marisol Goodman | NY
+-- Travis Goodman | CA
+-- Earline Gordon | NY
+-- Eleni Gordon | NY
+-- Londa Gould | TX
+-- Hortencia Graham | TX
+-- Loan Graham | NY
+-- Mi Gray | NY
+-- Eldridge Greer | NY
+-- Hee Greer | NY
+-- Josef Greer | NY
+-- Maple Griffin | TX
+-- Dante Grimes | CA
+-- Christiana Gross | NY
+-- Sebrina Gross | TX
+-- Bridgette Guerra | CA
+-- Diana Guerra | NY
+-- Lanelle Guerra | NY
+-- Dannette Guerrero | CA
+-- Tarra Guerrero | NY
+-- Jerri Guthrie | NY
+-- Jong Guthrie | NY
+-- Nita Guy | NY
+-- Felice Guzman | CA
+-- Addie Hahn | NY
+-- Ashanti Hammond | NY
+-- Shantae Hammond | TX
+-- Tanesha Hampton | NY
+-- Adelaida Hancock | CA
+-- Lecia Hancock | NY
+-- Chere Hardin | NY
+-- Trang Hardin | NY
+-- Gussie Harding | NY
+-- Darcel Harmon | CA
+-- Kendra Harrington | NY
+-- Winfred Harris | NY
+-- Rod Hatfield | NY
+-- Joaquin Hawkins | CA
+-- Brianne Hays | CA
+-- Caroll Hays | NY
+-- Larissa Hays | NY
+-- Ann Heath | CA
+-- Bong Hebert | CA
+-- Laurette Hebert | NY
+-- Lise Hebert | CA
+-- Adam Henderson | CA
+-- Syreeta Hendricks | NY
+-- Benito Hendrix | NY
+-- Jerri Henry | NY
+-- Elenore Hensley | NY
+-- Donnetta Henson | NY
+-- Andreas Herman | NY
+-- Laverna Hernandez | NY
+-- Katharine Herrera | NY
+-- Bethany Herring | NY
+-- Dewayne Herring | NY
+-- Bart Hess | NY
+-- Catrice Hicks | CA
+-- Tony Hicks | CA
+-- Floretta Higgins | NY
+-- Leslie Higgins | NY
+-- Reena Higgins | CA
+-- Tomeka Higgins | NY
+-- Marina Hinton | CA
+-- Marget Hodge | NY
+-- Ashely Holmes | NY
+-- Vanda Holmes | NY
+-- Ileana Holt | NY
+-- Julius Holt | NY
+-- Alissa Hood | NY
+-- Blanca Hooper | NY
+-- Sharyn Hopkins | NY
+-- Sommer Hopkins | NY
+-- Edgar Horn | NY
+-- Larraine Horn | NY
+-- Alesia Horne | NY
+-- Ruth Horton | NY
+-- Luz House | CA
+-- Quyen Houston | NY
+-- Rutha Howell | CA
+-- Shea Howell | CA
+-- Tena Huber | NY
+-- Kanesha Hudson | CA
+-- Trena Hudson | NY
+-- Dann Huff | NY
+-- Garth Huff | CA
+-- Norine Huffman | CA
+-- Kandace Hughes | CA
+-- Launa Hull | TX
+-- Erlinda Humphrey | NY
+-- Arie Hunter | NY
+-- Orval Hunter | TX
+-- Tangela Hurley | CA
+-- Cristobal Hutchinson | CA
+-- Cesar Jackson | NY
+-- Lynwood Jackson | TX
+-- Debbra Jacobson | NY
+-- Tempie Jacobson | NY
+-- Myrtie James | NY
+-- Marlo Jefferson | NY
+-- Justina Jenkins | NY
+-- Latoya Johns | NY
+-- Marshall Johnson | CA
+-- Trisha Johnson | NY
+-- Charleen Joyner | NY
+-- Afton Juarez | NY
+-- Garry Juarez | NY
+-- Muriel Juarez | CA
+-- Lorrie Justice | CA
+-- Bea Kane | NY
+-- Doris Kaufman | CA
+-- Alane Kennedy | NY
+-- Katelin Kennedy | CA
+-- Liliana Kerr | TX
+-- Cherelle Key | NY
+-- Inocencia Key | NY
+-- Carie Kidd | NY
+-- Danny Kim | NY
+-- Klara Kim | NY
+-- Neida King | NY
+-- Rosa Kinney | NY
+-- Sally Kinney | NY
+-- Karla Kirk | CA
+-- Jayne Kirkland | TX
+-- Sarah Kirkland | NY
+-- Ferne Kline | CA
+-- Narcisa Knapp | TX
+-- Sheba Knapp | NY
+-- Aida Koch | NY
+-- Ciera Koch | TX
+-- Inga Koch | NY
+-- Luke Kramer | NY
+-- Cathey Lamb | NY
+-- Karren Lamb | CA
+-- Lezlie Lamb | NY
+-- Wallace Lane | NY
+-- Molly Langley | NY
+-- Adelle Larsen | NY
+-- Santa Larson | NY
+-- Agustina Lawrence | NY
+-- Arline Lawson | NY
+-- Erik Leblanc | TX
+-- Joni Lee | NY
+-- Moira Lester | NY
+-- Sam Lester | NY
+-- Elmira Levy | NY
+-- Rey Lindsay | NY
+-- Latricia Lindsey | NY
+-- Florrie Little | NY
+-- Tobie Little | TX
+-- Angelina Lloyd | CA
+-- Genoveva Lloyd | NY
+-- Denis Logan | CA
+-- Davis Long | NY
+-- Euna Lopez | NY
+-- Carina Lynch | NY
+-- Corina Lynch | NY
+-- Terrance Lynn | NY
+-- Shemeka Lyons | CA
+-- Tenisha Lyons | NY
+-- Onita Macdonald | NY
+-- Divina Madden | NY
+-- Grace Madden | CA
+-- Evelina Manning | NY
+-- Katheleen Marks | TX
+-- Aileen Marquez | CA
+-- Bernetta Marquez | NY
+-- Valeri Marshall | NY
+-- Anderson Martin | NY
+-- Louanne Martin | CA
+-- Keturah Massey | CA
+-- Freddie Mathis | TX
+-- Manie Maxwell | NY
+-- Chanel May | NY
+-- Hue May | NY
+-- Letisha May | NY
+-- Andreas Mayer | NY
+-- Chantay Maynard | NY
+-- Grisel Maynard | NY
+-- Olimpia Mays | NY
+-- Bess Mcbride | NY
+-- Marcelino Mcbride | NY
+-- Neil Mccall | CA
+-- Rubye Mccall | NY
+-- Dane Mcdaniel | NY
+-- Nettie Mcdaniel | NY
+-- Leland Mcdowell | CA
+-- Chere Mcfadden | NY
+-- Danille Mcfarland | CA
+-- Luciana Mcgee | NY
+-- Yan Mcgowan | CA
+-- Katina Mcintosh | CA
+-- Hermila Mckay | CA
+-- Sarai Mckee | NY
+-- Valentin Mclaughlin | NY
+-- Alina Mcleod | NY
+-- Shona Mcmillan | CA
+-- Sophia Mcmillan | NY
+-- Raul Melendez | NY
+-- Agatha Melton | NY
+-- Gwenn Melton | NY
+-- Joe Melton | NY
+-- Melodie Melton | NY
+-- Tommie Melton | CA
+-- Deshawn Mendoza | NY
+-- Hye Mercer | NY
+-- Shonta Mercer | NY
+-- Angelique Merrill | CA
+-- Major Merrill | NY
+-- Aimee Merritt | NY
+-- Reyes Merritt | NY
+-- Rosamaria Meyer | NY
+-- Weldon Michael | NY
+-- Jennie Middleton | CA
+-- Gwendolyn Miller | TX
+-- Damian Mills | NY
+-- Kandis Mills | NY
+-- Lena Mills | NY
+-- Dorothea Miranda | CA
+-- Mariam Miranda | NY
+-- Elma Molina | NY
+-- Julienne Moody | TX
+-- Mila Moody | NY
+-- Nenita Mooney | CA
+-- Rudolf Moran | NY
+-- Jamaal Morrison | NY
+-- Kerrie Morton | NY
+-- Renato Morton | NY
+-- Klara Mosley | NY
+-- Brianna Moss | NY
+-- Conrad Mueller | NY
+-- Alane Munoz | NY
+-- Felica Munoz | NY
+-- Willetta Murphy | NY
+-- Coleen Navarro | NY
+-- Clare Neal | NY
+-- Raquel Neal | NY
+-- Ling Newman | NY
+-- Lynda Newman | NY
+-- Pamelia Newman | NY
+-- Justin Newton | CA
+-- Alysia Nicholson | CA
+-- Erlinda Nielsen | NY
+-- Holly Nieves | TX
+-- Olevia Noel | NY
+-- Lilliam Nolan | TX
+-- Alejandro Norman | CA
+-- Charlene Norris | NY
+-- Dionne Norris | NY
+-- Petronila Norris | CA
+-- Emory O'connor | NY
+-- Andy O'neill | NY
+-- Lolita O'neill | NY
+-- Verona O'neill | NY
+-- Babara Ochoa | NY
+-- Krissy Ochoa | NY
+-- Efren Oliver | NY
+-- Lakenya Oliver | CA
+-- Kecia Olsen | CA
+-- Lashawn Ortiz | TX
+-- Erlinda Osborne | NY
+-- Hipolito Padilla | NY
+-- Greta Page | NY
+-- Ana Palmer | CA
+-- Terese Palmer | NY
+-- Ashanti Parks | NY
+-- Deanne Parsons | NY
+-- Ronald Parsons | NY
+-- Chloe Patel | CA
+-- Zoraida Patton | NY
+-- Hedwig Paul | CA
+-- Laureen Paul | NY
+-- Alec Peck | TX
+-- Alma Peck | NY
+-- Earlean Pena | NY
+-- Laure Pena | NY
+-- Sheree Pena | NY
+-- Bella Perez | CA
+-- Reatha Perez | NY
+-- Van Peters | TX
+-- Wilda Petersen | NY
+-- Tisha Petty | TX
+-- George Pickett | NY
+-- Harris Pittman | NY
+-- Gabriel Pitts | NY
+-- Randee Pitts | CA
+-- Lorrie Pollard | NY
+-- Cinthia Poole | TX
+-- Lekisha Pope | NY
+-- Moses Pope | CA
+-- Skye Pope | NY
+-- Wm Pope | NY
+-- Louis Powell | NY
+-- Homer Powers | CA
+-- Johna Powers | NY
+-- Toya Pratt | NY
+-- Zelda Pratt | NY
+-- Hans Princeton | NY
+-- Mireille Puckett | CA
+-- Ping Quinn | TX
+-- Tangela Quinn | NY
+-- Shery Randolph | CA
+-- Hollis Rasmussen | NY
+-- Jenee Rasmussen | CA
+-- Jeniffer Ratliff | NY
+-- Ethelyn Ray | NY
+-- Heide Reed | NY
+-- Eliana Reese | NY
+-- Junita Reese | NY
+-- Divina Reeves | NY
+-- Joi Reeves | CA
+-- Shiloh Reeves | NY
+-- Hubert Reilly | NY
+-- Diana Reyes | NY
+-- Carley Reynolds | CA
+-- Charolette Rice | CA
+-- Nathaniel Richard | NY
+-- Lashawna Richardson | NY
+-- Trinity Riddle | NY
+-- Jerlene Rios | NY
+-- Jonell Rivas | TX
+-- Lanora Robbins | NY
+-- Dottie Roberts | NY
+-- Joshua Robertson | NY
+-- Yahaira Robertson | NY
+-- James Robles | NY
+-- Antonetta Rocha | NY
+-- Cinda Rocha | CA
+-- Carola Rodriquez | CA
+-- Jama Rodriquez | CA
+-- Kasie Rodriquez | NY
+-- Yvette Rogers | NY
+-- Brittney Rojas | NY
+-- Rona Rojas | CA
+-- Adriene Rollins | NY
+-- Nanette Roman | CA
+-- Tuyet Rosa | CA
+-- Vashti Rosario | NY
+-- Desmond Rose | NY
+-- Sharell Ross | CA
+-- Yang Roth | NY
+-- Annett Rush | NY
+-- Jimmy Russell | NY
+-- Patsy Russo | TX
+-- Jayson Rutledge | TX
+-- Micki Rutledge | NY
+-- Deirdre Ryan | NY
+-- Rico Salas | NY
+-- Romaine Salazar | NY
+-- Carita Salinas | NY
+-- Carlena Salinas | NY
+-- Erma Salinas | NY
+-- Annis Sanchez | CA
+-- Barrett Sanders | TX
+-- Claris Santiago | NY
+-- Clementina Sargent | NY
+-- Jenna Saunders | NY
+-- Stan Saunders | NY
+-- Valery Saunders | TX
+-- Hilary Savage | CA
+-- Tanesha Sawyer | NY
+-- Augustus Schmidt | NY
+-- Angele Schroeder | NY
+-- Britteny Schroeder | NY
+-- Josie Schultz | CA
+-- Laurel Schultz | NY
+-- Delana Scott | NY
+-- Carmelina Sellers | NY
+-- Devin Shaffer | NY
+-- Julianne Shannon | TX
+-- Brigid Sharp | CA
+-- Josh Shaw | NY
+-- Aleta Shepard | TX
+-- Lucio Sherman | NY
+-- Leif Short | TX
+-- Rayford Simon | CA
+-- Elnora Simpson | NY
+-- Stacie Sims | CA
+-- Mary Singleton | NY
+-- Ernestina Skinner | NY
+-- Ocie Slater | NY
+-- Cheryll Snyder | NY
+-- Leticia Snyder | NY
+-- Jennell Solis | NY
+-- Charlesetta Soto | NY
+-- Phebe Soto | NY
+-- Jewel Sparks | NY
+-- Daryl Spence | NY
+-- Earl Stanley | NY
+-- Latasha Stanley | NY
+-- Calandra Stanton | TX
+-- Lean Stark | CA
+-- Lois Steele | NY
+-- Romeo Steele | NY
+-- Karl Stephens | NY
+-- Lavonda Stephenson | NY
+-- Shay Stephenson | NY
+-- Karren Stevenson | CA
+-- Kattie Stevenson | TX
+-- Hubert Stone | CA
+-- Phylicia Stout | NY
+-- Burma Summers | NY
+-- Marissa Summers | NY
+-- America Swanson | NY
+-- Corene Swanson | NY
+-- Elmo Sweeney | CA
+-- Lore Sykes | NY
+-- Patrina Tanner | NY
+-- Brenda Tate | TX
+-- Cleopatra Tate | NY
+-- Carlie Terrell | NY
+-- Gertrude Terry | CA
+-- Jana Thomas | CA
+-- Justa Thompson | NY
+-- Senaida Thompson | NY
+-- Dorine Thornton | NY
+-- Kasha Todd | CA
+-- Mariette Trevino | NY
+-- Yan Trevino | NY
+-- Lashandra Turner | NY
+-- Phebe Turner | NY
+-- Luis Tyler | TX
+-- Joy Underwood | CA
+-- Santos Valencia | NY
+-- Queenie Vance | NY
+-- Lissa Vargas | NY
+-- Regenia Vaughan | NY
+-- Nicholas Vazquez | NY
+-- Deandrea Vega | NY
+-- Everett Vega | NY
+-- Stephen Vega | CA
+-- Yuk Vega | NY
+-- Devin Velazquez | NY
+-- Johnathan Velazquez | CA
+-- Rudolph Velez | NY
+-- Han Wade | NY
+-- Yolando Wade | NY
+-- Delana Wagner | NY
+-- Gabriel Wagner | NY
+-- Georgeann Waller | NY
+-- Kaila Walters | NY
+-- Daisy Ward | CA
+-- Son Warner | NY
+-- Gabriela Warren | NY
+-- Garland Weaver | NY
+-- Ciera Webb | NY
+-- Tonda Webb | NY
+-- Arminda Weber | NY
+-- Georgeanna Webster | CA
+-- Sanora Webster | CA
+-- Arvilla Weiss | NY
+-- Glady Wells | NY
+-- Sharie Whitaker | NY
+-- Shila White | NY
+-- Vicki Wiggins | NY
+-- Jeannie Wilcox | NY
+-- Sherilyn Wilcox | NY
+-- Kam Wilder | NY
+-- Cesar Wilkins | CA
+-- Delbert Wilkins | NY
+-- Melba Wilkinson | NY
+-- Dacia William | TX
+-- Elenore William | TX
+-- Lucilla Williams | CA
+-- Daphine Willis | NY
+-- Delmar Wise | NY
+-- Tuan Wolfe | NY
+-- Le Wood | NY
+-- Aisha Woods | NY
+-- Jennette Wooten | TX
+-- Courtney Wyatt | NY
+-- Majorie Wyatt | NY
+-- Joel Wynn | CA
+-- Margorie Wynn | NY
+-- Fran Yang | NY
+-- Scarlet Yates | NY
+-- Edda Young | NY
+-- Alexandria Zamora | NY
+-- Jayme Zamora | NY
+
+-- Example calculation: add 19 percent to the list price.
+-- Exercise 02. Show every bike's list price and its price after a 19 percent increase. Use two
+-- decimal places and sort by highest list price first.
+-- Return: Bike, List price, Price plus 19 percent.
+SELECT product_name AS Bike,
+       list_price AS "List price",
+       CAST(list_price * 1.19 AS decimal(12, 2)) AS "Price plus 19 percent"
+FROM products
+ORDER BY list_price DESC, product_name;
+-- Expected result with the demo data (322 rows)
+-- Bike | List price | Price plus 19 percent
+-- Trek Domane SLR 9 Disc - 2018 | 11999.99 | 14279.99
+-- Trek Domane SLR 8 Disc - 2018 | 7499.99 | 8924.99
+-- Trek Domane SL Frameset - 2018 | 6499.99 | 7734.99
+-- Trek Domane SL Frameset Women's - 2018 | 6499.99 | 7734.99
+-- Trek Emonda SLR 8 - 2018 | 6499.99 | 7734.99
+-- Trek Silque SLR 8 Women's - 2017 | 6499.99 | 7734.99
+-- Trek Silque SLR 7 Women's - 2017 | 5999.99 | 7139.99
+-- Trek Domane SL 8 Disc - 2018 | 5499.99 | 6544.99
+-- Trek Domane SLR 6 Disc - 2017 | 5499.99 | 6544.99
+-- Trek Domane SLR 6 Disc - 2018 | 5499.99 | 6544.99
+-- Trek Domane SLR 6 Disc Women's - 2018 | 5499.99 | 6544.99
+-- Trek Fuel EX 9.8 27.5 Plus - 2017 | 5299.99 | 6306.99
+-- Trek Remedy 9.8 - 2017 | 5299.99 | 6306.99
+-- Trek Domane SL 7 Women's - 2018 | 4999.99 | 5949.99
+-- Trek Domane SLR 6 - 2018 | 4999.99 | 5949.99
+-- Trek Fuel EX 9.8 29 - 2017 | 4999.99 | 5949.99
+-- Trek Madone 9.2 - 2017 | 4999.99 | 5949.99
+-- Trek Powerfly 7 FS - 2018 | 4999.99 | 5949.99
+-- Trek Powerfly 8 FS Plus - 2017 | 4999.99 | 5949.99
+-- Trek Remedy 9.8 27.5 - 2018 | 4999.99 | 5949.99
+-- Trek Super Commuter+ 8S - 2018 | 4999.99 | 5949.99
+-- Trek CrossRip+ - 2018 | 4499.99 | 5354.99
+-- Trek Emonda SL 7 - 2018 | 4499.99 | 5354.99
+-- Trek Emonda SLR 6 - 2018 | 4499.99 | 5354.99
+-- Trek Powerfly 5 FS - 2018 | 4499.99 | 5354.99
+-- Trek Boone 7 Disc - 2018 | 3999.99 | 4759.99
+-- Trek Slash 8 27.5 - 2016 | 3999.99 | 4759.99
+-- Trek Checkpoint SL 6 - 2019 | 3799.99 | 4521.99
+-- Trek Super Commuter+ 7 - 2018 | 3599.99 | 4283.99
+-- Trek Boone 7 - 2017 | 3499.99 | 4164.99
+-- Trek Boone Race Shop Limited - 2017 | 3499.99 | 4164.99
+-- Trek Domane SL 6 - 2017 | 3499.99 | 4164.99
+-- Trek Domane SL 6 Disc - 2018 | 3499.99 | 4164.99
+-- Trek Powerfly 5 - 2018 | 3499.99 | 4164.99
+-- Trek Powerfly 5 Women's - 2018 | 3499.99 | 4164.99
+-- Trek XM700+ - 2018 | 3499.99 | 4164.99
+-- Trek XM700+ Lowstep - 2018 | 3499.99 | 4164.99
+-- Trek Boone 5 Disc - 2018 | 3299.99 | 3926.99
+-- Trek Checkpoint ALR Frameset - 2019 | 3199.99 | 3807.99
+-- Trek Checkpoint ALR Women's | 3199.99 | 3807.99
+-- Trek Domane ALR Disc Frameset - 2018 | 3199.99 | 3807.99
+-- Trek Domane ALR Frameset - 2018 | 3199.99 | 3807.99
+-- Trek Domane SL 6 - 2018 | 3199.99 | 3807.99
+-- Trek Domane SL Disc Frameset - 2017 | 3199.99 | 3807.99
+-- Trek Domane SLR Disc Frameset - 2018 | 3199.99 | 3807.99
+-- Trek Domane SLR Frameset - 2018 | 3199.99 | 3807.99
+-- Trek Fuel EX 8 29 - 2018 | 3199.99 | 3807.99
+-- Trek Fuel EX 8 29 XT - 2018 | 3199.99 | 3807.99
+-- Trek Madone 9 Frameset - 2018 | 3199.99 | 3807.99
+-- Electra Townie Commute Go! - 2018 | 2999.99 | 3569.99
+-- Electra Townie Commute Go! - 2018 | 2999.99 | 3569.99
+-- Electra Townie Commute Go! Ladies' - 2018 | 2999.99 | 3569.99
+-- Electra Townie Commute Go! Ladies' - 2018 | 2999.99 | 3569.99
+-- Trek Conduit+ - 2016 | 2999.99 | 3569.99
+-- Trek Crockett 7 Disc - 2018 | 2999.99 | 3569.99
+-- Trek Emonda SL 6 Disc - 2018 | 2999.99 | 3569.99
+-- Trek Remedy 7 27.5 - 2018 | 2999.99 | 3569.99
+-- Trek Fuel EX 8 29 - 2016 | 2899.99 | 3450.99
+-- Electra Loft Go! 8i - 2018 | 2799.99 | 3331.99
+-- Trek Checkpoint SL 5 Women's - 2019 | 2799.99 | 3331.99
+-- Trek Conduit+ - 2018 | 2799.99 | 3331.99
+-- Trek Dual Sport+ - 2018 | 2799.99 | 3331.99
+-- Trek Lift+ - 2018 | 2799.99 | 3331.99
+-- Trek Lift+ Lowstep - 2018 | 2799.99 | 3331.99
+-- Trek Neko+ - 2018 | 2799.99 | 3331.99
+-- Trek Domane S 6 - 2017 | 2699.99 | 3212.99
+-- Electra Townie Go! 8i - 2017/2018 | 2599.99 | 3093.99
+-- Electra Townie Go! 8i - 2017/2018 | 2599.99 | 3093.99
+-- Electra Townie Go! 8i - 2017/2018 | 2599.99 | 3093.99
+-- Electra Townie Go! 8i Ladies' - 2018 | 2599.99 | 3093.99
+-- Electra Townie Go! 8i Ladies' - 2018 | 2599.99 | 3093.99
+-- Trek Domane S 5 Disc - 2017 | 2599.99 | 3093.99
+-- Heller Bloodhound Trail - 2018 | 2599.00 | 3092.81
+-- Heller Shagamaw GX1 - 2018 | 2599.00 | 3092.81
+-- Surly Karate Monkey 27.5+ Frameset - 2017 | 2499.99 | 2974.99
+-- Surly Krampus Frameset - 2018 | 2499.99 | 2974.99
+-- Surly Troll Frameset - 2018 | 2499.99 | 2974.99
+-- Trek 1120 - 2018 | 2499.99 | 2974.99
+-- Trek Domane SL 5 Disc - 2018 | 2499.99 | 2974.99
+-- Trek Domane SL 5 Disc Women's - 2018 | 2499.99 | 2974.99
+-- Trek Fuel EX 7 29 - 2018 | 2499.99 | 2974.99
+-- Trek Emonda ALR 6 - 2018 | 2299.99 | 2736.99
+-- Trek Fuel EX 5 27.5 Plus - 2017 | 2299.99 | 2736.99
+-- Trek Verve+ - 2018 | 2299.99 | 2736.99
+-- Trek Verve+ Lowstep - 2018 | 2299.99 | 2736.99
+-- Trek Fuel EX 5 Plus - 2018 | 2249.99 | 2677.49
+-- Trek Domane SL 5 - 2018 | 2199.99 | 2617.99
+-- Trek Domane SL 5 Women's - 2018 | 2199.99 | 2617.99
+-- Trek Checkpoint ALR 5 - 2019 | 1999.99 | 2379.99
+-- Trek Checkpoint ALR 5 Women's - 2019 | 1999.99 | 2379.99
+-- Trek Emonda S 5 - 2017 | 1999.99 | 2379.99
+-- Surly ECR - 2018 | 1899.00 | 2259.81
+-- Surly ECR 27.5 - 2018 | 1899.00 | 2259.81
+-- Trek Crockett 5 Disc - 2018 | 1799.99 | 2141.99
+-- Trek Domane ALR 5 Disc - 2018 | 1799.99 | 2141.99
+-- Trek Domane ALR 5 Gravel - 2018 | 1799.99 | 2141.99
+-- Trek Procaliber 6 - 2018 | 1799.99 | 2141.99
+-- Trek Remedy 29 Carbon Frameset - 2016 | 1799.99 | 2141.99
+-- Trek Checkpoint ALR 4 Women's - 2019 | 1699.99 | 2022.99
+-- Surly Straggler 650b - 2016 | 1680.99 | 2000.38
+-- Surly Wednesday - 2017 | 1632.99 | 1943.26
+-- Trek Stache 5 - 2018 | 1599.99 | 1903.99
+-- Sun Bicycles ElectroLite - 2017 | 1559.99 | 1856.39
+-- Trek Domane ALR 4 Disc - 2018 | 1549.99 | 1844.49
+-- Trek Domane ALR 4 Disc Women's - 2018 | 1549.99 | 1844.49
+-- Surly Straggler - 2016 | 1549.00 | 1843.31
+-- Surly Straggler - 2018 | 1549.00 | 1843.31
+-- Surly Straggler - 2018 | 1549.00 | 1843.31
+-- Surly Straggler 650b - 2018 | 1549.00 | 1843.31
+-- Surly Straggler 650b - 2018 | 1549.00 | 1843.31
+-- Trek Emonda S 4 - 2017 | 1499.99 | 1784.99
+-- Trek Procal AL Frameset - 2018 | 1499.99 | 1784.99
+-- Trek Procaliber Frameset - 2018 | 1499.99 | 1784.99
+-- Trek Remedy 27.5 C Frameset - 2018 | 1499.99 | 1784.99
+-- Trek Stache 5 - 2017 | 1499.99 | 1784.99
+-- Trek X-Caliber Frameset - 2018 | 1499.99 | 1784.99
+-- Surly Krampus - 2018 | 1499.00 | 1783.81
+-- Haro Shift R3 - 2017 | 1469.99 | 1749.29
+-- Trek Ticket S Frame - 2018 | 1469.99 | 1749.29
+-- Haro SR 1.3 - 2017 | 1409.99 | 1677.89
+-- Surly Pack Rat - 2018 | 1349.00 | 1605.31
+-- Heller Shagamaw Frame - 2016 | 1320.99 | 1571.98
+-- Trek CrossRip 2 - 2018 | 1299.99 | 1546.99
+-- Electra Amsterdam Royal 8i - 2017/2018 | 1259.90 | 1499.28
+-- Electra Amsterdam Royal 8i Ladies - 2018 | 1199.99 | 1427.99
+-- Electra Amsterdam Fashion 7i Ladies' - 2017 | 1099.99 | 1308.99
+-- Trek Domane ALR 3 - 2018 | 1099.99 | 1308.99
+-- Surly Big Dummy Frameset - 2017 | 999.99 | 1189.99
+-- Surly Ice Cream Truck Frameset - 2017 | 999.99 | 1189.99
+-- Surly Wednesday Frameset - 2016 | 999.99 | 1189.99
+-- Trek Farley Carbon Frameset - 2018 | 999.99 | 1189.99
+-- Trek X-Caliber 8 - 2017 | 999.99 | 1189.99
+-- Trek X-Caliber 8 - 2018 | 999.99 | 1189.99
+-- Electra Delivery 3i - 2016/2017/2018 | 959.99 | 1142.39
+-- Trek CrossRip 1 - 2018 | 959.99 | 1142.39
+-- Trek Domane AL 3 - 2018 | 919.99 | 1094.79
+-- Trek Domane AL 3 Women's - 2018 | 919.99 | 1094.79
+-- Trek Stache Carbon Frameset - 2018 | 919.99 | 1094.79
+-- Trek X-Caliber 7 - 2018 | 919.99 | 1094.79
+-- Electra Straight 8 3i - 2018 | 909.99 | 1082.89
+-- Electra Amsterdam Fashion 3i Ladies' - 2017/2018 | 899.99 | 1070.99
+-- Electra Daydreamer 3i Ladies' - 2018 | 899.99 | 1070.99
+-- Electra Koa 3i Ladies' - 2018 | 899.99 | 1070.99
+-- Electra Super Moto 8i - 2018 | 899.99 | 1070.99
+-- Electra Tiger Shark 3i - 2018 | 899.99 | 1070.99
+-- Electra Townie Balloon 7i EQ - 2018 | 899.99 | 1070.99
+-- Electra Townie Balloon 7i EQ - 2018 | 899.99 | 1070.99
+-- Electra Townie Balloon 7i EQ Ladies' - 2017/2018 | 899.99 | 1070.99
+-- Electra Townie Balloon 7i EQ Ladies' - 2017/2018 | 899.99 | 1070.99
+-- Electra Townie Commute 27D - 2018 | 899.99 | 1070.99
+-- Electra Townie Commute 27D - 2018 | 899.99 | 1070.99
+-- Electra Townie Commute 27D Ladies - 2018 | 899.99 | 1070.99
+-- Electra Townie Commute 27D Ladies - 2018 | 899.99 | 1070.99
+-- Surly Steamroller - 2017 | 875.99 | 1042.43
+-- Haro SR 1.2 - 2017 | 869.99 | 1035.29
+-- Electra Relic 3i - 2018 | 849.99 | 1011.49
+-- Sun Bicycles Spider 3i - 2017 | 832.99 | 991.26
+-- Surly Troll Frameset - 2017 | 832.99 | 991.26
+-- Electra Glam Punk 3i Ladies' - 2017 | 799.99 | 951.99
+-- Electra Townie Balloon 3i EQ Ladies' - 2018 | 799.99 | 951.99
+-- Electra Townie Balloon 3i EQ Ladies' - 2018 | 799.99 | 951.99
+-- Sun Bicycles Brickell Tandem CB - 2017 | 761.99 | 906.77
+-- Electra Morningstar 3i Ladies' - 2018 | 749.99 | 892.49
+-- Electra Queen of Hearts 3i - 2018 | 749.99 | 892.49
+-- Electra Townie Balloon 3i EQ - 2017/2018 | 749.99 | 892.49
+-- Electra Townie Balloon 3i EQ - 2017/2018 | 749.99 | 892.49
+-- Electra Townie Balloon 8D EQ - 2016/2017/2018 | 749.99 | 892.49
+-- Electra Townie Balloon 8D EQ - 2016/2017/2018 | 749.99 | 892.49
+-- Electra Townie Balloon 8D EQ Ladies' - 2016/2017/2018 | 749.99 | 892.49
+-- Electra Townie Balloon 8D EQ Ladies' - 2016/2017/2018 | 749.99 | 892.49
+-- Electra Townie Commute 8D - 2018 | 749.99 | 892.49
+-- Electra Townie Commute 8D - 2018 | 749.99 | 892.49
+-- Electra White Water 3i - 2018 | 749.99 | 892.49
+-- Ritchey Timberwolf Frameset - 2016 | 749.99 | 892.49
+-- Sun Bicycles Brickell Tandem 7 - 2017 | 749.99 | 892.49
+-- Surly ECR Frameset - 2018 | 749.99 | 892.49
+-- Surly Ogre Frameset - 2017 | 749.99 | 892.49
+-- Trek Domane AL 2 - 2018 | 749.99 | 892.49
+-- Trek Domane AL 2 Women's - 2018 | 749.99 | 892.49
+-- Trek Marlin 7 - 2017/2018 | 749.99 | 892.49
+-- Electra Townie Commute 8D Ladies' - 2018 | 699.99 | 832.99
+-- Electra Townie Commute 8D Ladies' - 2018 | 699.99 | 832.99
+-- Electra Townie Original 21D EQ - 2017/2018 | 679.99 | 809.19
+-- Electra Townie Original 21D EQ - 2017/2018 | 679.99 | 809.19
+-- Electra Townie Original 21D EQ Ladies' - 2018 | 679.99 | 809.19
+-- Electra Townie Original 21D EQ Ladies' - 2018 | 679.99 | 809.19
+-- Electra Amsterdam Original 3i - 2015/2017 | 659.99 | 785.39
+-- Electra Amsterdam Original 3i Ladies' - 2017 | 659.99 | 785.39
+-- Electra Townie Original 3i EQ - 2017/2018 | 659.99 | 785.39
+-- Sun Bicycles Biscayne Tandem CB - 2017 | 647.99 | 771.11
+-- Electra Cruiser Lux Fat Tire 7D - 2018 | 639.99 | 761.59
+-- Electra Moto 3i - 2018 | 639.99 | 761.59
+-- Electra Townie Original 3i EQ Ladies' - 2018 | 639.99 | 761.59
+-- Sun Bicycles Biscayne Tandem 7 - 2017 | 619.99 | 737.79
+-- Electra Cruiser Lux Fat Tire 1 Ladies - 2017 | 599.99 | 713.99
+-- Electra Townie Original 7D EQ - 2016 | 599.99 | 713.99
+-- Electra Townie Original 7D EQ - 2016 | 599.99 | 713.99
+-- Electra Townie Original 7D EQ - 2018 | 599.99 | 713.99
+-- Electra Townie Original 7D EQ - Women's - 2016 | 599.99 | 713.99
+-- Electra Townie Original 7D EQ Ladies' - 2017/2018 | 599.99 | 713.99
+-- Trek Marlin 6 - 2018 | 579.99 | 690.19
+-- Electra Townie Original 21D - 2018 | 559.99 | 666.39
+-- Electra Townie Original 21D - 2018 | 559.99 | 666.39
+-- Electra Townie Original 21D Ladies' - 2018 | 559.99 | 666.39
+-- Electra Townie Original 21D Ladies' - 2018 | 559.99 | 666.39
+-- Sun Bicycles Streamway 3 - 2017 | 551.99 | 656.87
+-- Electra Townie Original 21D - 2016 | 549.99 | 654.49
+-- Electra Townie Original 21D - 2016 | 549.99 | 654.49
+-- Haro Flightline Two 26 Plus - 2017 | 549.99 | 654.49
+-- Haro SR 1.1 - 2017 | 539.99 | 642.59
+-- Sun Bicycles Streamway 7 - 2017 | 533.99 | 635.45
+-- Electra Cruiser Lux 3i - 2018 | 529.99 | 630.69
+-- Electra Cruiser Lux 3i Ladies' - 2018 | 529.99 | 630.69
+-- Electra Moto 1 - 2016 | 529.99 | 630.69
+-- Electra Townie Original 7D - 2015/2016 | 499.99 | 594.99
+-- Electra Straight 8 3i (20-inch) - Boy's - 2017 | 489.99 | 583.09
+-- Electra Townie 3i EQ (20-inch) - Boys' - 2017 | 489.99 | 583.09
+-- Electra Townie Original 7D - 2017 | 489.99 | 583.09
+-- Electra Townie Original 7D - 2017 | 489.99 | 583.09
+-- Trek Marlin 5 - 2018 | 489.99 | 583.09
+-- Trek Superfly 24 - 2017/2018 | 489.99 | 583.09
+-- Sun Bicycles Streamway - 2017 | 481.99 | 573.57
+-- Electra Cruiser Lux 7D - 2018 | 479.99 | 571.19
+-- Electra Cruiser Lux 7D Ladies' - 2018 | 479.99 | 571.19
+-- Sun Bicycles Drifter 7 - 2017 | 470.99 | 560.48
+-- Sun Bicycles Drifter 7 - Women's - 2017 | 470.99 | 560.48
+-- Surly Big Fat Dummy Frameset - 2018 | 469.99 | 559.29
+-- Surly Ice Cream Truck Frameset - 2016 | 469.99 | 559.29
+-- Surly Pack Rat Frameset - 2018 | 469.99 | 559.29
+-- Surly Wednesday Frameset - 2017 | 469.99 | 559.29
+-- Trek Farley Alloy Frameset - 2017 | 469.99 | 559.29
+-- Trek Kids' Dual Sport - 2018 | 469.99 | 559.29
+-- Trek Kids' Neko - 2018 | 469.99 | 559.29
+-- Trek Session DH 27.5 Carbon Frameset - 2017 | 469.99 | 559.29
+-- Electra Townie Original 1 - 2018 | 449.99 | 535.49
+-- Electra Townie Original 1 Ladies' - 2018 | 449.99 | 535.49
+-- Sun Bicycles Cruz 3 - 2017 | 449.99 | 535.49
+-- Sun Bicycles Cruz 3 - 2017 | 449.99 | 535.49
+-- Sun Bicycles Cruz 3 - Women's - 2017 | 449.99 | 535.49
+-- Pure Cycles Western 3-Speed - Women's - 2015/2016 | 449.00 | 534.31
+-- Pure Cycles William 3-Speed - 2016 | 449.00 | 534.31
+-- Electra Cruiser Lux 1 - 2017 | 439.99 | 523.59
+-- Electra Cruiser Lux 1 - 2016/2018 | 429.99 | 511.69
+-- Electra Cruiser Lux 1 Ladies' - 2018 | 429.99 | 511.69
+-- Pure Cycles Vine 8-Speed - 2016 | 429.00 | 510.51
+-- Sun Bicycles Atlas X-Type - 2017 | 416.99 | 496.22
+-- Sun Bicycles Cruz 7 - 2017 | 416.99 | 496.22
+-- Sun Bicycles Cruz 7 - 2017 | 416.99 | 496.22
+-- Sun Bicycles Cruz 7 - Women's - 2017 | 416.99 | 496.22
+-- Sun Bicycles Boardwalk (24-inch Wheels) - 2017 | 402.99 | 479.56
+-- Trek Superfly 20 - 2018 | 399.99 | 475.99
+-- Electra Straight 8 1 (20-inch) - Boy's - 2018 | 389.99 | 464.09
+-- Haro Flightline One ST - 2017 | 379.99 | 452.19
+-- Trek 820 - 2016 | 379.99 | 452.19
+-- Trek 820 - 2018 | 379.99 | 452.19
+-- Electra Superbolt 3i 20" - 2018 | 369.99 | 440.29
+-- Electra Sweet Ride 3i (20-inch) - Girls' - 2018 | 369.99 | 440.29
+-- Electra Tiger Shark 3i (20-inch) - Boys' - 2018 | 369.99 | 440.29
+-- Electra Treasure 3i 20" - 2018 | 369.99 | 440.29
+-- Trek Precaliber 24 21-speed Boy's - 2018 | 369.99 | 440.29
+-- Trek Precaliber 24 21-speed Girl's - 2018 | 369.99 | 440.29
+-- Electra Moto 3i (20-inch) - Boy's - 2017 | 349.99 | 416.49
+-- Electra Savannah 3i (20-inch) - Girl's - 2017 | 349.99 | 416.49
+-- Trek Precaliber 24 (21-Speed) - Girls - 2017 | 349.99 | 416.49
+-- Sun Bicycles Lil Bolt Type-R - 2017 | 346.99 | 412.92
+-- Electra Townie 7D (20-inch) - Boys' - 2017 | 339.99 | 404.59
+-- Haro Downtown 16 - 2017 | 329.99 | 392.69
+-- Electra Cruiser 7D (24-Inch) Ladies' - 2016/2018 | 319.99 | 380.79
+-- Electra Cruiser 7D (24-Inch) Ladies' - 2016/2018 | 319.99 | 380.79
+-- Electra Cruiser 7D - 2016/2017/2018 | 319.99 | 380.79
+-- Electra Cruiser 7D Ladies' - 2016/2018 | 319.99 | 380.79
+-- Electra Cruiser 7D Tall - 2016/2018 | 319.99 | 380.79
+-- Electra Heartchya 1 (20-inch) - Girl's - 2018 | 319.99 | 380.79
+-- Electra Savannah 1 (20-inch) - Girl's - 2018 | 319.99 | 380.79
+-- Electra Superbolt 1 20" - 2018 | 319.99 | 380.79
+-- Electra Sweet Ride 1 (20-inch) - Girl's - 2018 | 319.99 | 380.79
+-- Electra Tiger Shark 1 (20-inch) - Boys' - 2018 | 319.99 | 380.79
+-- Electra Treasure 1 20" - 2018 | 319.99 | 380.79
+-- Trek Precaliber 24 (7-Speed) - Boys - 2018 | 319.99 | 380.79
+-- Trek Precaliber 24 7-speed Girl's - 2018 | 319.99 | 380.79
+-- Electra Girl's Hawaii 1 (20-inch) - 2015/2016 | 299.99 | 356.99
+-- Electra Girl's Hawaii 1 16" - 2017 | 299.99 | 356.99
+-- Electra Girl's Hawaii 1 16" - 2017 | 299.99 | 356.99
+-- Electra Sugar Skulls 1 (20-inch) - Girl's - 2017 | 299.99 | 356.99
+-- Strider Strider 20 Sport - 2018 | 289.99 | 345.09
+-- Trek Precaliber 20 6-speed Boy's - 2018 | 289.99 | 345.09
+-- Trek Precaliber 20 6-speed Girl's - 2018 | 289.99 | 345.09
+-- Electra Cyclosaurus 1 (16-inch) - Boy's - 2018 | 279.99 | 333.19
+-- Electra Soft Serve 1 (16-inch) - Girl's - 2018 | 279.99 | 333.19
+-- Electra Starship 1 16" - 2018 | 279.99 | 333.19
+-- Electra Straight 8 1 (16-inch) - Boy's - 2018 | 279.99 | 333.19
+-- Electra Under-The-Sea 1 16" - 2018 | 279.99 | 333.19
+-- Electra Water Lily 1 (16-inch) - Girl's - 2018 | 279.99 | 333.19
+-- Electra Cruiser 1 (24-Inch) - 2016 | 269.99 | 321.29
+-- Electra Cruiser 1 (24-Inch) - 2016 | 269.99 | 321.29
+-- Electra Cruiser 1 - 2016/2017/2018 | 269.99 | 321.29
+-- Electra Cruiser 1 Ladies' - 2018 | 269.99 | 321.29
+-- Electra Cruiser 1 Tall - 2016/2018 | 269.99 | 321.29
+-- Electra Girl's Hawaii 1 (16-inch) - 2015/2016 | 269.99 | 321.29
+-- Electra Girl's Hawaii 1 (16-inch) - 2015/2016 | 269.99 | 321.29
+-- Sun Bicycles Revolutions 24 - 2017 | 250.99 | 298.68
+-- Sun Bicycles Revolutions 24 - Girl's - 2017 | 250.99 | 298.68
+-- Haro Shredder Pro 20 - 2017 | 249.99 | 297.49
+-- Strider Sport 16 - 2018 | 249.99 | 297.49
+-- Trek MT 201 - 2018 | 249.99 | 297.49
+-- Trek Precaliber 20 Boy's - 2018 | 229.99 | 273.69
+-- Trek Precaliber 20 Girl's - 2018 | 229.99 | 273.69
+-- Haro Shredder 20 - 2017 | 209.99 | 249.89
+-- Haro Shredder 20 Girls - 2017 | 209.99 | 249.89
+-- Trek Precaliber 16 Boy's - 2018 | 209.99 | 249.89
+-- Trek Precaliber 16 Boys - 2017 | 209.99 | 249.89
+-- Trek Precaliber 16 Girl's - 2018 | 209.99 | 249.89
+-- Trek Precaliber 16 Girls - 2017 | 209.99 | 249.89
+-- Trek Precaliber 12 Boy's - 2018 | 199.99 | 237.99
+-- Trek Precaliber 12 Girl's - 2018 | 199.99 | 237.99
+-- Trek Precaliber 12 Boys - 2017 | 189.99 | 226.09
+-- Trek Precaliber 12 Girls - 2017 | 189.99 | 226.09
+-- Trek Kickster - 2018 | 159.99 | 190.39
+-- Trek Boy's Kickster - 2015/2017 | 149.99 | 178.49
+-- Trek Girl's Kickster - 2017 | 149.99 | 178.49
+-- Sun Bicycles Lil Kitt'n - 2017 | 109.99 | 130.89
+-- Strider Classic 12 Balance Bike - 2018 | 89.99 | 107.09
+
+-- Turn the order status code into a readable label.
+-- Exercise 03. Show each order date with its status label. Translate status codes 1 through 4 to
+-- Pending, Processing, Rejected, and Completed.
+-- Return: Order date, Status.
+SELECT order_date AS "Order date",
+       CASE order_status
+           WHEN 1 THEN 'Pending'
+           WHEN 2 THEN 'Processing'
+           WHEN 3 THEN 'Rejected'
+           WHEN 4 THEN 'Completed'
+       END AS Status
+FROM orders
+ORDER BY order_date, order_status;
+-- Expected result with the demo data (809 rows)
+-- Order date | Status
+-- 2016-01-03 | Completed
+-- 2016-01-04 | Completed
+-- 2016-01-04 | Completed
+-- 2016-01-04 | Completed
+-- 2016-01-05 | Completed
+-- 2016-01-05 | Completed
+-- 2016-01-05 | Completed
+-- 2016-01-08 | Completed
+-- 2016-01-12 | Completed
+-- 2016-01-14 | Completed
+-- 2016-01-18 | Completed
+-- 2016-01-20 | Completed
+-- 2016-01-20 | Completed
+-- 2016-01-20 | Completed
+-- 2016-01-21 | Completed
+-- 2016-01-22 | Completed
+-- 2016-01-27 | Completed
+-- 2016-01-29 | Completed
+-- 2016-01-30 | Completed
+-- 2016-01-31 | Completed
+-- 2016-02-01 | Completed
+-- 2016-02-03 | Completed
+-- 2016-02-04 | Completed
+-- 2016-02-04 | Completed
+-- 2016-02-05 | Completed
+-- 2016-02-06 | Completed
+-- 2016-02-07 | Completed
+-- 2016-02-08 | Completed
+-- 2016-02-09 | Completed
+-- 2016-02-10 | Completed
+-- 2016-02-11 | Completed
+-- 2016-02-16 | Completed
+-- 2016-02-17 | Completed
+-- 2016-02-17 | Completed
+-- 2016-02-18 | Completed
+-- 2016-02-19 | Completed
+-- 2016-02-20 | Completed
+-- 2016-02-21 | Completed
+-- 2016-02-21 | Completed
+-- 2016-02-21 | Completed
+-- 2016-02-21 | Completed
+-- 2016-02-23 | Completed
+-- 2016-02-25 | Completed
+-- 2016-02-26 | Completed
+-- 2016-02-27 | Completed
+-- 2016-02-27 | Completed
+-- 2016-02-28 | Completed
+-- 2016-02-29 | Completed
+-- 2016-03-01 | Completed
+-- 2016-03-01 | Completed
+-- 2016-03-03 | Completed
+-- 2016-03-06 | Completed
+-- 2016-03-08 | Completed
+-- 2016-03-10 | Completed
+-- 2016-03-10 | Completed
+-- 2016-03-12 | Completed
+-- 2016-03-14 | Completed
+-- 2016-03-17 | Completed
+-- 2016-03-18 | Completed
+-- 2016-03-19 | Completed
+-- 2016-03-20 | Completed
+-- 2016-03-21 | Completed
+-- 2016-03-23 | Completed
+-- 2016-03-23 | Completed
+-- 2016-03-26 | Completed
+-- 2016-03-28 | Completed
+-- 2016-03-28 | Completed
+-- 2016-04-02 | Completed
+-- 2016-04-04 | Rejected
+-- 2016-04-04 | Completed
+-- 2016-04-06 | Completed
+-- 2016-04-07 | Completed
+-- 2016-04-08 | Completed
+-- 2016-04-08 | Completed
+-- 2016-04-09 | Completed
+-- 2016-04-10 | Completed
+-- 2016-04-11 | Completed
+-- 2016-04-11 | Completed
+-- 2016-04-12 | Completed
+-- 2016-04-13 | Completed
+-- 2016-04-18 | Completed
+-- 2016-04-19 | Completed
+-- 2016-04-19 | Completed
+-- 2016-04-22 | Completed
+-- 2016-04-22 | Completed
+-- 2016-04-23 | Completed
+-- 2016-04-27 | Completed
+-- 2016-04-28 | Completed
+-- 2016-04-28 | Completed
+-- 2016-04-28 | Completed
+-- 2016-04-30 | Completed
+-- 2016-05-01 | Completed
+-- 2016-05-01 | Completed
+-- 2016-05-04 | Completed
+-- 2016-05-04 | Completed
+-- 2016-05-05 | Completed
+-- 2016-05-06 | Completed
+-- 2016-05-07 | Completed
+-- 2016-05-07 | Completed
+-- 2016-05-07 | Completed
+-- 2016-05-08 | Completed
+-- 2016-05-08 | Completed
+-- 2016-05-10 | Completed
+-- 2016-05-15 | Completed
+-- 2016-05-17 | Completed
+-- 2016-05-17 | Completed
+-- 2016-05-17 | Completed
+-- 2016-05-17 | Completed
+-- 2016-05-19 | Completed
+-- 2016-05-19 | Completed
+-- 2016-05-21 | Completed
+-- 2016-05-22 | Completed
+-- 2016-05-25 | Completed
+-- 2016-05-25 | Completed
+-- 2016-05-27 | Rejected
+-- 2016-05-27 | Completed
+-- 2016-05-27 | Completed
+-- 2016-05-28 | Completed
+-- 2016-06-01 | Completed
+-- 2016-06-01 | Completed
+-- 2016-06-03 | Completed
+-- 2016-06-03 | Completed
+-- 2016-06-05 | Completed
+-- 2016-06-08 | Completed
+-- 2016-06-09 | Completed
+-- 2016-06-10 | Rejected
+-- 2016-06-10 | Completed
+-- 2016-06-11 | Completed
+-- 2016-06-12 | Completed
+-- 2016-06-13 | Completed
+-- 2016-06-15 | Completed
+-- 2016-06-16 | Completed
+-- 2016-06-17 | Completed
+-- 2016-06-20 | Completed
+-- 2016-06-21 | Completed
+-- 2016-06-21 | Completed
+-- 2016-06-22 | Completed
+-- 2016-06-25 | Completed
+-- 2016-06-25 | Completed
+-- 2016-06-27 | Completed
+-- 2016-06-29 | Completed
+-- 2016-07-01 | Completed
+-- 2016-07-01 | Completed
+-- 2016-07-04 | Completed
+-- 2016-07-04 | Completed
+-- 2016-07-05 | Completed
+-- 2016-07-07 | Completed
+-- 2016-07-09 | Completed
+-- 2016-07-09 | Completed
+-- 2016-07-11 | Completed
+-- 2016-07-11 | Completed
+-- 2016-07-12 | Completed
+-- 2016-07-13 | Completed
+-- 2016-07-14 | Completed
+-- 2016-07-17 | Completed
+-- 2016-07-17 | Completed
+-- 2016-07-19 | Completed
+-- 2016-07-19 | Completed
+-- 2016-07-20 | Completed
+-- 2016-07-20 | Completed
+-- 2016-07-21 | Completed
+-- 2016-07-24 | Completed
+-- 2016-07-24 | Completed
+-- 2016-07-24 | Completed
+-- 2016-07-24 | Completed
+-- 2016-07-25 | Completed
+-- 2016-07-25 | Completed
+-- 2016-07-26 | Completed
+-- 2016-07-28 | Completed
+-- 2016-07-31 | Completed
+-- 2016-07-31 | Completed
+-- 2016-08-01 | Completed
+-- 2016-08-01 | Completed
+-- 2016-08-03 | Rejected
+-- 2016-08-03 | Completed
+-- 2016-08-04 | Completed
+-- 2016-08-05 | Rejected
+-- 2016-08-07 | Completed
+-- 2016-08-13 | Completed
+-- 2016-08-14 | Completed
+-- 2016-08-15 | Completed
+-- 2016-08-15 | Completed
+-- 2016-08-16 | Completed
+-- 2016-08-17 | Completed
+-- 2016-08-17 | Completed
+-- 2016-08-17 | Completed
+-- 2016-08-18 | Completed
+-- 2016-08-19 | Completed
+-- 2016-08-19 | Completed
+-- 2016-08-20 | Completed
+-- 2016-08-20 | Completed
+-- 2016-08-20 | Completed
+-- 2016-08-21 | Completed
+-- 2016-08-23 | Rejected
+-- 2016-08-27 | Completed
+-- 2016-08-29 | Completed
+-- 2016-08-29 | Completed
+-- 2016-08-30 | Completed
+-- 2016-08-31 | Completed
+-- 2016-08-31 | Completed
+-- 2016-08-31 | Completed
+-- 2016-08-31 | Completed
+-- 2016-09-01 | Rejected
+-- 2016-09-01 | Completed
+-- 2016-09-01 | Completed
+-- 2016-09-01 | Completed
+-- 2016-09-02 | Completed
+-- 2016-09-02 | Completed
+-- 2016-09-02 | Completed
+-- 2016-09-03 | Completed
+-- 2016-09-03 | Completed
+-- 2016-09-03 | Completed
+-- 2016-09-04 | Completed
+-- 2016-09-05 | Completed
+-- 2016-09-05 | Completed
+-- 2016-09-06 | Completed
+-- 2016-09-08 | Completed
+-- 2016-09-10 | Completed
+-- 2016-09-12 | Completed
+-- 2016-09-14 | Completed
+-- 2016-09-16 | Completed
+-- 2016-09-18 | Completed
+-- 2016-09-19 | Completed
+-- 2016-09-19 | Completed
+-- 2016-09-21 | Completed
+-- 2016-09-21 | Completed
+-- 2016-09-22 | Completed
+-- 2016-09-23 | Completed
+-- 2016-09-23 | Completed
+-- 2016-09-26 | Completed
+-- 2016-09-27 | Completed
+-- 2016-09-28 | Completed
+-- 2016-09-28 | Completed
+-- 2016-09-28 | Completed
+-- 2016-09-29 | Completed
+-- 2016-09-29 | Completed
+-- 2016-09-30 | Completed
+-- 2016-09-30 | Completed
+-- 2016-09-30 | Completed
+-- 2016-09-30 | Completed
+-- 2016-10-01 | Completed
+-- 2016-10-01 | Completed
+-- 2016-10-02 | Completed
+-- 2016-10-03 | Completed
+-- 2016-10-04 | Completed
+-- 2016-10-06 | Completed
+-- 2016-10-06 | Completed
+-- 2016-10-09 | Completed
+-- 2016-10-09 | Completed
+-- 2016-10-10 | Completed
+-- 2016-10-10 | Completed
+-- 2016-10-11 | Completed
+-- 2016-10-11 | Completed
+-- 2016-10-11 | Completed
+-- 2016-10-13 | Completed
+-- 2016-10-14 | Completed
+-- 2016-10-15 | Completed
+-- 2016-10-17 | Completed
+-- 2016-10-19 | Completed
+-- 2016-10-19 | Completed
+-- 2016-10-21 | Completed
+-- 2016-10-21 | Completed
+-- 2016-10-22 | Completed
+-- 2016-10-24 | Completed
+-- 2016-10-26 | Completed
+-- 2016-10-26 | Completed
+-- 2016-10-28 | Completed
+-- 2016-10-29 | Completed
+-- 2016-10-29 | Completed
+-- 2016-10-29 | Completed
+-- 2016-10-31 | Completed
+-- 2016-11-02 | Completed
+-- 2016-11-02 | Completed
+-- 2016-11-04 | Completed
+-- 2016-11-06 | Completed
+-- 2016-11-09 | Completed
+-- 2016-11-12 | Completed
+-- 2016-11-13 | Completed
+-- 2016-11-13 | Completed
+-- 2016-11-18 | Completed
+-- 2016-11-20 | Completed
+-- 2016-11-20 | Completed
+-- 2016-11-22 | Completed
+-- 2016-11-23 | Completed
+-- 2016-11-23 | Completed
+-- 2016-11-24 | Completed
+-- 2016-11-24 | Completed
+-- 2016-11-27 | Completed
+-- 2016-11-30 | Completed
+-- 2016-12-03 | Completed
+-- 2016-12-04 | Completed
+-- 2016-12-04 | Completed
+-- 2016-12-06 | Completed
+-- 2016-12-08 | Completed
+-- 2016-12-09 | Completed
+-- 2016-12-09 | Completed
+-- 2016-12-09 | Completed
+-- 2016-12-10 | Completed
+-- 2016-12-11 | Completed
+-- 2016-12-12 | Completed
+-- 2016-12-13 | Completed
+-- 2016-12-15 | Completed
+-- 2016-12-16 | Completed
+-- 2016-12-20 | Completed
+-- 2016-12-21 | Completed
+-- 2016-12-21 | Completed
+-- 2016-12-22 | Completed
+-- 2016-12-23 | Completed
+-- 2016-12-24 | Completed
+-- 2016-12-25 | Completed
+-- 2016-12-25 | Completed
+-- 2016-12-28 | Completed
+-- 2016-12-29 | Completed
+-- 2016-12-30 | Completed
+-- 2017-01-03 | Completed
+-- 2017-01-03 | Completed
+-- 2017-01-04 | Completed
+-- 2017-01-06 | Completed
+-- 2017-01-07 | Completed
+-- 2017-01-08 | Completed
+-- 2017-01-08 | Completed
+-- 2017-01-09 | Completed
+-- 2017-01-09 | Completed
+-- 2017-01-10 | Completed
+-- 2017-01-11 | Completed
+-- 2017-01-14 | Completed
+-- 2017-01-16 | Completed
+-- 2017-01-17 | Completed
+-- 2017-01-17 | Completed
+-- 2017-01-18 | Completed
+-- 2017-01-20 | Completed
+-- 2017-01-21 | Completed
+-- 2017-01-21 | Completed
+-- 2017-01-22 | Completed
+-- 2017-01-24 | Completed
+-- 2017-01-25 | Completed
+-- 2017-01-27 | Completed
+-- 2017-01-28 | Completed
+-- 2017-01-28 | Completed
+-- 2017-01-29 | Completed
+-- 2017-01-31 | Completed
+-- 2017-02-02 | Completed
+-- 2017-02-05 | Rejected
+-- 2017-02-05 | Completed
+-- 2017-02-05 | Completed
+-- 2017-02-05 | Completed
+-- 2017-02-06 | Completed
+-- 2017-02-06 | Completed
+-- 2017-02-07 | Completed
+-- 2017-02-07 | Completed
+-- 2017-02-08 | Completed
+-- 2017-02-08 | Completed
+-- 2017-02-08 | Completed
+-- 2017-02-09 | Completed
+-- 2017-02-09 | Completed
+-- 2017-02-10 | Completed
+-- 2017-02-13 | Completed
+-- 2017-02-13 | Completed
+-- 2017-02-15 | Completed
+-- 2017-02-15 | Completed
+-- 2017-02-16 | Completed
+-- 2017-02-18 | Completed
+-- 2017-02-19 | Completed
+-- 2017-02-19 | Completed
+-- 2017-02-19 | Completed
+-- 2017-02-19 | Completed
+-- 2017-02-20 | Completed
+-- 2017-02-25 | Completed
+-- 2017-02-26 | Completed
+-- 2017-02-27 | Rejected
+-- 2017-02-27 | Completed
+-- 2017-02-28 | Completed
+-- 2017-02-28 | Completed
+-- 2017-02-28 | Completed
+-- 2017-03-01 | Completed
+-- 2017-03-01 | Completed
+-- 2017-03-01 | Completed
+-- 2017-03-03 | Completed
+-- 2017-03-04 | Completed
+-- 2017-03-04 | Completed
+-- 2017-03-05 | Completed
+-- 2017-03-07 | Completed
+-- 2017-03-09 | Completed
+-- 2017-03-09 | Completed
+-- 2017-03-09 | Completed
+-- 2017-03-09 | Completed
+-- 2017-03-12 | Completed
+-- 2017-03-13 | Completed
+-- 2017-03-13 | Completed
+-- 2017-03-15 | Completed
+-- 2017-03-15 | Completed
+-- 2017-03-15 | Completed
+-- 2017-03-16 | Completed
+-- 2017-03-18 | Completed
+-- 2017-03-18 | Completed
+-- 2017-03-18 | Completed
+-- 2017-03-20 | Completed
+-- 2017-03-23 | Completed
+-- 2017-03-23 | Completed
+-- 2017-03-23 | Completed
+-- 2017-03-27 | Completed
+-- 2017-03-28 | Completed
+-- 2017-03-28 | Completed
+-- 2017-03-29 | Completed
+-- 2017-03-31 | Completed
+-- 2017-03-31 | Completed
+-- 2017-04-01 | Rejected
+-- 2017-04-01 | Completed
+-- 2017-04-03 | Completed
+-- 2017-04-04 | Completed
+-- 2017-04-07 | Completed
+-- 2017-04-07 | Completed
+-- 2017-04-07 | Completed
+-- 2017-04-09 | Completed
+-- 2017-04-11 | Completed
+-- 2017-04-11 | Completed
+-- 2017-04-12 | Completed
+-- 2017-04-12 | Completed
+-- 2017-04-14 | Completed
+-- 2017-04-15 | Completed
+-- 2017-04-17 | Completed
+-- 2017-04-18 | Completed
+-- 2017-04-21 | Completed
+-- 2017-04-22 | Completed
+-- 2017-04-22 | Completed
+-- 2017-04-24 | Completed
+-- 2017-04-25 | Completed
+-- 2017-04-27 | Completed
+-- 2017-04-27 | Completed
+-- 2017-04-27 | Completed
+-- 2017-04-28 | Completed
+-- 2017-04-28 | Completed
+-- 2017-04-29 | Completed
+-- 2017-05-01 | Completed
+-- 2017-05-01 | Completed
+-- 2017-05-01 | Completed
+-- 2017-05-05 | Completed
+-- 2017-05-05 | Completed
+-- 2017-05-07 | Completed
+-- 2017-05-08 | Completed
+-- 2017-05-09 | Completed
+-- 2017-05-11 | Completed
+-- 2017-05-13 | Rejected
+-- 2017-05-13 | Completed
+-- 2017-05-13 | Completed
+-- 2017-05-14 | Completed
+-- 2017-05-14 | Completed
+-- 2017-05-15 | Completed
+-- 2017-05-15 | Completed
+-- 2017-05-15 | Completed
+-- 2017-05-18 | Completed
+-- 2017-05-19 | Completed
+-- 2017-05-20 | Completed
+-- 2017-05-20 | Completed
+-- 2017-05-20 | Completed
+-- 2017-05-21 | Completed
+-- 2017-05-23 | Completed
+-- 2017-05-23 | Completed
+-- 2017-05-23 | Completed
+-- 2017-05-24 | Completed
+-- 2017-05-25 | Completed
+-- 2017-05-26 | Completed
+-- 2017-05-27 | Completed
+-- 2017-05-28 | Completed
+-- 2017-05-30 | Completed
+-- 2017-05-30 | Completed
+-- 2017-05-31 | Completed
+-- 2017-06-02 | Rejected
+-- 2017-06-02 | Completed
+-- 2017-06-03 | Completed
+-- 2017-06-03 | Completed
+-- 2017-06-05 | Completed
+-- 2017-06-05 | Completed
+-- 2017-06-07 | Completed
+-- 2017-06-07 | Completed
+-- 2017-06-07 | Completed
+-- 2017-06-10 | Completed
+-- 2017-06-13 | Completed
+-- 2017-06-13 | Completed
+-- 2017-06-14 | Completed
+-- 2017-06-14 | Completed
+-- 2017-06-14 | Completed
+-- 2017-06-15 | Completed
+-- 2017-06-16 | Completed
+-- 2017-06-16 | Completed
+-- 2017-06-16 | Completed
+-- 2017-06-17 | Completed
+-- 2017-06-18 | Completed
+-- 2017-06-18 | Completed
+-- 2017-06-19 | Completed
+-- 2017-06-19 | Completed
+-- 2017-06-20 | Completed
+-- 2017-06-20 | Completed
+-- 2017-06-21 | Completed
+-- 2017-06-21 | Completed
+-- 2017-06-21 | Completed
+-- 2017-06-22 | Completed
+-- 2017-06-22 | Completed
+-- 2017-06-23 | Completed
+-- 2017-06-24 | Completed
+-- 2017-06-25 | Completed
+-- 2017-06-25 | Completed
+-- 2017-06-26 | Completed
+-- 2017-06-26 | Completed
+-- 2017-06-26 | Completed
+-- 2017-06-27 | Completed
+-- 2017-06-30 | Completed
+-- 2017-07-02 | Completed
+-- 2017-07-02 | Completed
+-- 2017-07-06 | Completed
+-- 2017-07-07 | Completed
+-- 2017-07-11 | Completed
+-- 2017-07-11 | Completed
+-- 2017-07-12 | Completed
+-- 2017-07-13 | Completed
+-- 2017-07-14 | Completed
+-- 2017-07-15 | Completed
+-- 2017-07-15 | Completed
+-- 2017-07-16 | Completed
+-- 2017-07-16 | Completed
+-- 2017-07-16 | Completed
+-- 2017-07-18 | Rejected
+-- 2017-07-18 | Completed
+-- 2017-07-19 | Completed
+-- 2017-07-22 | Completed
+-- 2017-07-23 | Completed
+-- 2017-07-23 | Completed
+-- 2017-07-23 | Completed
+-- 2017-07-27 | Completed
+-- 2017-07-30 | Completed
+-- 2017-07-30 | Completed
+-- 2017-07-30 | Completed
+-- 2017-08-02 | Completed
+-- 2017-08-07 | Completed
+-- 2017-08-07 | Completed
+-- 2017-08-07 | Completed
+-- 2017-08-10 | Completed
+-- 2017-08-10 | Completed
+-- 2017-08-12 | Completed
+-- 2017-08-12 | Completed
+-- 2017-08-13 | Completed
+-- 2017-08-15 | Completed
+-- 2017-08-15 | Completed
+-- 2017-08-15 | Completed
+-- 2017-08-16 | Completed
+-- 2017-08-17 | Completed
+-- 2017-08-17 | Completed
+-- 2017-08-17 | Completed
+-- 2017-08-17 | Completed
+-- 2017-08-18 | Rejected
+-- 2017-08-19 | Rejected
+-- 2017-08-19 | Completed
+-- 2017-08-19 | Completed
+-- 2017-08-19 | Completed
+-- 2017-08-19 | Completed
+-- 2017-08-20 | Completed
+-- 2017-08-21 | Completed
+-- 2017-08-21 | Completed
+-- 2017-08-21 | Completed
+-- 2017-08-23 | Rejected
+-- 2017-08-24 | Completed
+-- 2017-08-24 | Completed
+-- 2017-08-25 | Completed
+-- 2017-08-26 | Completed
+-- 2017-08-28 | Completed
+-- 2017-08-29 | Completed
+-- 2017-08-29 | Completed
+-- 2017-09-01 | Completed
+-- 2017-09-02 | Completed
+-- 2017-09-03 | Completed
+-- 2017-09-03 | Completed
+-- 2017-09-07 | Completed
+-- 2017-09-08 | Completed
+-- 2017-09-10 | Completed
+-- 2017-09-11 | Completed
+-- 2017-09-13 | Completed
+-- 2017-09-14 | Completed
+-- 2017-09-14 | Completed
+-- 2017-09-18 | Completed
+-- 2017-09-19 | Completed
+-- 2017-09-24 | Completed
+-- 2017-09-25 | Completed
+-- 2017-09-25 | Completed
+-- 2017-09-29 | Completed
+-- 2017-09-30 | Completed
+-- 2017-10-01 | Completed
+-- 2017-10-01 | Completed
+-- 2017-10-01 | Completed
+-- 2017-10-01 | Completed
+-- 2017-10-01 | Completed
+-- 2017-10-01 | Completed
+-- 2017-10-02 | Completed
+-- 2017-10-03 | Completed
+-- 2017-10-04 | Completed
+-- 2017-10-05 | Completed
+-- 2017-10-05 | Completed
+-- 2017-10-07 | Completed
+-- 2017-10-09 | Completed
+-- 2017-10-12 | Rejected
+-- 2017-10-12 | Completed
+-- 2017-10-13 | Completed
+-- 2017-10-13 | Completed
+-- 2017-10-14 | Completed
+-- 2017-10-14 | Completed
+-- 2017-10-15 | Completed
+-- 2017-10-15 | Completed
+-- 2017-10-17 | Completed
+-- 2017-10-17 | Completed
+-- 2017-10-19 | Completed
+-- 2017-10-19 | Completed
+-- 2017-10-23 | Completed
+-- 2017-10-23 | Completed
+-- 2017-10-23 | Completed
+-- 2017-10-25 | Completed
+-- 2017-10-25 | Completed
+-- 2017-10-26 | Completed
+-- 2017-10-26 | Completed
+-- 2017-10-26 | Completed
+-- 2017-10-26 | Completed
+-- 2017-10-28 | Completed
+-- 2017-10-30 | Completed
+-- 2017-10-31 | Completed
+-- 2017-11-01 | Completed
+-- 2017-11-02 | Completed
+-- 2017-11-04 | Completed
+-- 2017-11-05 | Completed
+-- 2017-11-06 | Completed
+-- 2017-11-06 | Completed
+-- 2017-11-08 | Completed
+-- 2017-11-09 | Completed
+-- 2017-11-09 | Completed
+-- 2017-11-10 | Completed
+-- 2017-11-10 | Completed
+-- 2017-11-11 | Completed
+-- 2017-11-11 | Completed
+-- 2017-11-12 | Completed
+-- 2017-11-13 | Completed
+-- 2017-11-16 | Completed
+-- 2017-11-16 | Completed
+-- 2017-11-17 | Completed
+-- 2017-11-17 | Completed
+-- 2017-11-18 | Completed
+-- 2017-11-19 | Completed
+-- 2017-11-19 | Completed
+-- 2017-11-21 | Rejected
+-- 2017-11-23 | Completed
+-- 2017-11-23 | Completed
+-- 2017-11-25 | Completed
+-- 2017-11-26 | Completed
+-- 2017-11-26 | Completed
+-- 2017-11-27 | Completed
+-- 2017-11-28 | Completed
+-- 2017-11-29 | Completed
+-- 2017-12-01 | Completed
+-- 2017-12-02 | Completed
+-- 2017-12-04 | Completed
+-- 2017-12-04 | Completed
+-- 2017-12-07 | Completed
+-- 2017-12-08 | Completed
+-- 2017-12-08 | Completed
+-- 2017-12-09 | Completed
+-- 2017-12-11 | Completed
+-- 2017-12-11 | Completed
+-- 2017-12-14 | Completed
+-- 2017-12-14 | Completed
+-- 2017-12-20 | Completed
+-- 2017-12-22 | Completed
+-- 2017-12-25 | Completed
+-- 2017-12-25 | Completed
+-- 2017-12-25 | Completed
+-- 2017-12-26 | Completed
+-- 2017-12-27 | Completed
+-- 2017-12-27 | Completed
+-- 2017-12-30 | Completed
+-- 2018-01-01 | Completed
+-- 2018-01-01 | Completed
+-- 2018-01-02 | Completed
+-- 2018-01-02 | Completed
+-- 2018-01-05 | Completed
+-- 2018-01-06 | Completed
+-- 2018-01-07 | Completed
+-- 2018-01-11 | Completed
+-- 2018-01-12 | Completed
+-- 2018-01-15 | Completed
+-- 2018-01-16 | Completed
+-- 2018-01-17 | Completed
+-- 2018-01-19 | Completed
+-- 2018-01-19 | Completed
+-- 2018-01-21 | Completed
+-- 2018-01-21 | Completed
+-- 2018-01-22 | Completed
+-- 2018-01-27 | Completed
+-- 2018-01-28 | Completed
+-- 2018-01-28 | Completed
+-- 2018-01-29 | Completed
+-- 2018-01-29 | Completed
+-- 2018-01-29 | Completed
+-- 2018-02-01 | Completed
+-- 2018-02-01 | Completed
+-- 2018-02-05 | Completed
+-- 2018-02-08 | Completed
+-- 2018-02-09 | Completed
+-- 2018-02-09 | Completed
+-- 2018-02-11 | Completed
+-- 2018-02-12 | Completed
+-- 2018-02-14 | Completed
+-- 2018-02-14 | Completed
+-- 2018-02-15 | Completed
+-- 2018-02-16 | Completed
+-- 2018-02-17 | Completed
+-- 2018-02-18 | Completed
+-- 2018-02-19 | Completed
+-- 2018-02-25 | Completed
+-- 2018-02-26 | Completed
+-- 2018-02-27 | Completed
+-- 2018-03-01 | Completed
+-- 2018-03-03 | Completed
+-- 2018-03-03 | Completed
+-- 2018-03-04 | Completed
+-- 2018-03-07 | Completed
+-- 2018-03-07 | Completed
+-- 2018-03-08 | Completed
+-- 2018-03-08 | Completed
+-- 2018-03-14 | Completed
+-- 2018-03-15 | Completed
+-- 2018-03-15 | Completed
+-- 2018-03-15 | Completed
+-- 2018-03-16 | Completed
+-- 2018-03-16 | Completed
+-- 2018-03-18 | Completed
+-- 2018-03-18 | Completed
+-- 2018-03-19 | Completed
+-- 2018-03-20 | Completed
+-- 2018-03-20 | Completed
+-- 2018-03-21 | Completed
+-- 2018-03-22 | Completed
+-- 2018-03-23 | Completed
+-- 2018-03-24 | Completed
+-- 2018-03-26 | Completed
+-- 2018-03-27 | Completed
+-- 2018-03-30 | Completed
+-- 2018-04-01 | Pending
+-- 2018-04-01 | Processing
+-- 2018-04-01 | Processing
+-- 2018-04-02 | Pending
+-- 2018-04-03 | Processing
+-- 2018-04-04 | Pending
+-- 2018-04-05 | Processing
+-- 2018-04-05 | Processing
+-- 2018-04-06 | Processing
+-- 2018-04-06 | Processing
+-- 2018-04-08 | Pending
+-- 2018-04-08 | Pending
+-- 2018-04-08 | Processing
+-- 2018-04-09 | Pending
+-- 2018-04-09 | Pending
+-- 2018-04-09 | Pending
+-- 2018-04-10 | Pending
+-- 2018-04-10 | Processing
+-- 2018-04-11 | Pending
+-- 2018-04-11 | Pending
+-- 2018-04-11 | Processing
+-- 2018-04-11 | Processing
+-- 2018-04-12 | Pending
+-- 2018-04-12 | Pending
+-- 2018-04-12 | Pending
+-- 2018-04-12 | Pending
+-- 2018-04-12 | Processing
+-- 2018-04-12 | Processing
+-- 2018-04-13 | Pending
+-- 2018-04-13 | Processing
+-- 2018-04-15 | Processing
+-- 2018-04-16 | Processing
+-- 2018-04-17 | Pending
+-- 2018-04-17 | Pending
+-- 2018-04-17 | Pending
+-- 2018-04-18 | Pending
+-- 2018-04-18 | Processing
+-- 2018-04-18 | Processing
+-- 2018-04-19 | Pending
+-- 2018-04-20 | Processing
+-- 2018-04-20 | Processing
+-- 2018-04-21 | Pending
+-- 2018-04-21 | Pending
+-- 2018-04-21 | Processing
+-- 2018-04-21 | Processing
+-- 2018-04-22 | Pending
+-- 2018-04-22 | Pending
+-- 2018-04-22 | Processing
+-- 2018-04-22 | Processing
+-- 2018-04-23 | Pending
+-- 2018-04-23 | Pending
+-- 2018-04-23 | Processing
+-- 2018-04-24 | Processing
+-- 2018-04-24 | Processing
+-- 2018-04-25 | Pending
+-- 2018-04-26 | Pending
+-- 2018-04-26 | Processing
+-- 2018-04-27 | Pending
+-- 2018-04-27 | Processing
+-- 2018-04-28 | Pending
+-- 2018-04-28 | Processing
+-- 2018-04-29 | Pending
+-- 2018-04-30 | Pending
+-- 2018-04-30 | Processing
+-- 2018-07-10 | Rejected
+-- 2018-08-23 | Rejected
+-- 2018-08-25 | Rejected
+-- 2018-11-18 | Rejected
+
+-- Show the discount as a percentage and calculate the discounted line total.
+-- Exercise 04. For every order line, show the units, the discount as a percentage, and the total
+-- after discount. Sort by the discounted total, highest first.
+-- Return: Units, Discount percentage, Line total after discount.
+SELECT quantity AS Units,
+       discount * 100 AS "Discount percentage",
+       CAST(quantity * list_price * (1 - discount) AS decimal(12, 2)) AS "Line total after discount"
+FROM order_items
+ORDER BY "Line total after discount" DESC;
+-- Expected result with the demo data (2361 rows)
+-- Units | Discount percentage | Line total after discount
+-- 2 | 10.00 | 21599.98
+-- 2 | 5.00 | 14249.98
+-- 2 | 5.00 | 12349.98
+-- 2 | 7.00 | 12089.98
+-- 2 | 7.00 | 12089.98
+-- 2 | 10.00 | 11699.98
+-- 2 | 5.00 | 11399.98
+-- 2 | 5.00 | 11399.98
+-- 2 | 5.00 | 11399.98
+-- 2 | 5.00 | 11399.98
+-- 1 | 7.00 | 11159.99
+-- 2 | 7.00 | 11159.98
+-- 2 | 7.00 | 11159.98
+-- 2 | 5.00 | 10449.98
+-- 2 | 5.00 | 10449.98
+-- 2 | 5.00 | 10449.98
+-- 2 | 7.00 | 10229.98
+-- 2 | 7.00 | 10229.98
+-- 2 | 7.00 | 10229.98
+-- 2 | 5.00 | 10069.98
+-- 2 | 5.00 | 10069.98
+-- 2 | 5.00 | 10069.98
+-- 2 | 5.00 | 10069.98
+-- 2 | 10.00 | 9899.98
+-- 2 | 7.00 | 9857.98
+-- 2 | 7.00 | 9857.98
+-- 2 | 7.00 | 9857.98
+-- 2 | 10.00 | 9539.98
+-- 2 | 10.00 | 9539.98
+-- 2 | 5.00 | 9499.98
+-- 2 | 5.00 | 9499.98
+-- 2 | 5.00 | 9499.98
+-- 2 | 5.00 | 9499.98
+-- 2 | 5.00 | 9499.98
+-- 2 | 5.00 | 9499.98
+-- 2 | 5.00 | 9499.98
+-- 2 | 5.00 | 9499.98
+-- 2 | 7.00 | 9299.98
+-- 2 | 7.00 | 9299.98
+-- 2 | 7.00 | 9299.98
+-- 2 | 7.00 | 9299.98
+-- 2 | 10.00 | 8999.98
+-- 2 | 10.00 | 8999.98
+-- 2 | 10.00 | 8999.98
+-- 2 | 10.00 | 8999.98
+-- 2 | 10.00 | 8999.98
+-- 2 | 10.00 | 8999.98
+-- 2 | 10.00 | 8999.98
+-- 2 | 10.00 | 8999.98
+-- 2 | 20.00 | 8799.98
+-- 2 | 20.00 | 8479.98
+-- 2 | 20.00 | 8479.98
+-- 2 | 7.00 | 8369.98
+-- 2 | 20.00 | 7999.98
+-- 2 | 20.00 | 7999.98
+-- 2 | 20.00 | 7999.98
+-- 2 | 20.00 | 7999.98
+-- 2 | 5.00 | 7599.98
+-- 2 | 5.00 | 7599.98
+-- 2 | 5.00 | 7599.98
+-- 2 | 5.00 | 7599.98
+-- 2 | 5.00 | 7599.98
+-- 2 | 5.00 | 7599.98
+-- 2 | 5.00 | 7599.98
+-- 2 | 5.00 | 7599.98
+-- 2 | 7.00 | 7439.98
+-- 2 | 7.00 | 7439.98
+-- 2 | 7.00 | 7439.98
+-- 2 | 7.00 | 7439.98
+-- 2 | 7.00 | 7439.98
+-- 2 | 7.00 | 7439.98
+-- 2 | 7.00 | 7439.98
+-- 2 | 7.00 | 7439.98
+-- 2 | 10.00 | 7199.98
+-- 2 | 10.00 | 7199.98
+-- 2 | 10.00 | 7199.98
+-- 2 | 10.00 | 7199.98
+-- 2 | 10.00 | 7199.98
+-- 2 | 10.00 | 7199.98
+-- 2 | 10.00 | 7199.98
+-- 1 | 5.00 | 7124.99
+-- 2 | 5.00 | 6649.98
+-- 2 | 5.00 | 6649.98
+-- 2 | 5.00 | 6649.98
+-- 2 | 7.00 | 6509.98
+-- 2 | 7.00 | 6509.98
+-- 2 | 7.00 | 6509.98
+-- 2 | 7.00 | 6509.98
+-- 2 | 7.00 | 6509.98
+-- 2 | 7.00 | 6509.98
+-- 2 | 20.00 | 6399.98
+-- 2 | 20.00 | 6399.98
+-- 2 | 20.00 | 6399.98
+-- 2 | 20.00 | 6399.98
+-- 2 | 10.00 | 6299.98
+-- 2 | 10.00 | 6299.98
+-- 2 | 10.00 | 6299.98
+-- 2 | 10.00 | 6299.98
+-- 2 | 10.00 | 6299.98
+-- 2 | 10.00 | 6299.98
+-- 2 | 10.00 | 6299.98
+-- 2 | 10.00 | 6299.98
+-- 1 | 5.00 | 6174.99
+-- 2 | 5.00 | 6079.98
+-- 2 | 5.00 | 6079.98
+-- 2 | 5.00 | 6079.98
+-- 1 | 7.00 | 6044.99
+-- 2 | 7.00 | 5951.98
+-- 1 | 10.00 | 5849.99
+-- 1 | 10.00 | 5849.99
+-- 1 | 10.00 | 5849.99
+-- 2 | 10.00 | 5759.98
+-- 2 | 10.00 | 5759.98
+-- 2 | 10.00 | 5759.98
+-- 2 | 10.00 | 5759.98
+-- 2 | 10.00 | 5759.98
+-- 2 | 10.00 | 5759.98
+-- 2 | 10.00 | 5759.98
+-- 2 | 5.00 | 5699.98
+-- 2 | 5.00 | 5699.98
+-- 2 | 5.00 | 5699.98
+-- 2 | 5.00 | 5699.98
+-- 2 | 5.00 | 5699.98
+-- 2 | 5.00 | 5699.98
+-- 2 | 5.00 | 5699.98
+-- 2 | 5.00 | 5699.98
+-- 2 | 20.00 | 5599.98
+-- 2 | 20.00 | 5599.98
+-- 2 | 20.00 | 5599.98
+-- 2 | 20.00 | 5599.98
+-- 2 | 20.00 | 5599.98
+-- 2 | 20.00 | 5599.98
+-- 2 | 20.00 | 5599.98
+-- 2 | 20.00 | 5599.98
+-- 2 | 20.00 | 5599.98
+-- 2 | 20.00 | 5599.98
+-- 1 | 7.00 | 5579.99
+-- 1 | 7.00 | 5579.99
+-- 2 | 7.00 | 5579.98
+-- 2 | 7.00 | 5579.98
+-- 2 | 7.00 | 5579.98
+-- 2 | 7.00 | 5579.98
+-- 2 | 7.00 | 5579.98
+-- 2 | 7.00 | 5579.98
+-- 2 | 7.00 | 5579.98
+-- 2 | 5.00 | 5509.98
+-- 2 | 5.00 | 5509.98
+-- 2 | 5.00 | 5509.98
+-- 2 | 5.00 | 5509.98
+-- 1 | 10.00 | 5399.99
+-- 1 | 10.00 | 5399.99
+-- 2 | 10.00 | 5399.98
+-- 2 | 10.00 | 5399.98
+-- 2 | 10.00 | 5399.98
+-- 2 | 10.00 | 5399.98
+-- 2 | 10.00 | 5399.98
+-- 2 | 10.00 | 5399.98
+-- 2 | 10.00 | 5399.98
+-- 2 | 10.00 | 5399.98
+-- 2 | 10.00 | 5399.98
+-- 2 | 10.00 | 5399.98
+-- 2 | 10.00 | 5399.98
+-- 2 | 10.00 | 5399.98
+-- 2 | 7.00 | 5393.98
+-- 2 | 7.00 | 5393.98
+-- 2 | 7.00 | 5393.98
+-- 2 | 7.00 | 5393.98
+-- 2 | 7.00 | 5393.98
+-- 1 | 5.00 | 5224.99
+-- 1 | 5.00 | 5224.99
+-- 2 | 10.00 | 5219.98
+-- 2 | 10.00 | 5219.98
+-- 2 | 10.00 | 5219.98
+-- 2 | 10.00 | 5219.98
+-- 2 | 10.00 | 5219.98
+-- 2 | 10.00 | 5219.98
+-- 2 | 7.00 | 5207.98
+-- 2 | 7.00 | 5207.98
+-- 2 | 5.00 | 5129.98
+-- 2 | 5.00 | 5129.98
+-- 2 | 20.00 | 5119.98
+-- 2 | 20.00 | 5119.98
+-- 1 | 7.00 | 5114.99
+-- 1 | 5.00 | 5034.99
+-- 1 | 5.00 | 5034.99
+-- 2 | 7.00 | 5021.98
+-- 1 | 10.00 | 4949.99
+-- 1 | 10.00 | 4949.99
+-- 1 | 7.00 | 4928.99
+-- 1 | 7.00 | 4928.99
+-- 1 | 7.00 | 4928.99
+-- 1 | 7.00 | 4928.99
+-- 1 | 7.00 | 4928.99
+-- 2 | 7.00 | 4835.98
+-- 2 | 7.00 | 4834.14
+-- 1 | 20.00 | 4799.99
+-- 1 | 20.00 | 4799.99
+-- 2 | 20.00 | 4799.98
+-- 2 | 20.00 | 4799.98
+-- 2 | 20.00 | 4799.98
+-- 2 | 20.00 | 4799.98
+-- 2 | 20.00 | 4799.98
+-- 2 | 20.00 | 4799.98
+-- 2 | 20.00 | 4799.98
+-- 1 | 10.00 | 4769.99
+-- 1 | 10.00 | 4769.99
+-- 1 | 10.00 | 4769.99
+-- 1 | 10.00 | 4769.99
+-- 1 | 10.00 | 4769.99
+-- 1 | 10.00 | 4769.99
+-- 1 | 5.00 | 4749.99
+-- 1 | 5.00 | 4749.99
+-- 1 | 5.00 | 4749.99
+-- 1 | 5.00 | 4749.99
+-- 2 | 5.00 | 4749.98
+-- 2 | 5.00 | 4749.98
+-- 2 | 5.00 | 4749.98
+-- 2 | 5.00 | 4749.98
+-- 2 | 10.00 | 4679.98
+-- 1 | 7.00 | 4649.99
+-- 1 | 7.00 | 4649.99
+-- 1 | 7.00 | 4649.99
+-- 1 | 7.00 | 4649.99
+-- 1 | 7.00 | 4649.99
+-- 2 | 7.00 | 4649.98
+-- 2 | 7.00 | 4649.98
+-- 2 | 20.00 | 4639.98
+-- 2 | 20.00 | 4639.98
+-- 2 | 20.00 | 4639.98
+-- 2 | 20.00 | 4639.98
+-- 2 | 20.00 | 4639.98
+-- 2 | 20.00 | 4639.98
+-- 2 | 20.00 | 4639.98
+-- 2 | 20.00 | 4639.98
+-- 2 | 20.00 | 4639.98
+-- 1 | 10.00 | 4499.99
+-- 1 | 10.00 | 4499.99
+-- 2 | 10.00 | 4499.98
+-- 2 | 10.00 | 4499.98
+-- 2 | 20.00 | 4479.98
+-- 1 | 20.00 | 4399.99
+-- 1 | 20.00 | 4399.99
+-- 2 | 5.00 | 4369.98
+-- 2 | 20.00 | 4319.98
+-- 1 | 5.00 | 4274.99
+-- 1 | 5.00 | 4274.99
+-- 2 | 5.00 | 4274.98
+-- 1 | 20.00 | 4239.99
+-- 1 | 7.00 | 4184.99
+-- 2 | 20.00 | 4159.98
+-- 2 | 20.00 | 4158.40
+-- 2 | 10.00 | 4139.98
+-- 1 | 10.00 | 4049.99
+-- 1 | 10.00 | 4049.99
+-- 1 | 20.00 | 3999.99
+-- 1 | 20.00 | 3999.99
+-- 1 | 20.00 | 3999.99
+-- 1 | 20.00 | 3999.99
+-- 1 | 20.00 | 3999.99
+-- 2 | 20.00 | 3999.98
+-- 2 | 20.00 | 3999.98
+-- 2 | 20.00 | 3999.98
+-- 2 | 20.00 | 3999.98
+-- 1 | 5.00 | 3799.99
+-- 1 | 5.00 | 3799.99
+-- 1 | 5.00 | 3799.99
+-- 1 | 5.00 | 3799.99
+-- 1 | 5.00 | 3799.99
+-- 1 | 5.00 | 3799.99
+-- 2 | 5.00 | 3799.98
+-- 1 | 7.00 | 3719.99
+-- 1 | 7.00 | 3719.99
+-- 1 | 7.00 | 3719.99
+-- 1 | 7.00 | 3719.99
+-- 2 | 7.00 | 3719.98
+-- 2 | 20.00 | 3679.98
+-- 2 | 20.00 | 3679.98
+-- 2 | 20.00 | 3679.98
+-- 2 | 20.00 | 3679.98
+-- 2 | 20.00 | 3679.98
+-- 2 | 5.00 | 3608.10
+-- 2 | 5.00 | 3608.10
+-- 1 | 10.00 | 3599.99
+-- 1 | 10.00 | 3599.99
+-- 1 | 10.00 | 3599.99
+-- 1 | 10.00 | 3599.99
+-- 1 | 10.00 | 3599.99
+-- 1 | 10.00 | 3599.99
+-- 1 | 10.00 | 3599.99
+-- 1 | 10.00 | 3599.99
+-- 1 | 10.00 | 3599.99
+-- 2 | 5.00 | 3419.98
+-- 2 | 5.00 | 3419.98
+-- 2 | 5.00 | 3419.98
+-- 2 | 5.00 | 3419.98
+-- 2 | 5.00 | 3419.98
+-- 2 | 5.00 | 3419.98
+-- 2 | 5.00 | 3419.98
+-- 2 | 5.00 | 3419.98
+-- 2 | 7.00 | 3347.98
+-- 2 | 7.00 | 3347.98
+-- 2 | 7.00 | 3347.98
+-- 2 | 7.00 | 3347.98
+-- 2 | 7.00 | 3347.98
+-- 1 | 5.00 | 3324.99
+-- 1 | 5.00 | 3324.99
+-- 1 | 5.00 | 3324.99
+-- 1 | 5.00 | 3324.99
+-- 1 | 7.00 | 3254.99
+-- 1 | 7.00 | 3254.99
+-- 1 | 7.00 | 3254.99
+-- 1 | 7.00 | 3254.99
+-- 1 | 7.00 | 3254.99
+-- 1 | 7.00 | 3254.99
+-- 2 | 10.00 | 3239.98
+-- 2 | 10.00 | 3239.98
+-- 2 | 10.00 | 3239.98
+-- 2 | 10.00 | 3239.98
+-- 2 | 10.00 | 3239.98
+-- 2 | 10.00 | 3239.98
+-- 1 | 20.00 | 3199.99
+-- 1 | 20.00 | 3199.99
+-- 1 | 20.00 | 3199.99
+-- 1 | 20.00 | 3199.99
+-- 1 | 20.00 | 3199.99
+-- 2 | 20.00 | 3199.98
+-- 2 | 20.00 | 3199.98
+-- 2 | 5.00 | 3193.88
+-- 2 | 5.00 | 3193.88
+-- 2 | 5.00 | 3193.88
+-- 2 | 5.00 | 3193.88
+-- 2 | 5.00 | 3193.88
+-- 1 | 10.00 | 3149.99
+-- 1 | 10.00 | 3149.99
+-- 1 | 10.00 | 3149.99
+-- 1 | 10.00 | 3149.99
+-- 2 | 7.00 | 3126.64
+-- 2 | 7.00 | 3126.64
+-- 2 | 7.00 | 3126.64
+-- 2 | 7.00 | 3126.64
+-- 2 | 7.00 | 3126.64
+-- 2 | 7.00 | 3126.64
+-- 2 | 7.00 | 3126.64
+-- 2 | 7.00 | 3126.64
+-- 2 | 5.00 | 3102.68
+-- 1 | 7.00 | 3068.99
+-- 1 | 5.00 | 3039.99
+-- 1 | 5.00 | 3039.99
+-- 2 | 20.00 | 3038.40
+-- 2 | 7.00 | 3037.36
+-- 2 | 10.00 | 3025.78
+-- 2 | 10.00 | 3025.78
+-- 2 | 10.00 | 3025.78
+-- 2 | 10.00 | 3025.78
+-- 2 | 10.00 | 3025.78
+-- 2 | 10.00 | 3025.78
+-- 2 | 10.00 | 3025.78
+-- 2 | 10.00 | 3025.78
+-- 2 | 10.00 | 3025.78
+-- 1 | 7.00 | 2975.99
+-- 1 | 7.00 | 2975.99
+-- 2 | 5.00 | 2944.98
+-- 2 | 5.00 | 2943.10
+-- 2 | 5.00 | 2943.10
+-- 2 | 5.00 | 2943.10
+-- 2 | 5.00 | 2943.10
+-- 2 | 5.00 | 2943.10
+-- 2 | 5.00 | 2943.10
+-- 2 | 5.00 | 2943.10
+-- 2 | 5.00 | 2943.10
+-- 2 | 7.00 | 2882.98
+-- 2 | 7.00 | 2881.14
+-- 2 | 7.00 | 2881.14
+-- 2 | 7.00 | 2881.14
+-- 2 | 7.00 | 2881.14
+-- 2 | 7.00 | 2881.14
+-- 2 | 7.00 | 2881.14
+-- 2 | 7.00 | 2881.14
+-- 2 | 7.00 | 2881.14
+-- 2 | 7.00 | 2881.14
+-- 2 | 20.00 | 2879.98
+-- 2 | 20.00 | 2879.98
+-- 2 | 20.00 | 2879.98
+-- 2 | 20.00 | 2879.98
+-- 1 | 5.00 | 2849.99
+-- 1 | 5.00 | 2849.99
+-- 1 | 5.00 | 2849.99
+-- 1 | 5.00 | 2849.99
+-- 1 | 5.00 | 2849.99
+-- 1 | 5.00 | 2849.99
+-- 1 | 5.00 | 2849.99
+-- 1 | 5.00 | 2849.99
+-- 1 | 5.00 | 2849.99
+-- 1 | 5.00 | 2849.99
+-- 1 | 5.00 | 2849.99
+-- 1 | 5.00 | 2849.99
+-- 2 | 5.00 | 2849.98
+-- 2 | 5.00 | 2849.98
+-- 2 | 5.00 | 2849.98
+-- 2 | 5.00 | 2849.98
+-- 1 | 20.00 | 2799.99
+-- 1 | 20.00 | 2799.99
+-- 1 | 20.00 | 2799.99
+-- 1 | 20.00 | 2799.99
+-- 1 | 20.00 | 2799.99
+-- 1 | 20.00 | 2799.99
+-- 1 | 20.00 | 2799.99
+-- 1 | 20.00 | 2799.99
+-- 1 | 20.00 | 2799.99
+-- 2 | 5.00 | 2792.98
+-- 2 | 5.00 | 2792.98
+-- 1 | 7.00 | 2789.99
+-- 1 | 7.00 | 2789.99
+-- 1 | 7.00 | 2789.99
+-- 1 | 7.00 | 2789.99
+-- 1 | 7.00 | 2789.99
+-- 2 | 7.00 | 2789.98
+-- 2 | 7.00 | 2789.98
+-- 2 | 7.00 | 2789.98
+-- 2 | 10.00 | 2788.20
+-- 2 | 10.00 | 2788.20
+-- 2 | 10.00 | 2788.20
+-- 2 | 10.00 | 2788.20
+-- 2 | 10.00 | 2788.20
+-- 2 | 10.00 | 2788.20
+-- 1 | 5.00 | 2754.99
+-- 1 | 5.00 | 2754.99
+-- 1 | 5.00 | 2754.99
+-- 1 | 5.00 | 2754.99
+-- 1 | 5.00 | 2754.99
+-- 1 | 5.00 | 2754.99
+-- 1 | 5.00 | 2754.99
+-- 2 | 7.00 | 2734.18
+-- 1 | 10.00 | 2699.99
+-- 1 | 10.00 | 2699.99
+-- 1 | 10.00 | 2699.99
+-- 1 | 10.00 | 2699.99
+-- 1 | 10.00 | 2699.99
+-- 1 | 10.00 | 2699.99
+-- 1 | 10.00 | 2699.99
+-- 1 | 10.00 | 2699.99
+-- 1 | 10.00 | 2699.99
+-- 2 | 10.00 | 2699.98
+-- 2 | 10.00 | 2699.98
+-- 2 | 10.00 | 2699.98
+-- 1 | 7.00 | 2696.99
+-- 1 | 7.00 | 2696.99
+-- 1 | 7.00 | 2696.99
+-- 1 | 7.00 | 2696.99
+-- 1 | 7.00 | 2696.99
+-- 1 | 7.00 | 2696.99
+-- 1 | 7.00 | 2696.99
+-- 2 | 20.00 | 2689.58
+-- 2 | 20.00 | 2689.58
+-- 2 | 20.00 | 2689.58
+-- 2 | 20.00 | 2689.58
+-- 2 | 20.00 | 2689.58
+-- 2 | 20.00 | 2689.58
+-- 2 | 20.00 | 2689.58
+-- 2 | 5.00 | 2678.98
+-- 2 | 10.00 | 2645.98
+-- 2 | 7.00 | 2622.58
+-- 2 | 7.00 | 2622.58
+-- 2 | 7.00 | 2622.58
+-- 1 | 10.00 | 2609.99
+-- 1 | 10.00 | 2609.99
+-- 1 | 10.00 | 2609.99
+-- 1 | 10.00 | 2609.99
+-- 1 | 5.00 | 2564.99
+-- 1 | 5.00 | 2564.99
+-- 1 | 20.00 | 2559.99
+-- 1 | 20.00 | 2559.99
+-- 1 | 20.00 | 2559.99
+-- 1 | 20.00 | 2559.99
+-- 2 | 5.00 | 2509.88
+-- 2 | 5.00 | 2509.88
+-- 2 | 5.00 | 2509.88
+-- 2 | 5.00 | 2509.88
+-- 2 | 5.00 | 2509.88
+-- 2 | 5.00 | 2509.88
+-- 2 | 5.00 | 2509.88
+-- 2 | 20.00 | 2495.98
+-- 2 | 20.00 | 2479.98
+-- 2 | 20.00 | 2478.40
+-- 2 | 20.00 | 2478.40
+-- 2 | 20.00 | 2478.40
+-- 2 | 20.00 | 2478.40
+-- 2 | 20.00 | 2478.40
+-- 1 | 5.00 | 2469.99
+-- 1 | 5.00 | 2469.99
+-- 1 | 5.00 | 2469.99
+-- 1 | 5.00 | 2469.99
+-- 1 | 5.00 | 2469.99
+-- 2 | 7.00 | 2457.04
+-- 2 | 7.00 | 2457.04
+-- 1 | 7.00 | 2417.99
+-- 1 | 7.00 | 2417.99
+-- 1 | 7.00 | 2417.99
+-- 1 | 20.00 | 2399.99
+-- 1 | 20.00 | 2399.99
+-- 1 | 20.00 | 2399.99
+-- 1 | 20.00 | 2399.99
+-- 1 | 20.00 | 2399.99
+-- 1 | 20.00 | 2399.99
+-- 1 | 20.00 | 2399.99
+-- 2 | 20.00 | 2398.40
+-- 2 | 10.00 | 2377.78
+-- 2 | 10.00 | 2377.78
+-- 2 | 10.00 | 2377.78
+-- 2 | 10.00 | 2377.78
+-- 2 | 10.00 | 2377.78
+-- 2 | 10.00 | 2377.78
+-- 2 | 10.00 | 2377.78
+-- 1 | 5.00 | 2374.99
+-- 1 | 5.00 | 2374.99
+-- 1 | 10.00 | 2339.99
+-- 1 | 10.00 | 2339.99
+-- 1 | 10.00 | 2339.99
+-- 1 | 10.00 | 2339.10
+-- 1 | 10.00 | 2339.10
+-- 1 | 7.00 | 2324.99
+-- 1 | 7.00 | 2324.99
+-- 1 | 7.00 | 2324.99
+-- 1 | 20.00 | 2319.99
+-- 1 | 20.00 | 2319.99
+-- 1 | 20.00 | 2319.99
+-- 1 | 20.00 | 2319.99
+-- 1 | 20.00 | 2319.99
+-- 1 | 20.00 | 2319.99
+-- 1 | 20.00 | 2319.99
+-- 1 | 20.00 | 2319.99
+-- 1 | 20.00 | 2319.99
+-- 1 | 20.00 | 2319.99
+-- 2 | 20.00 | 2255.98
+-- 1 | 10.00 | 2249.99
+-- 1 | 10.00 | 2249.99
+-- 1 | 5.00 | 2184.99
+-- 1 | 5.00 | 2184.99
+-- 1 | 20.00 | 2159.99
+-- 1 | 20.00 | 2159.99
+-- 1 | 20.00 | 2159.99
+-- 1 | 20.00 | 2159.99
+-- 1 | 20.00 | 2159.99
+-- 2 | 20.00 | 2158.40
+-- 1 | 7.00 | 2138.99
+-- 1 | 7.00 | 2138.99
+-- 2 | 20.00 | 2113.58
+-- 2 | 20.00 | 2113.58
+-- 2 | 20.00 | 2113.58
+-- 2 | 20.00 | 2113.58
+-- 2 | 20.00 | 2113.58
+-- 2 | 20.00 | 2113.58
+-- 2 | 20.00 | 2113.58
+-- 2 | 5.00 | 2089.98
+-- 2 | 5.00 | 2089.98
+-- 2 | 5.00 | 2089.98
+-- 2 | 5.00 | 2089.98
+-- 1 | 20.00 | 2079.99
+-- 1 | 10.00 | 2069.99
+-- 1 | 10.00 | 2069.99
+-- 2 | 7.00 | 2045.98
+-- 2 | 7.00 | 2045.98
+-- 2 | 7.00 | 2045.98
+-- 2 | 7.00 | 2045.98
+-- 1 | 20.00 | 1999.99
+-- 1 | 20.00 | 1999.99
+-- 2 | 10.00 | 1979.98
+-- 2 | 10.00 | 1979.98
+-- 2 | 20.00 | 1919.98
+-- 1 | 5.00 | 1899.99
+-- 1 | 5.00 | 1899.99
+-- 2 | 5.00 | 1899.98
+-- 2 | 5.00 | 1899.98
+-- 2 | 5.00 | 1899.98
+-- 2 | 5.00 | 1899.98
+-- 2 | 5.00 | 1899.98
+-- 2 | 5.00 | 1899.98
+-- 2 | 5.00 | 1899.98
+-- 2 | 5.00 | 1899.98
+-- 2 | 5.00 | 1899.98
+-- 2 | 5.00 | 1899.98
+-- 1 | 7.00 | 1859.99
+-- 2 | 7.00 | 1859.98
+-- 2 | 7.00 | 1859.98
+-- 2 | 7.00 | 1859.98
+-- 2 | 7.00 | 1859.98
+-- 2 | 7.00 | 1859.98
+-- 2 | 7.00 | 1859.98
+-- 2 | 7.00 | 1859.98
+-- 2 | 7.00 | 1859.98
+-- 2 | 7.00 | 1859.98
+-- 2 | 7.00 | 1859.98
+-- 1 | 20.00 | 1839.99
+-- 1 | 20.00 | 1839.99
+-- 1 | 10.00 | 1799.99
+-- 2 | 10.00 | 1799.98
+-- 2 | 10.00 | 1799.98
+-- 2 | 7.00 | 1785.58
+-- 1 | 20.00 | 1759.99
+-- 2 | 20.00 | 1759.98
+-- 2 | 7.00 | 1711.18
+-- 2 | 7.00 | 1711.18
+-- 1 | 5.00 | 1709.99
+-- 1 | 5.00 | 1709.99
+-- 1 | 5.00 | 1709.99
+-- 1 | 5.00 | 1709.99
+-- 1 | 5.00 | 1709.99
+-- 2 | 5.00 | 1709.98
+-- 2 | 5.00 | 1709.98
+-- 2 | 5.00 | 1709.98
+-- 2 | 5.00 | 1709.98
+-- 2 | 5.00 | 1709.98
+-- 2 | 5.00 | 1709.98
+-- 1 | 10.00 | 1709.10
+-- 1 | 7.00 | 1673.99
+-- 1 | 7.00 | 1673.99
+-- 1 | 7.00 | 1673.99
+-- 1 | 7.00 | 1673.99
+-- 1 | 7.00 | 1673.99
+-- 1 | 7.00 | 1673.99
+-- 2 | 7.00 | 1673.98
+-- 2 | 7.00 | 1673.98
+-- 2 | 7.00 | 1673.98
+-- 2 | 5.00 | 1664.38
+-- 2 | 5.00 | 1664.38
+-- 2 | 10.00 | 1655.98
+-- 2 | 5.00 | 1652.98
+-- 2 | 5.00 | 1652.98
+-- 2 | 5.00 | 1652.98
+-- 2 | 5.00 | 1652.98
+-- 2 | 7.00 | 1629.34
+-- 1 | 10.00 | 1619.99
+-- 1 | 10.00 | 1619.99
+-- 1 | 10.00 | 1619.99
+-- 1 | 10.00 | 1619.99
+-- 1 | 10.00 | 1619.99
+-- 1 | 10.00 | 1619.99
+-- 2 | 10.00 | 1619.98
+-- 2 | 10.00 | 1619.98
+-- 2 | 10.00 | 1619.98
+-- 2 | 10.00 | 1619.98
+-- 2 | 10.00 | 1619.98
+-- 2 | 5.00 | 1614.98
+-- 2 | 20.00 | 1599.98
+-- 2 | 20.00 | 1599.98
+-- 2 | 20.00 | 1599.98
+-- 2 | 20.00 | 1599.98
+-- 2 | 20.00 | 1599.98
+-- 2 | 20.00 | 1599.98
+-- 2 | 20.00 | 1599.98
+-- 2 | 20.00 | 1599.98
+-- 2 | 20.00 | 1599.98
+-- 2 | 20.00 | 1599.98
+-- 1 | 5.00 | 1596.94
+-- 1 | 5.00 | 1596.94
+-- 2 | 5.00 | 1582.68
+-- 2 | 5.00 | 1582.68
+-- 2 | 10.00 | 1576.78
+-- 2 | 10.00 | 1576.78
+-- 1 | 7.00 | 1563.32
+-- 1 | 7.00 | 1563.32
+-- 2 | 7.00 | 1549.36
+-- 2 | 7.00 | 1549.36
+-- 2 | 7.00 | 1549.36
+-- 2 | 20.00 | 1535.98
+-- 2 | 5.00 | 1519.98
+-- 2 | 5.00 | 1519.98
+-- 2 | 5.00 | 1519.98
+-- 2 | 5.00 | 1519.98
+-- 1 | 7.00 | 1518.68
+-- 1 | 10.00 | 1512.89
+-- 1 | 10.00 | 1512.89
+-- 1 | 10.00 | 1512.89
+-- 1 | 10.00 | 1512.89
+-- 1 | 10.00 | 1512.89
+-- 1 | 10.00 | 1512.89
+-- 2 | 10.00 | 1499.38
+-- 2 | 10.00 | 1499.38
+-- 2 | 10.00 | 1499.38
+-- 2 | 10.00 | 1499.38
+-- 2 | 10.00 | 1499.38
+-- 1 | 7.00 | 1487.99
+-- 2 | 7.00 | 1487.98
+-- 2 | 7.00 | 1487.98
+-- 2 | 7.00 | 1487.98
+-- 1 | 5.00 | 1481.99
+-- 1 | 5.00 | 1481.99
+-- 1 | 5.00 | 1471.55
+-- 1 | 5.00 | 1471.55
+-- 1 | 5.00 | 1471.55
+-- 1 | 5.00 | 1471.55
+-- 1 | 5.00 | 1471.55
+-- 2 | 20.00 | 1455.98
+-- 1 | 7.00 | 1450.79
+-- 1 | 7.00 | 1450.79
+-- 2 | 5.00 | 1447.78
+-- 1 | 7.00 | 1441.49
+-- 1 | 7.00 | 1440.57
+-- 1 | 7.00 | 1440.57
+-- 1 | 7.00 | 1440.57
+-- 1 | 7.00 | 1440.57
+-- 1 | 7.00 | 1440.57
+-- 1 | 7.00 | 1440.57
+-- 1 | 20.00 | 1439.99
+-- 1 | 20.00 | 1439.99
+-- 1 | 20.00 | 1439.99
+-- 1 | 20.00 | 1439.99
+-- 1 | 20.00 | 1439.99
+-- 2 | 20.00 | 1439.98
+-- 2 | 20.00 | 1439.98
+-- 2 | 10.00 | 1439.98
+-- 1 | 5.00 | 1424.99
+-- 1 | 5.00 | 1424.99
+-- 2 | 5.00 | 1424.98
+-- 2 | 5.00 | 1424.98
+-- 2 | 5.00 | 1424.98
+-- 2 | 5.00 | 1424.98
+-- 2 | 5.00 | 1424.98
+-- 2 | 5.00 | 1424.98
+-- 2 | 5.00 | 1424.98
+-- 2 | 5.00 | 1424.98
+-- 2 | 7.00 | 1417.30
+-- 1 | 10.00 | 1403.99
+-- 1 | 10.00 | 1403.99
+-- 1 | 10.00 | 1403.99
+-- 1 | 5.00 | 1396.49
+-- 1 | 5.00 | 1396.49
+-- 1 | 7.00 | 1394.99
+-- 1 | 7.00 | 1394.99
+-- 1 | 7.00 | 1394.99
+-- 2 | 7.00 | 1394.98
+-- 2 | 7.00 | 1394.98
+-- 2 | 7.00 | 1394.98
+-- 2 | 7.00 | 1394.98
+-- 2 | 7.00 | 1394.98
+-- 2 | 7.00 | 1394.98
+-- 2 | 7.00 | 1394.98
+-- 2 | 7.00 | 1394.98
+-- 2 | 7.00 | 1394.98
+-- 2 | 7.00 | 1394.98
+-- 2 | 7.00 | 1394.98
+-- 2 | 7.00 | 1394.98
+-- 1 | 10.00 | 1394.10
+-- 1 | 10.00 | 1394.10
+-- 1 | 10.00 | 1394.10
+-- 1 | 10.00 | 1394.10
+-- 1 | 10.00 | 1394.10
+-- 1 | 7.00 | 1394.07
+-- 2 | 20.00 | 1391.98
+-- 2 | 20.00 | 1391.98
+-- 2 | 20.00 | 1391.98
+-- 2 | 20.00 | 1391.98
+-- 1 | 7.00 | 1367.09
+-- 1 | 7.00 | 1367.09
+-- 1 | 10.00 | 1349.99
+-- 1 | 10.00 | 1349.99
+-- 1 | 10.00 | 1349.99
+-- 1 | 10.00 | 1349.99
+-- 1 | 10.00 | 1349.99
+-- 1 | 10.00 | 1349.99
+-- 2 | 10.00 | 1349.98
+-- 2 | 10.00 | 1349.98
+-- 2 | 10.00 | 1349.98
+-- 2 | 10.00 | 1349.98
+-- 2 | 10.00 | 1349.98
+-- 2 | 10.00 | 1349.98
+-- 2 | 10.00 | 1349.98
+-- 1 | 20.00 | 1344.79
+-- 1 | 20.00 | 1344.79
+-- 1 | 20.00 | 1344.79
+-- 1 | 20.00 | 1344.79
+-- 1 | 20.00 | 1344.79
+-- 1 | 20.00 | 1344.79
+-- 1 | 5.00 | 1339.49
+-- 1 | 10.00 | 1322.99
+-- 1 | 7.00 | 1311.29
+-- 1 | 7.00 | 1311.29
+-- 1 | 7.00 | 1311.29
+-- 1 | 20.00 | 1306.39
+-- 1 | 20.00 | 1306.39
+-- 1 | 20.00 | 1306.39
+-- 2 | 5.00 | 1291.98
+-- 2 | 5.00 | 1291.98
+-- 2 | 20.00 | 1279.98
+-- 2 | 20.00 | 1279.98
+-- 1 | 10.00 | 1268.99
+-- 1 | 10.00 | 1268.99
+-- 2 | 7.00 | 1264.78
+-- 2 | 10.00 | 1259.98
+-- 2 | 10.00 | 1259.98
+-- 1 | 5.00 | 1254.94
+-- 1 | 5.00 | 1254.94
+-- 1 | 5.00 | 1254.94
+-- 1 | 5.00 | 1254.94
+-- 1 | 5.00 | 1254.94
+-- 1 | 5.00 | 1254.94
+-- 1 | 5.00 | 1254.94
+-- 2 | 5.00 | 1253.98
+-- 2 | 5.00 | 1253.98
+-- 1 | 20.00 | 1247.99
+-- 1 | 20.00 | 1247.99
+-- 1 | 20.00 | 1239.20
+-- 1 | 20.00 | 1239.20
+-- 1 | 20.00 | 1239.20
+-- 1 | 20.00 | 1239.20
+-- 1 | 20.00 | 1239.20
+-- 1 | 20.00 | 1239.20
+-- 1 | 20.00 | 1239.20
+-- 1 | 20.00 | 1239.20
+-- 1 | 20.00 | 1239.20
+-- 1 | 20.00 | 1239.20
+-- 2 | 5.00 | 1231.18
+-- 2 | 5.00 | 1231.18
+-- 2 | 5.00 | 1231.18
+-- 1 | 7.00 | 1228.52
+-- 1 | 7.00 | 1228.52
+-- 1 | 7.00 | 1228.52
+-- 1 | 7.00 | 1228.52
+-- 2 | 7.00 | 1227.58
+-- 2 | 7.00 | 1227.58
+-- 2 | 7.00 | 1227.58
+-- 2 | 7.00 | 1227.58
+-- 2 | 10.00 | 1223.98
+-- 2 | 20.00 | 1219.18
+-- 1 | 7.00 | 1208.99
+-- 2 | 7.00 | 1205.26
+-- 1 | 20.00 | 1199.99
+-- 1 | 20.00 | 1199.99
+-- 2 | 20.00 | 1199.98
+-- 2 | 20.00 | 1199.98
+-- 2 | 20.00 | 1199.98
+-- 2 | 20.00 | 1199.98
+-- 2 | 20.00 | 1199.98
+-- 2 | 20.00 | 1199.98
+-- 2 | 20.00 | 1199.98
+-- 2 | 20.00 | 1199.98
+-- 2 | 20.00 | 1199.98
+-- 2 | 20.00 | 1199.98
+-- 2 | 20.00 | 1199.98
+-- 2 | 20.00 | 1199.98
+-- 1 | 20.00 | 1199.20
+-- 1 | 10.00 | 1188.89
+-- 1 | 10.00 | 1188.89
+-- 1 | 10.00 | 1188.89
+-- 1 | 10.00 | 1188.89
+-- 1 | 10.00 | 1188.89
+-- 1 | 10.00 | 1188.89
+-- 1 | 10.00 | 1188.89
+-- 1 | 10.00 | 1188.89
+-- 2 | 10.00 | 1187.98
+-- 2 | 10.00 | 1187.98
+-- 2 | 10.00 | 1187.98
+-- 2 | 5.00 | 1177.98
+-- 2 | 5.00 | 1177.98
+-- 2 | 5.00 | 1177.98
+-- 1 | 20.00 | 1175.99
+-- 1 | 20.00 | 1175.99
+-- 1 | 20.00 | 1175.99
+-- 2 | 10.00 | 1166.38
+-- 2 | 5.00 | 1139.98
+-- 2 | 5.00 | 1139.98
+-- 2 | 5.00 | 1139.98
+-- 2 | 5.00 | 1139.98
+-- 2 | 5.00 | 1139.98
+-- 2 | 5.00 | 1139.98
+-- 2 | 5.00 | 1139.98
+-- 2 | 5.00 | 1139.98
+-- 2 | 5.00 | 1139.98
+-- 2 | 5.00 | 1139.98
+-- 2 | 5.00 | 1139.98
+-- 2 | 5.00 | 1139.98
+-- 2 | 5.00 | 1139.98
+-- 2 | 5.00 | 1139.98
+-- 2 | 5.00 | 1139.98
+-- 2 | 5.00 | 1139.98
+-- 2 | 5.00 | 1139.98
+-- 2 | 5.00 | 1139.98
+-- 2 | 5.00 | 1139.98
+-- 2 | 5.00 | 1139.98
+-- 1 | 20.00 | 1127.99
+-- 2 | 10.00 | 1115.98
+-- 2 | 7.00 | 1115.98
+-- 2 | 7.00 | 1115.98
+-- 2 | 7.00 | 1115.98
+-- 2 | 7.00 | 1115.98
+-- 2 | 7.00 | 1115.98
+-- 2 | 7.00 | 1115.98
+-- 2 | 7.00 | 1115.98
+-- 2 | 7.00 | 1115.98
+-- 2 | 7.00 | 1115.98
+-- 2 | 7.00 | 1115.98
+-- 2 | 7.00 | 1115.98
+-- 2 | 7.00 | 1115.98
+-- 2 | 7.00 | 1115.98
+-- 2 | 7.00 | 1115.98
+-- 2 | 7.00 | 1115.98
+-- 2 | 20.00 | 1087.98
+-- 2 | 20.00 | 1087.98
+-- 2 | 10.00 | 1079.98
+-- 2 | 10.00 | 1079.98
+-- 2 | 10.00 | 1079.98
+-- 2 | 10.00 | 1079.98
+-- 2 | 10.00 | 1079.98
+-- 2 | 10.00 | 1079.98
+-- 2 | 10.00 | 1079.98
+-- 2 | 10.00 | 1079.98
+-- 2 | 10.00 | 1079.98
+-- 2 | 10.00 | 1079.98
+-- 2 | 10.00 | 1079.98
+-- 2 | 10.00 | 1079.98
+-- 2 | 10.00 | 1079.98
+-- 2 | 10.00 | 1079.98
+-- 2 | 10.00 | 1079.98
+-- 2 | 10.00 | 1079.98
+-- 2 | 10.00 | 1079.98
+-- 2 | 10.00 | 1079.98
+-- 2 | 10.00 | 1079.98
+-- 2 | 10.00 | 1079.98
+-- 2 | 10.00 | 1079.98
+-- 2 | 10.00 | 1079.98
+-- 2 | 10.00 | 1079.98
+-- 1 | 20.00 | 1056.79
+-- 1 | 20.00 | 1056.79
+-- 1 | 20.00 | 1056.79
+-- 1 | 20.00 | 1056.79
+-- 1 | 20.00 | 1056.79
+-- 1 | 20.00 | 1056.79
+-- 1 | 20.00 | 1056.79
+-- 1 | 20.00 | 1056.79
+-- 2 | 20.00 | 1055.98
+-- 2 | 20.00 | 1055.98
+-- 2 | 20.00 | 1055.98
+-- 2 | 20.00 | 1055.98
+-- 2 | 5.00 | 1048.78
+-- 2 | 5.00 | 1048.78
+-- 2 | 5.00 | 1048.78
+-- 2 | 5.00 | 1048.78
+-- 2 | 5.00 | 1044.98
+-- 2 | 5.00 | 1044.98
+-- 2 | 5.00 | 1044.98
+-- 2 | 5.00 | 1044.98
+-- 2 | 5.00 | 1044.98
+-- 2 | 5.00 | 1044.98
+-- 2 | 5.00 | 1044.98
+-- 2 | 5.00 | 1044.98
+-- 2 | 5.00 | 1044.98
+-- 2 | 5.00 | 1044.98
+-- 2 | 5.00 | 1044.98
+-- 2 | 5.00 | 1044.98
+-- 2 | 5.00 | 1044.98
+-- 2 | 5.00 | 1044.98
+-- 2 | 7.00 | 1041.58
+-- 2 | 7.00 | 1026.70
+-- 2 | 7.00 | 1026.70
+-- 2 | 5.00 | 1025.98
+-- 1 | 7.00 | 1022.99
+-- 2 | 7.00 | 1022.98
+-- 2 | 7.00 | 1022.98
+-- 2 | 7.00 | 1022.98
+-- 2 | 7.00 | 1022.98
+-- 2 | 7.00 | 1022.98
+-- 2 | 7.00 | 1022.98
+-- 2 | 7.00 | 1022.98
+-- 2 | 7.00 | 1022.98
+-- 2 | 7.00 | 1022.98
+-- 2 | 7.00 | 1022.98
+-- 2 | 7.00 | 1022.98
+-- 2 | 7.00 | 1022.98
+-- 2 | 7.00 | 1022.98
+-- 2 | 7.00 | 1022.98
+-- 2 | 7.00 | 1022.98
+-- 2 | 7.00 | 1022.98
+-- 2 | 7.00 | 1022.98
+-- 2 | 5.00 | 1006.98
+-- 2 | 5.00 | 1006.98
+-- 2 | 5.00 | 1006.98
+-- 2 | 5.00 | 1006.98
+-- 2 | 5.00 | 1006.98
+-- 2 | 5.00 | 1006.98
+-- 2 | 5.00 | 1006.98
+-- 2 | 5.00 | 1006.98
+-- 2 | 7.00 | 993.22
+-- 2 | 20.00 | 991.98
+-- 2 | 20.00 | 991.98
+-- 1 | 10.00 | 989.99
+-- 1 | 10.00 | 989.99
+-- 2 | 10.00 | 989.98
+-- 2 | 10.00 | 989.98
+-- 2 | 10.00 | 989.98
+-- 2 | 10.00 | 989.98
+-- 2 | 10.00 | 989.98
+-- 2 | 10.00 | 989.98
+-- 2 | 10.00 | 989.98
+-- 2 | 10.00 | 989.98
+-- 2 | 10.00 | 989.98
+-- 2 | 10.00 | 989.98
+-- 2 | 10.00 | 989.98
+-- 2 | 10.00 | 989.98
+-- 2 | 10.00 | 989.98
+-- 2 | 10.00 | 989.98
+-- 2 | 10.00 | 989.98
+-- 2 | 10.00 | 989.98
+-- 2 | 10.00 | 989.98
+-- 2 | 10.00 | 989.98
+-- 2 | 10.00 | 989.98
+-- 2 | 7.00 | 985.78
+-- 2 | 7.00 | 985.78
+-- 2 | 7.00 | 985.78
+-- 2 | 7.00 | 985.78
+-- 2 | 7.00 | 985.78
+-- 2 | 7.00 | 985.78
+-- 2 | 7.00 | 985.78
+-- 2 | 10.00 | 971.98
+-- 2 | 10.00 | 961.18
+-- 2 | 10.00 | 961.18
+-- 2 | 10.00 | 961.18
+-- 2 | 20.00 | 959.98
+-- 2 | 20.00 | 959.98
+-- 2 | 20.00 | 959.98
+-- 2 | 20.00 | 959.98
+-- 2 | 20.00 | 959.98
+-- 2 | 20.00 | 959.98
+-- 2 | 20.00 | 959.98
+-- 2 | 20.00 | 959.98
+-- 2 | 20.00 | 959.98
+-- 2 | 20.00 | 959.98
+-- 2 | 20.00 | 959.98
+-- 2 | 20.00 | 959.98
+-- 2 | 20.00 | 959.98
+-- 2 | 20.00 | 959.98
+-- 2 | 20.00 | 959.98
+-- 2 | 20.00 | 959.98
+-- 2 | 20.00 | 959.98
+-- 2 | 20.00 | 959.98
+-- 2 | 20.00 | 959.98
+-- 2 | 20.00 | 959.98
+-- 2 | 20.00 | 959.98
+-- 2 | 20.00 | 959.98
+-- 2 | 20.00 | 959.98
+-- 2 | 20.00 | 959.98
+-- 2 | 20.00 | 959.98
+-- 2 | 20.00 | 959.98
+-- 2 | 20.00 | 959.98
+-- 2 | 20.00 | 959.98
+-- 2 | 20.00 | 959.98
+-- 2 | 20.00 | 959.98
+-- 2 | 20.00 | 959.98
+-- 2 | 10.00 | 953.98
+-- 2 | 10.00 | 953.98
+-- 2 | 10.00 | 953.98
+-- 2 | 10.00 | 953.98
+-- 2 | 10.00 | 953.98
+-- 2 | 10.00 | 953.98
+-- 1 | 5.00 | 949.99
+-- 1 | 5.00 | 949.99
+-- 1 | 5.00 | 949.99
+-- 1 | 5.00 | 949.99
+-- 1 | 5.00 | 949.99
+-- 1 | 5.00 | 949.99
+-- 1 | 5.00 | 949.99
+-- 1 | 5.00 | 949.99
+-- 1 | 5.00 | 949.99
+-- 1 | 5.00 | 949.99
+-- 1 | 5.00 | 949.99
+-- 1 | 5.00 | 949.99
+-- 1 | 5.00 | 949.99
+-- 1 | 5.00 | 949.99
+-- 1 | 5.00 | 949.99
+-- 1 | 5.00 | 949.99
+-- 1 | 5.00 | 949.99
+-- 2 | 5.00 | 949.98
+-- 2 | 5.00 | 949.98
+-- 2 | 5.00 | 949.98
+-- 2 | 5.00 | 949.98
+-- 2 | 5.00 | 949.98
+-- 2 | 5.00 | 949.98
+-- 2 | 5.00 | 949.98
+-- 2 | 5.00 | 949.98
+-- 2 | 5.00 | 949.98
+-- 2 | 5.00 | 949.98
+-- 2 | 5.00 | 949.98
+-- 2 | 5.00 | 949.98
+-- 2 | 5.00 | 930.98
+-- 2 | 5.00 | 930.98
+-- 2 | 5.00 | 930.98
+-- 2 | 5.00 | 930.98
+-- 1 | 7.00 | 929.99
+-- 1 | 7.00 | 929.99
+-- 1 | 7.00 | 929.99
+-- 1 | 7.00 | 929.99
+-- 1 | 7.00 | 929.99
+-- 1 | 7.00 | 929.99
+-- 1 | 7.00 | 929.99
+-- 1 | 7.00 | 929.99
+-- 1 | 7.00 | 929.99
+-- 1 | 7.00 | 929.99
+-- 2 | 7.00 | 929.98
+-- 2 | 7.00 | 929.98
+-- 2 | 7.00 | 929.98
+-- 2 | 7.00 | 929.98
+-- 2 | 7.00 | 929.98
+-- 2 | 7.00 | 929.98
+-- 2 | 5.00 | 915.78
+-- 2 | 7.00 | 911.38
+-- 2 | 7.00 | 911.38
+-- 2 | 7.00 | 911.38
+-- 1 | 10.00 | 899.99
+-- 1 | 10.00 | 899.99
+-- 1 | 10.00 | 899.99
+-- 1 | 10.00 | 899.99
+-- 1 | 10.00 | 899.99
+-- 1 | 10.00 | 899.99
+-- 1 | 10.00 | 899.99
+-- 1 | 10.00 | 899.99
+-- 1 | 10.00 | 899.99
+-- 2 | 10.00 | 899.98
+-- 2 | 10.00 | 899.98
+-- 2 | 10.00 | 899.98
+-- 2 | 5.00 | 894.88
+-- 2 | 5.00 | 894.88
+-- 2 | 5.00 | 892.98
+-- 2 | 5.00 | 892.98
+-- 2 | 5.00 | 892.98
+-- 2 | 5.00 | 892.98
+-- 2 | 5.00 | 892.98
+-- 2 | 5.00 | 892.98
+-- 2 | 5.00 | 892.98
+-- 2 | 5.00 | 892.98
+-- 2 | 5.00 | 892.98
+-- 2 | 5.00 | 892.98
+-- 2 | 5.00 | 892.98
+-- 2 | 5.00 | 892.98
+-- 2 | 5.00 | 892.98
+-- 2 | 10.00 | 881.98
+-- 2 | 10.00 | 881.98
+-- 2 | 20.00 | 879.98
+-- 2 | 20.00 | 879.98
+-- 2 | 20.00 | 879.98
+-- 2 | 20.00 | 879.98
+-- 2 | 20.00 | 879.98
+-- 2 | 20.00 | 879.98
+-- 2 | 20.00 | 879.98
+-- 2 | 7.00 | 876.04
+-- 2 | 7.00 | 874.18
+-- 2 | 7.00 | 874.18
+-- 2 | 7.00 | 874.18
+-- 2 | 7.00 | 874.18
+-- 2 | 7.00 | 874.18
+-- 2 | 7.00 | 874.18
+-- 2 | 7.00 | 874.18
+-- 2 | 7.00 | 874.18
+-- 1 | 5.00 | 873.99
+-- 1 | 5.00 | 873.99
+-- 2 | 10.00 | 867.58
+-- 2 | 20.00 | 863.98
+-- 1 | 5.00 | 854.99
+-- 2 | 5.00 | 854.98
+-- 2 | 5.00 | 854.98
+-- 2 | 5.00 | 854.98
+-- 2 | 20.00 | 854.38
+-- 2 | 5.00 | 853.10
+-- 2 | 5.00 | 853.10
+-- 2 | 5.00 | 853.10
+-- 2 | 5.00 | 853.10
+-- 2 | 5.00 | 853.10
+-- 2 | 5.00 | 853.10
+-- 2 | 5.00 | 853.10
+-- 2 | 20.00 | 847.98
+-- 2 | 20.00 | 847.98
+-- 2 | 20.00 | 847.98
+-- 2 | 20.00 | 847.98
+-- 2 | 20.00 | 847.98
+-- 2 | 20.00 | 847.98
+-- 2 | 10.00 | 847.78
+-- 2 | 10.00 | 847.78
+-- 2 | 10.00 | 847.78
+-- 2 | 10.00 | 847.78
+-- 1 | 7.00 | 846.29
+-- 2 | 10.00 | 845.98
+-- 2 | 10.00 | 845.98
+-- 2 | 10.00 | 845.98
+-- 2 | 10.00 | 845.98
+-- 2 | 10.00 | 845.98
+-- 2 | 10.00 | 845.98
+-- 2 | 10.00 | 845.98
+-- 2 | 10.00 | 845.98
+-- 2 | 10.00 | 845.98
+-- 1 | 7.00 | 836.99
+-- 1 | 7.00 | 836.99
+-- 2 | 7.00 | 836.98
+-- 2 | 7.00 | 835.14
+-- 2 | 7.00 | 835.14
+-- 2 | 7.00 | 835.14
+-- 2 | 7.00 | 835.14
+-- 2 | 7.00 | 835.14
+-- 2 | 7.00 | 835.14
+-- 2 | 7.00 | 835.14
+-- 2 | 7.00 | 835.14
+-- 2 | 7.00 | 835.14
+-- 1 | 5.00 | 832.19
+-- 1 | 5.00 | 832.19
+-- 1 | 5.00 | 832.19
+-- 1 | 5.00 | 832.19
+-- 1 | 5.00 | 832.19
+-- 2 | 5.00 | 815.10
+-- 2 | 5.00 | 815.10
+-- 2 | 5.00 | 815.10
+-- 2 | 5.00 | 815.10
+-- 2 | 5.00 | 815.10
+-- 2 | 5.00 | 815.10
+-- 2 | 5.00 | 815.10
+-- 1 | 7.00 | 814.67
+-- 1 | 7.00 | 814.67
+-- 1 | 10.00 | 809.99
+-- 1 | 10.00 | 809.99
+-- 1 | 10.00 | 809.99
+-- 1 | 10.00 | 809.99
+-- 1 | 10.00 | 809.99
+-- 1 | 10.00 | 809.99
+-- 1 | 10.00 | 809.99
+-- 2 | 10.00 | 809.98
+-- 2 | 10.00 | 809.98
+-- 2 | 10.00 | 809.98
+-- 1 | 7.00 | 809.09
+-- 1 | 7.00 | 809.09
+-- 2 | 10.00 | 808.20
+-- 2 | 10.00 | 808.20
+-- 2 | 10.00 | 808.20
+-- 2 | 10.00 | 808.20
+-- 2 | 10.00 | 808.20
+-- 2 | 10.00 | 808.20
+-- 2 | 10.00 | 808.20
+-- 1 | 20.00 | 799.99
+-- 1 | 20.00 | 799.99
+-- 1 | 20.00 | 799.99
+-- 1 | 20.00 | 799.99
+-- 1 | 20.00 | 799.99
+-- 1 | 20.00 | 799.99
+-- 1 | 20.00 | 799.99
+-- 1 | 20.00 | 799.99
+-- 1 | 20.00 | 799.99
+-- 2 | 20.00 | 799.98
+-- 2 | 20.00 | 799.98
+-- 2 | 20.00 | 799.98
+-- 2 | 20.00 | 799.98
+-- 2 | 7.00 | 799.78
+-- 2 | 7.00 | 799.78
+-- 2 | 7.00 | 797.94
+-- 2 | 7.00 | 797.94
+-- 2 | 7.00 | 797.94
+-- 2 | 7.00 | 797.94
+-- 2 | 7.00 | 797.94
+-- 2 | 7.00 | 797.94
+-- 2 | 7.00 | 797.94
+-- 2 | 5.00 | 792.28
+-- 2 | 5.00 | 792.28
+-- 2 | 5.00 | 792.28
+-- 2 | 5.00 | 792.28
+-- 2 | 5.00 | 792.28
+-- 2 | 5.00 | 792.28
+-- 2 | 5.00 | 792.28
+-- 2 | 5.00 | 792.28
+-- 2 | 5.00 | 792.28
+-- 2 | 10.00 | 791.98
+-- 1 | 5.00 | 791.34
+-- 1 | 5.00 | 791.34
+-- 1 | 5.00 | 791.34
+-- 1 | 10.00 | 788.39
+-- 2 | 20.00 | 783.98
+-- 2 | 20.00 | 783.98
+-- 2 | 20.00 | 783.98
+-- 2 | 20.00 | 783.98
+-- 2 | 20.00 | 783.98
+-- 2 | 20.00 | 783.98
+-- 2 | 20.00 | 783.98
+-- 2 | 20.00 | 783.98
+-- 1 | 10.00 | 782.99
+-- 1 | 10.00 | 782.99
+-- 2 | 7.00 | 775.60
+-- 2 | 7.00 | 775.60
+-- 2 | 7.00 | 775.60
+-- 2 | 7.00 | 775.60
+-- 1 | 7.00 | 774.68
+-- 2 | 10.00 | 773.98
+-- 2 | 10.00 | 772.20
+-- 2 | 10.00 | 772.20
+-- 2 | 10.00 | 772.20
+-- 2 | 20.00 | 771.18
+-- 2 | 20.00 | 771.18
+-- 2 | 20.00 | 771.18
+-- 1 | 20.00 | 767.99
+-- 2 | 20.00 | 753.58
+-- 2 | 20.00 | 753.58
+-- 2 | 20.00 | 751.98
+-- 2 | 20.00 | 751.98
+-- 2 | 20.00 | 751.98
+-- 2 | 20.00 | 751.98
+-- 2 | 20.00 | 751.98
+-- 2 | 20.00 | 751.98
+-- 2 | 20.00 | 751.98
+-- 2 | 20.00 | 751.98
+-- 2 | 10.00 | 750.58
+-- 2 | 10.00 | 750.58
+-- 2 | 10.00 | 750.58
+-- 2 | 10.00 | 750.58
+-- 2 | 10.00 | 750.58
+-- 2 | 10.00 | 750.58
+-- 2 | 10.00 | 750.58
+-- 2 | 10.00 | 750.58
+-- 2 | 10.00 | 750.58
+-- 2 | 10.00 | 750.58
+-- 1 | 10.00 | 749.69
+-- 1 | 10.00 | 749.69
+-- 1 | 10.00 | 749.69
+-- 1 | 10.00 | 749.69
+-- 1 | 10.00 | 749.69
+-- 1 | 10.00 | 749.69
+-- 2 | 7.00 | 749.56
+-- 1 | 7.00 | 743.99
+-- 1 | 7.00 | 743.99
+-- 1 | 20.00 | 735.99
+-- 2 | 10.00 | 725.38
+-- 1 | 5.00 | 723.89
+-- 2 | 20.00 | 719.98
+-- 2 | 20.00 | 719.98
+-- 2 | 20.00 | 718.40
+-- 2 | 20.00 | 718.40
+-- 2 | 20.00 | 718.40
+-- 2 | 20.00 | 718.40
+-- 2 | 20.00 | 718.40
+-- 2 | 20.00 | 718.40
+-- 2 | 20.00 | 718.40
+-- 2 | 20.00 | 718.40
+-- 2 | 20.00 | 718.40
+-- 2 | 20.00 | 718.40
+-- 2 | 20.00 | 718.40
+-- 1 | 5.00 | 712.49
+-- 1 | 5.00 | 712.49
+-- 1 | 5.00 | 712.49
+-- 1 | 5.00 | 712.49
+-- 1 | 5.00 | 712.49
+-- 1 | 5.00 | 712.49
+-- 1 | 5.00 | 712.49
+-- 1 | 5.00 | 712.49
+-- 1 | 5.00 | 712.49
+-- 1 | 7.00 | 708.65
+-- 1 | 7.00 | 708.65
+-- 2 | 7.00 | 706.78
+-- 2 | 5.00 | 702.98
+-- 2 | 5.00 | 702.98
+-- 1 | 20.00 | 700.79
+-- 1 | 20.00 | 700.79
+-- 1 | 7.00 | 697.49
+-- 1 | 7.00 | 697.49
+-- 1 | 7.00 | 697.49
+-- 1 | 7.00 | 697.49
+-- 1 | 7.00 | 697.49
+-- 1 | 7.00 | 697.49
+-- 1 | 7.00 | 697.49
+-- 1 | 7.00 | 697.49
+-- 1 | 7.00 | 697.49
+-- 1 | 7.00 | 697.49
+-- 1 | 7.00 | 697.49
+-- 1 | 7.00 | 697.49
+-- 1 | 7.00 | 697.49
+-- 1 | 20.00 | 695.99
+-- 1 | 20.00 | 695.99
+-- 1 | 20.00 | 695.99
+-- 2 | 20.00 | 687.98
+-- 2 | 20.00 | 686.40
+-- 2 | 20.00 | 686.40
+-- 2 | 20.00 | 686.40
+-- 2 | 20.00 | 686.40
+-- 2 | 20.00 | 686.40
+-- 2 | 10.00 | 683.98
+-- 2 | 10.00 | 683.98
+-- 1 | 10.00 | 674.99
+-- 1 | 10.00 | 674.99
+-- 1 | 10.00 | 674.99
+-- 1 | 10.00 | 674.99
+-- 1 | 10.00 | 674.99
+-- 1 | 10.00 | 674.99
+-- 1 | 10.00 | 674.99
+-- 2 | 20.00 | 667.18
+-- 2 | 20.00 | 667.18
+-- 2 | 20.00 | 667.18
+-- 2 | 20.00 | 667.18
+-- 2 | 20.00 | 667.18
+-- 1 | 20.00 | 666.39
+-- 1 | 20.00 | 666.39
+-- 2 | 10.00 | 665.98
+-- 2 | 5.00 | 664.98
+-- 2 | 5.00 | 664.98
+-- 2 | 5.00 | 664.98
+-- 2 | 5.00 | 664.98
+-- 2 | 5.00 | 659.28
+-- 2 | 5.00 | 659.28
+-- 2 | 7.00 | 650.98
+-- 2 | 7.00 | 650.98
+-- 2 | 7.00 | 650.98
+-- 2 | 7.00 | 650.98
+-- 1 | 5.00 | 645.99
+-- 2 | 5.00 | 645.98
+-- 2 | 7.00 | 645.40
+-- 2 | 7.00 | 645.40
+-- 2 | 7.00 | 645.40
+-- 2 | 7.00 | 645.40
+-- 2 | 7.00 | 645.40
+-- 2 | 7.00 | 645.40
+-- 2 | 7.00 | 645.40
+-- 1 | 20.00 | 639.99
+-- 1 | 20.00 | 639.99
+-- 1 | 20.00 | 639.99
+-- 1 | 20.00 | 639.99
+-- 2 | 7.00 | 632.38
+-- 2 | 10.00 | 629.98
+-- 2 | 10.00 | 629.98
+-- 2 | 10.00 | 629.98
+-- 2 | 10.00 | 629.98
+-- 2 | 10.00 | 629.98
+-- 1 | 5.00 | 626.99
+-- 1 | 5.00 | 626.99
+-- 1 | 5.00 | 626.99
+-- 2 | 10.00 | 624.58
+-- 2 | 10.00 | 624.58
+-- 2 | 10.00 | 624.58
+-- 1 | 5.00 | 615.59
+-- 1 | 5.00 | 615.59
+-- 1 | 5.00 | 615.59
+-- 1 | 5.00 | 615.59
+-- 1 | 7.00 | 613.79
+-- 1 | 7.00 | 613.79
+-- 1 | 7.00 | 613.79
+-- 1 | 7.00 | 613.79
+-- 1 | 7.00 | 613.79
+-- 1 | 7.00 | 613.79
+-- 1 | 10.00 | 611.99
+-- 2 | 10.00 | 611.98
+-- 1 | 20.00 | 609.59
+-- 1 | 20.00 | 609.59
+-- 2 | 20.00 | 607.98
+-- 2 | 5.00 | 607.98
+-- 1 | 7.00 | 602.63
+-- 1 | 20.00 | 599.99
+-- 1 | 20.00 | 599.99
+-- 1 | 20.00 | 599.99
+-- 1 | 20.00 | 599.99
+-- 1 | 20.00 | 599.99
+-- 1 | 20.00 | 599.99
+-- 1 | 20.00 | 599.99
+-- 1 | 20.00 | 599.99
+-- 1 | 7.00 | 595.19
+-- 1 | 10.00 | 593.99
+-- 1 | 10.00 | 593.99
+-- 1 | 10.00 | 593.99
+-- 1 | 10.00 | 593.99
+-- 1 | 10.00 | 593.99
+-- 2 | 10.00 | 593.98
+-- 2 | 10.00 | 593.98
+-- 1 | 5.00 | 588.99
+-- 1 | 5.00 | 588.99
+-- 1 | 5.00 | 588.99
+-- 1 | 10.00 | 583.19
+-- 1 | 10.00 | 583.19
+-- 1 | 10.00 | 583.19
+-- 2 | 10.00 | 575.98
+-- 2 | 10.00 | 575.98
+-- 1 | 5.00 | 569.99
+-- 1 | 5.00 | 569.99
+-- 1 | 5.00 | 569.99
+-- 1 | 5.00 | 569.99
+-- 1 | 5.00 | 569.99
+-- 1 | 5.00 | 569.99
+-- 1 | 5.00 | 569.99
+-- 1 | 5.00 | 569.99
+-- 1 | 5.00 | 569.99
+-- 1 | 5.00 | 569.99
+-- 1 | 5.00 | 569.99
+-- 1 | 5.00 | 569.99
+-- 1 | 5.00 | 569.99
+-- 1 | 5.00 | 569.99
+-- 1 | 5.00 | 569.99
+-- 1 | 5.00 | 569.99
+-- 1 | 5.00 | 569.99
+-- 1 | 5.00 | 569.99
+-- 1 | 5.00 | 569.99
+-- 1 | 5.00 | 569.99
+-- 1 | 5.00 | 569.99
+-- 1 | 5.00 | 569.99
+-- 2 | 5.00 | 569.98
+-- 2 | 5.00 | 569.98
+-- 2 | 5.00 | 569.98
+-- 2 | 5.00 | 569.98
+-- 2 | 5.00 | 569.98
+-- 2 | 5.00 | 569.98
+-- 2 | 5.00 | 569.98
+-- 2 | 5.00 | 569.98
+-- 2 | 5.00 | 569.98
+-- 2 | 5.00 | 569.98
+-- 2 | 5.00 | 569.98
+-- 2 | 5.00 | 569.98
+-- 2 | 20.00 | 559.98
+-- 2 | 20.00 | 559.98
+-- 2 | 20.00 | 559.98
+-- 2 | 20.00 | 559.98
+-- 1 | 7.00 | 557.99
+-- 1 | 7.00 | 557.99
+-- 1 | 7.00 | 557.99
+-- 1 | 7.00 | 557.99
+-- 1 | 7.00 | 557.99
+-- 1 | 7.00 | 557.99
+-- 1 | 7.00 | 557.99
+-- 1 | 7.00 | 557.99
+-- 1 | 7.00 | 557.99
+-- 1 | 7.00 | 557.99
+-- 1 | 7.00 | 557.99
+-- 1 | 7.00 | 557.99
+-- 1 | 7.00 | 557.99
+-- 1 | 7.00 | 557.99
+-- 1 | 7.00 | 557.99
+-- 2 | 7.00 | 557.98
+-- 2 | 7.00 | 557.98
+-- 2 | 7.00 | 557.98
+-- 2 | 7.00 | 557.98
+-- 2 | 7.00 | 557.98
+-- 2 | 7.00 | 557.98
+-- 2 | 7.00 | 557.98
+-- 2 | 20.00 | 543.98
+-- 2 | 20.00 | 543.98
+-- 2 | 20.00 | 543.98
+-- 1 | 10.00 | 539.99
+-- 1 | 10.00 | 539.99
+-- 1 | 10.00 | 539.99
+-- 1 | 10.00 | 539.99
+-- 1 | 10.00 | 539.99
+-- 1 | 10.00 | 539.99
+-- 1 | 10.00 | 539.99
+-- 1 | 10.00 | 539.99
+-- 1 | 10.00 | 539.99
+-- 1 | 10.00 | 539.99
+-- 1 | 10.00 | 539.99
+-- 2 | 10.00 | 539.98
+-- 2 | 10.00 | 539.98
+-- 2 | 10.00 | 539.98
+-- 2 | 10.00 | 539.98
+-- 2 | 10.00 | 539.98
+-- 2 | 10.00 | 539.98
+-- 2 | 10.00 | 539.98
+-- 2 | 10.00 | 539.98
+-- 2 | 5.00 | 531.98
+-- 2 | 5.00 | 531.98
+-- 1 | 20.00 | 527.99
+-- 1 | 20.00 | 527.99
+-- 1 | 20.00 | 527.99
+-- 1 | 20.00 | 527.99
+-- 1 | 20.00 | 527.99
+-- 1 | 20.00 | 527.99
+-- 2 | 20.00 | 527.98
+-- 2 | 20.00 | 527.98
+-- 2 | 20.00 | 527.98
+-- 2 | 20.00 | 527.98
+-- 2 | 20.00 | 527.98
+-- 1 | 5.00 | 524.39
+-- 1 | 5.00 | 524.39
+-- 1 | 5.00 | 524.39
+-- 1 | 5.00 | 524.39
+-- 1 | 5.00 | 524.39
+-- 1 | 5.00 | 522.49
+-- 1 | 5.00 | 522.49
+-- 1 | 5.00 | 522.49
+-- 1 | 5.00 | 522.49
+-- 1 | 5.00 | 522.49
+-- 1 | 5.00 | 522.49
+-- 1 | 5.00 | 522.49
+-- 1 | 5.00 | 522.49
+-- 1 | 5.00 | 522.49
+-- 1 | 5.00 | 522.49
+-- 1 | 5.00 | 522.49
+-- 1 | 5.00 | 522.49
+-- 1 | 5.00 | 522.49
+-- 1 | 5.00 | 522.49
+-- 1 | 7.00 | 520.79
+-- 1 | 20.00 | 518.39
+-- 1 | 7.00 | 513.35
+-- 1 | 5.00 | 512.99
+-- 1 | 5.00 | 512.99
+-- 2 | 5.00 | 512.98
+-- 2 | 5.00 | 512.98
+-- 2 | 5.00 | 512.98
+-- 2 | 5.00 | 512.98
+-- 2 | 5.00 | 512.98
+-- 2 | 5.00 | 512.98
+-- 2 | 5.00 | 512.98
+-- 2 | 5.00 | 512.98
+-- 2 | 5.00 | 512.98
+-- 2 | 5.00 | 512.98
+-- 2 | 5.00 | 512.98
+-- 2 | 5.00 | 512.98
+-- 2 | 5.00 | 512.98
+-- 2 | 5.00 | 512.98
+-- 2 | 5.00 | 512.98
+-- 2 | 5.00 | 512.98
+-- 2 | 5.00 | 512.98
+-- 2 | 5.00 | 512.98
+-- 2 | 5.00 | 512.98
+-- 2 | 20.00 | 511.98
+-- 2 | 20.00 | 511.98
+-- 1 | 7.00 | 511.49
+-- 1 | 7.00 | 511.49
+-- 1 | 7.00 | 511.49
+-- 1 | 7.00 | 511.49
+-- 1 | 7.00 | 511.49
+-- 1 | 7.00 | 511.49
+-- 1 | 7.00 | 511.49
+-- 1 | 7.00 | 511.49
+-- 1 | 7.00 | 511.49
+-- 1 | 7.00 | 511.49
+-- 1 | 7.00 | 511.49
+-- 1 | 7.00 | 511.49
+-- 1 | 7.00 | 511.49
+-- 1 | 7.00 | 511.49
+-- 1 | 5.00 | 507.29
+-- 1 | 5.00 | 507.29
+-- 1 | 5.00 | 503.49
+-- 1 | 5.00 | 503.49
+-- 1 | 5.00 | 503.49
+-- 1 | 5.00 | 503.49
+-- 1 | 5.00 | 503.49
+-- 1 | 5.00 | 503.49
+-- 1 | 5.00 | 503.49
+-- 1 | 7.00 | 502.19
+-- 1 | 7.00 | 502.19
+-- 1 | 7.00 | 502.19
+-- 1 | 7.00 | 502.19
+-- 2 | 7.00 | 502.18
+-- 2 | 7.00 | 502.18
+-- 2 | 7.00 | 502.18
+-- 2 | 7.00 | 502.18
+-- 2 | 7.00 | 502.18
+-- 2 | 7.00 | 502.18
+-- 2 | 7.00 | 502.18
+-- 2 | 7.00 | 502.18
+-- 2 | 7.00 | 502.18
+-- 2 | 7.00 | 502.18
+-- 2 | 7.00 | 502.18
+-- 2 | 7.00 | 502.18
+-- 2 | 7.00 | 502.18
+-- 2 | 7.00 | 502.18
+-- 2 | 7.00 | 502.18
+-- 2 | 7.00 | 502.18
+-- 2 | 7.00 | 502.18
+-- 2 | 7.00 | 502.18
+-- 2 | 7.00 | 502.18
+-- 2 | 7.00 | 502.18
+-- 2 | 7.00 | 502.18
+-- 2 | 7.00 | 502.18
+-- 2 | 7.00 | 502.18
+-- 2 | 7.00 | 502.18
+-- 2 | 7.00 | 502.18
+-- 2 | 7.00 | 502.18
+-- 2 | 7.00 | 502.18
+-- 2 | 7.00 | 502.18
+-- 1 | 10.00 | 496.79
+-- 1 | 7.00 | 496.61
+-- 1 | 7.00 | 496.61
+-- 1 | 7.00 | 496.61
+-- 1 | 20.00 | 495.99
+-- 1 | 10.00 | 494.99
+-- 1 | 10.00 | 494.99
+-- 1 | 10.00 | 494.99
+-- 1 | 10.00 | 494.99
+-- 1 | 10.00 | 494.99
+-- 1 | 10.00 | 494.99
+-- 1 | 10.00 | 494.99
+-- 1 | 10.00 | 494.99
+-- 1 | 10.00 | 494.99
+-- 1 | 10.00 | 494.99
+-- 1 | 10.00 | 494.99
+-- 1 | 10.00 | 494.99
+-- 1 | 10.00 | 494.99
+-- 1 | 10.00 | 494.99
+-- 1 | 10.00 | 494.99
+-- 1 | 10.00 | 494.99
+-- 1 | 10.00 | 494.99
+-- 1 | 10.00 | 494.99
+-- 1 | 10.00 | 494.99
+-- 1 | 7.00 | 492.89
+-- 1 | 7.00 | 492.89
+-- 1 | 7.00 | 492.89
+-- 1 | 7.00 | 492.89
+-- 1 | 7.00 | 492.89
+-- 1 | 7.00 | 492.89
+-- 1 | 7.00 | 492.89
+-- 1 | 10.00 | 485.99
+-- 2 | 10.00 | 485.98
+-- 2 | 10.00 | 485.98
+-- 2 | 10.00 | 485.98
+-- 2 | 10.00 | 485.98
+-- 2 | 10.00 | 485.98
+-- 2 | 10.00 | 485.98
+-- 2 | 10.00 | 485.98
+-- 2 | 10.00 | 485.98
+-- 2 | 10.00 | 485.98
+-- 2 | 10.00 | 485.98
+-- 2 | 10.00 | 485.98
+-- 2 | 10.00 | 485.98
+-- 2 | 10.00 | 485.98
+-- 2 | 10.00 | 485.98
+-- 2 | 10.00 | 485.98
+-- 2 | 10.00 | 485.98
+-- 2 | 10.00 | 485.98
+-- 2 | 10.00 | 485.98
+-- 2 | 10.00 | 485.98
+-- 2 | 10.00 | 485.98
+-- 2 | 10.00 | 485.98
+-- 1 | 10.00 | 480.59
+-- 1 | 20.00 | 479.99
+-- 1 | 20.00 | 479.99
+-- 1 | 20.00 | 479.99
+-- 1 | 20.00 | 479.99
+-- 1 | 20.00 | 479.99
+-- 1 | 20.00 | 479.99
+-- 1 | 20.00 | 479.99
+-- 1 | 20.00 | 479.99
+-- 1 | 20.00 | 479.99
+-- 1 | 20.00 | 479.99
+-- 1 | 20.00 | 479.99
+-- 1 | 20.00 | 479.99
+-- 1 | 20.00 | 479.99
+-- 1 | 20.00 | 479.99
+-- 1 | 20.00 | 479.99
+-- 1 | 20.00 | 479.99
+-- 1 | 20.00 | 479.99
+-- 1 | 20.00 | 479.99
+-- 1 | 20.00 | 479.99
+-- 1 | 20.00 | 479.99
+-- 2 | 20.00 | 479.98
+-- 2 | 20.00 | 479.98
+-- 2 | 20.00 | 479.98
+-- 2 | 20.00 | 479.98
+-- 2 | 20.00 | 479.98
+-- 2 | 20.00 | 479.98
+-- 2 | 20.00 | 479.98
+-- 2 | 20.00 | 479.98
+-- 2 | 20.00 | 479.98
+-- 2 | 20.00 | 479.98
+-- 1 | 10.00 | 476.99
+-- 1 | 10.00 | 476.99
+-- 1 | 10.00 | 476.99
+-- 1 | 10.00 | 476.99
+-- 1 | 10.00 | 476.99
+-- 1 | 10.00 | 476.99
+-- 1 | 10.00 | 476.99
+-- 1 | 10.00 | 476.99
+-- 1 | 10.00 | 476.99
+-- 1 | 10.00 | 476.99
+-- 2 | 5.00 | 476.88
+-- 2 | 5.00 | 476.88
+-- 2 | 5.00 | 476.88
+-- 2 | 5.00 | 476.88
+-- 1 | 5.00 | 474.99
+-- 1 | 5.00 | 474.99
+-- 1 | 5.00 | 474.99
+-- 1 | 5.00 | 474.99
+-- 1 | 5.00 | 474.99
+-- 1 | 5.00 | 474.99
+-- 2 | 5.00 | 474.98
+-- 2 | 5.00 | 474.98
+-- 2 | 7.00 | 466.84
+-- 1 | 5.00 | 465.49
+-- 1 | 5.00 | 465.49
+-- 1 | 5.00 | 465.49
+-- 1 | 5.00 | 465.49
+-- 1 | 5.00 | 465.49
+-- 1 | 5.00 | 465.49
+-- 1 | 5.00 | 465.49
+-- 1 | 7.00 | 464.99
+-- 1 | 7.00 | 464.99
+-- 1 | 7.00 | 464.99
+-- 1 | 7.00 | 464.99
+-- 1 | 7.00 | 464.99
+-- 1 | 7.00 | 464.99
+-- 1 | 7.00 | 464.99
+-- 1 | 7.00 | 464.99
+-- 1 | 7.00 | 464.99
+-- 2 | 7.00 | 464.98
+-- 1 | 5.00 | 457.89
+-- 1 | 5.00 | 457.89
+-- 1 | 7.00 | 455.69
+-- 1 | 7.00 | 455.69
+-- 1 | 7.00 | 455.69
+-- 1 | 7.00 | 455.69
+-- 1 | 7.00 | 455.69
+-- 1 | 7.00 | 455.69
+-- 1 | 7.00 | 455.69
+-- 2 | 10.00 | 451.78
+-- 2 | 10.00 | 451.78
+-- 1 | 10.00 | 449.99
+-- 1 | 10.00 | 449.99
+-- 1 | 10.00 | 449.99
+-- 1 | 10.00 | 449.99
+-- 1 | 10.00 | 449.99
+-- 2 | 10.00 | 449.98
+-- 1 | 20.00 | 447.99
+-- 2 | 20.00 | 447.98
+-- 2 | 20.00 | 447.98
+-- 1 | 5.00 | 447.44
+-- 1 | 5.00 | 446.49
+-- 1 | 5.00 | 446.49
+-- 1 | 5.00 | 446.49
+-- 1 | 5.00 | 446.49
+-- 1 | 5.00 | 446.49
+-- 1 | 5.00 | 446.49
+-- 1 | 20.00 | 441.59
+-- 1 | 20.00 | 441.59
+-- 1 | 20.00 | 441.59
+-- 1 | 10.00 | 440.99
+-- 1 | 10.00 | 440.99
+-- 1 | 10.00 | 440.99
+-- 1 | 10.00 | 440.99
+-- 1 | 10.00 | 440.99
+-- 1 | 10.00 | 440.99
+-- 1 | 10.00 | 440.99
+-- 1 | 20.00 | 439.99
+-- 1 | 20.00 | 439.99
+-- 1 | 20.00 | 439.99
+-- 1 | 20.00 | 439.99
+-- 1 | 20.00 | 439.99
+-- 1 | 20.00 | 439.99
+-- 1 | 20.00 | 439.99
+-- 1 | 20.00 | 439.99
+-- 1 | 20.00 | 439.99
+-- 1 | 20.00 | 439.99
+-- 1 | 7.00 | 438.02
+-- 1 | 7.00 | 438.02
+-- 1 | 7.00 | 438.02
+-- 1 | 7.00 | 438.02
+-- 1 | 7.00 | 437.09
+-- 1 | 7.00 | 437.09
+-- 1 | 7.00 | 437.09
+-- 1 | 7.00 | 437.09
+-- 1 | 7.00 | 437.09
+-- 1 | 7.00 | 437.09
+-- 1 | 7.00 | 437.09
+-- 1 | 7.00 | 437.09
+-- 2 | 5.00 | 436.98
+-- 1 | 10.00 | 433.79
+-- 1 | 10.00 | 433.79
+-- 2 | 20.00 | 431.98
+-- 2 | 20.00 | 431.98
+-- 2 | 20.00 | 431.98
+-- 2 | 20.00 | 431.98
+-- 2 | 20.00 | 431.98
+-- 2 | 20.00 | 431.98
+-- 2 | 20.00 | 431.98
+-- 2 | 20.00 | 431.98
+-- 2 | 20.00 | 431.98
+-- 2 | 20.00 | 431.98
+-- 2 | 20.00 | 431.98
+-- 2 | 20.00 | 431.98
+-- 2 | 20.00 | 431.98
+-- 2 | 20.00 | 431.98
+-- 2 | 20.00 | 431.98
+-- 2 | 20.00 | 431.98
+-- 2 | 20.00 | 431.98
+-- 2 | 20.00 | 431.98
+-- 2 | 20.00 | 431.98
+-- 2 | 20.00 | 431.98
+-- 2 | 20.00 | 431.98
+-- 2 | 20.00 | 431.98
+-- 2 | 20.00 | 431.98
+-- 2 | 20.00 | 431.98
+-- 2 | 20.00 | 431.98
+-- 2 | 20.00 | 431.98
+-- 1 | 5.00 | 427.49
+-- 1 | 5.00 | 427.49
+-- 1 | 5.00 | 427.49
+-- 1 | 20.00 | 427.19
+-- 1 | 5.00 | 426.55
+-- 1 | 5.00 | 426.55
+-- 1 | 5.00 | 426.55
+-- 1 | 5.00 | 426.55
+-- 1 | 5.00 | 426.55
+-- 1 | 5.00 | 426.55
+-- 1 | 5.00 | 426.55
+-- 1 | 5.00 | 426.55
+-- 1 | 20.00 | 423.99
+-- 1 | 20.00 | 423.99
+-- 1 | 10.00 | 423.89
+-- 1 | 10.00 | 422.99
+-- 1 | 10.00 | 422.99
+-- 1 | 10.00 | 422.99
+-- 1 | 10.00 | 422.99
+-- 1 | 10.00 | 422.99
+-- 1 | 10.00 | 422.99
+-- 1 | 10.00 | 422.99
+-- 1 | 10.00 | 422.99
+-- 1 | 10.00 | 422.99
+-- 1 | 10.00 | 422.99
+-- 1 | 10.00 | 422.99
+-- 1 | 10.00 | 422.99
+-- 1 | 7.00 | 418.49
+-- 1 | 7.00 | 418.49
+-- 1 | 7.00 | 418.49
+-- 1 | 7.00 | 418.49
+-- 1 | 7.00 | 418.49
+-- 1 | 7.00 | 418.49
+-- 1 | 5.00 | 417.99
+-- 1 | 5.00 | 417.99
+-- 1 | 7.00 | 417.57
+-- 1 | 7.00 | 417.57
+-- 1 | 7.00 | 417.57
+-- 1 | 7.00 | 417.57
+-- 1 | 7.00 | 417.57
+-- 1 | 7.00 | 417.57
+-- 1 | 7.00 | 417.57
+-- 1 | 7.00 | 417.57
+-- 1 | 7.00 | 417.57
+-- 1 | 7.00 | 417.57
+-- 1 | 7.00 | 417.57
+-- 1 | 7.00 | 417.57
+-- 1 | 7.00 | 417.57
+-- 1 | 7.00 | 417.57
+-- 2 | 10.00 | 413.98
+-- 1 | 7.00 | 409.19
+-- 1 | 5.00 | 408.49
+-- 1 | 5.00 | 407.55
+-- 1 | 5.00 | 407.55
+-- 1 | 5.00 | 407.55
+-- 1 | 5.00 | 407.55
+-- 1 | 5.00 | 407.55
+-- 1 | 10.00 | 404.99
+-- 1 | 10.00 | 404.99
+-- 1 | 10.00 | 404.99
+-- 1 | 10.00 | 404.99
+-- 1 | 10.00 | 404.10
+-- 1 | 10.00 | 404.10
+-- 1 | 10.00 | 404.10
+-- 1 | 10.00 | 404.10
+-- 1 | 10.00 | 404.10
+-- 1 | 10.00 | 404.10
+-- 1 | 10.00 | 404.10
+-- 1 | 10.00 | 404.10
+-- 1 | 10.00 | 404.10
+-- 1 | 10.00 | 404.10
+-- 1 | 10.00 | 404.10
+-- 1 | 10.00 | 404.10
+-- 1 | 10.00 | 404.10
+-- 1 | 10.00 | 404.10
+-- 1 | 10.00 | 404.10
+-- 2 | 20.00 | 401.58
+-- 2 | 20.00 | 401.58
+-- 2 | 20.00 | 401.58
+-- 2 | 20.00 | 401.58
+-- 2 | 20.00 | 401.58
+-- 1 | 20.00 | 399.99
+-- 1 | 20.00 | 399.99
+-- 1 | 20.00 | 399.99
+-- 1 | 20.00 | 399.99
+-- 1 | 20.00 | 399.99
+-- 1 | 20.00 | 399.99
+-- 1 | 20.00 | 399.99
+-- 1 | 20.00 | 399.99
+-- 2 | 20.00 | 399.98
+-- 2 | 20.00 | 399.98
+-- 2 | 5.00 | 398.98
+-- 2 | 5.00 | 398.98
+-- 2 | 5.00 | 398.98
+-- 2 | 5.00 | 398.98
+-- 2 | 5.00 | 398.98
+-- 2 | 5.00 | 398.98
+-- 1 | 7.00 | 398.97
+-- 1 | 7.00 | 398.97
+-- 1 | 7.00 | 398.97
+-- 1 | 7.00 | 398.97
+-- 1 | 7.00 | 398.97
+-- 1 | 7.00 | 398.97
+-- 1 | 7.00 | 398.97
+-- 1 | 7.00 | 398.97
+-- 1 | 5.00 | 396.14
+-- 1 | 5.00 | 396.14
+-- 1 | 5.00 | 396.14
+-- 1 | 5.00 | 396.14
+-- 1 | 5.00 | 396.14
+-- 1 | 10.00 | 395.99
+-- 1 | 10.00 | 395.99
+-- 1 | 20.00 | 391.99
+-- 1 | 20.00 | 391.99
+-- 1 | 20.00 | 391.99
+-- 1 | 20.00 | 391.99
+-- 2 | 7.00 | 390.58
+-- 2 | 7.00 | 390.58
+-- 2 | 7.00 | 390.58
+-- 2 | 7.00 | 390.58
+-- 2 | 7.00 | 390.58
+-- 1 | 7.00 | 387.80
+-- 1 | 7.00 | 387.80
+-- 1 | 7.00 | 387.80
+-- 1 | 10.00 | 386.10
+-- 1 | 10.00 | 386.10
+-- 1 | 10.00 | 386.10
+-- 1 | 10.00 | 386.10
+-- 1 | 10.00 | 386.10
+-- 1 | 10.00 | 386.10
+-- 1 | 20.00 | 385.59
+-- 1 | 20.00 | 385.59
+-- 1 | 20.00 | 385.59
+-- 2 | 10.00 | 377.98
+-- 2 | 10.00 | 377.98
+-- 2 | 10.00 | 377.98
+-- 2 | 10.00 | 377.98
+-- 2 | 10.00 | 377.98
+-- 2 | 10.00 | 377.98
+-- 2 | 10.00 | 377.98
+-- 2 | 10.00 | 377.98
+-- 2 | 10.00 | 377.98
+-- 2 | 10.00 | 377.98
+-- 1 | 20.00 | 376.79
+-- 1 | 20.00 | 376.79
+-- 1 | 20.00 | 376.79
+-- 1 | 20.00 | 376.79
+-- 1 | 20.00 | 375.99
+-- 1 | 20.00 | 375.99
+-- 1 | 20.00 | 375.99
+-- 1 | 20.00 | 375.99
+-- 1 | 20.00 | 375.99
+-- 1 | 20.00 | 375.99
+-- 1 | 20.00 | 375.99
+-- 1 | 20.00 | 375.99
+-- 1 | 20.00 | 375.99
+-- 1 | 10.00 | 375.29
+-- 1 | 10.00 | 375.29
+-- 1 | 10.00 | 375.29
+-- 1 | 10.00 | 375.29
+-- 1 | 10.00 | 375.29
+-- 1 | 7.00 | 374.78
+-- 1 | 7.00 | 374.78
+-- 2 | 20.00 | 367.98
+-- 1 | 10.00 | 362.69
+-- 1 | 7.00 | 362.69
+-- 1 | 5.00 | 360.99
+-- 1 | 20.00 | 359.99
+-- 1 | 20.00 | 359.99
+-- 1 | 20.00 | 359.99
+-- 1 | 20.00 | 359.99
+-- 1 | 20.00 | 359.99
+-- 1 | 20.00 | 359.20
+-- 1 | 20.00 | 359.20
+-- 1 | 20.00 | 359.20
+-- 1 | 20.00 | 359.20
+-- 1 | 20.00 | 359.20
+-- 1 | 20.00 | 359.20
+-- 1 | 20.00 | 359.20
+-- 1 | 20.00 | 359.20
+-- 1 | 20.00 | 359.20
+-- 1 | 20.00 | 359.20
+-- 1 | 7.00 | 353.39
+-- 1 | 7.00 | 353.39
+-- 1 | 7.00 | 353.39
+-- 1 | 7.00 | 353.39
+-- 2 | 7.00 | 353.38
+-- 2 | 7.00 | 353.38
+-- 1 | 20.00 | 351.99
+-- 1 | 20.00 | 351.99
+-- 1 | 5.00 | 351.49
+-- 1 | 20.00 | 343.20
+-- 1 | 20.00 | 343.20
+-- 1 | 10.00 | 341.99
+-- 2 | 10.00 | 341.98
+-- 2 | 10.00 | 341.98
+-- 2 | 20.00 | 335.98
+-- 2 | 20.00 | 335.98
+-- 2 | 20.00 | 335.98
+-- 2 | 20.00 | 335.98
+-- 2 | 20.00 | 335.98
+-- 2 | 20.00 | 335.98
+-- 2 | 20.00 | 335.98
+-- 2 | 20.00 | 335.98
+-- 2 | 20.00 | 335.98
+-- 1 | 20.00 | 333.59
+-- 1 | 20.00 | 333.59
+-- 1 | 10.00 | 332.99
+-- 1 | 5.00 | 332.49
+-- 1 | 5.00 | 332.49
+-- 1 | 5.00 | 332.49
+-- 1 | 5.00 | 332.49
+-- 1 | 5.00 | 332.49
+-- 1 | 5.00 | 329.64
+-- 1 | 5.00 | 329.64
+-- 1 | 7.00 | 325.49
+-- 1 | 7.00 | 325.49
+-- 1 | 7.00 | 325.49
+-- 1 | 7.00 | 325.49
+-- 1 | 5.00 | 322.99
+-- 1 | 5.00 | 322.99
+-- 1 | 5.00 | 322.99
+-- 1 | 7.00 | 322.70
+-- 1 | 20.00 | 322.39
+-- 1 | 20.00 | 322.39
+-- 1 | 20.00 | 322.39
+-- 1 | 7.00 | 316.19
+-- 1 | 7.00 | 316.19
+-- 1 | 10.00 | 314.99
+-- 1 | 10.00 | 314.99
+-- 1 | 10.00 | 314.99
+-- 1 | 10.00 | 314.99
+-- 1 | 10.00 | 314.99
+-- 1 | 5.00 | 313.49
+-- 1 | 5.00 | 313.49
+-- 1 | 10.00 | 312.29
+-- 1 | 10.00 | 305.99
+-- 1 | 10.00 | 305.99
+-- 1 | 20.00 | 303.99
+-- 1 | 5.00 | 303.99
+-- 2 | 20.00 | 303.98
+-- 2 | 20.00 | 303.98
+-- 2 | 20.00 | 303.98
+-- 2 | 20.00 | 303.98
+-- 2 | 5.00 | 303.98
+-- 2 | 5.00 | 303.98
+-- 1 | 7.00 | 297.59
+-- 1 | 7.00 | 297.59
+-- 1 | 7.00 | 297.59
+-- 1 | 10.00 | 296.99
+-- 1 | 20.00 | 295.99
+-- 1 | 20.00 | 295.99
+-- 1 | 10.00 | 287.99
+-- 1 | 5.00 | 284.99
+-- 1 | 5.00 | 284.99
+-- 1 | 5.00 | 284.99
+-- 1 | 5.00 | 284.99
+-- 1 | 5.00 | 284.99
+-- 1 | 5.00 | 284.99
+-- 2 | 5.00 | 284.98
+-- 2 | 5.00 | 284.98
+-- 2 | 5.00 | 284.98
+-- 2 | 5.00 | 284.98
+-- 1 | 20.00 | 279.99
+-- 1 | 20.00 | 279.99
+-- 1 | 20.00 | 279.99
+-- 1 | 20.00 | 279.99
+-- 1 | 20.00 | 279.99
+-- 1 | 7.00 | 278.99
+-- 1 | 7.00 | 278.99
+-- 1 | 7.00 | 278.99
+-- 1 | 7.00 | 278.99
+-- 1 | 7.00 | 278.99
+-- 1 | 7.00 | 278.99
+-- 1 | 7.00 | 278.99
+-- 1 | 7.00 | 278.99
+-- 1 | 7.00 | 278.99
+-- 1 | 7.00 | 278.99
+-- 1 | 7.00 | 278.99
+-- 1 | 7.00 | 278.99
+-- 1 | 7.00 | 278.99
+-- 1 | 20.00 | 277.59
+-- 1 | 5.00 | 275.49
+-- 1 | 20.00 | 271.99
+-- 1 | 10.00 | 269.99
+-- 1 | 10.00 | 269.99
+-- 1 | 10.00 | 269.99
+-- 1 | 10.00 | 269.99
+-- 1 | 10.00 | 269.99
+-- 1 | 10.00 | 269.99
+-- 1 | 10.00 | 269.99
+-- 1 | 10.00 | 269.99
+-- 1 | 10.00 | 269.99
+-- 2 | 10.00 | 269.98
+-- 2 | 10.00 | 269.98
+-- 1 | 7.00 | 269.69
+-- 1 | 5.00 | 265.99
+-- 1 | 20.00 | 263.99
+-- 1 | 10.00 | 260.99
+-- 1 | 7.00 | 260.39
+-- 1 | 5.00 | 256.49
+-- 1 | 5.00 | 256.49
+-- 1 | 5.00 | 256.49
+-- 1 | 5.00 | 256.49
+-- 1 | 5.00 | 256.49
+-- 1 | 5.00 | 256.49
+-- 1 | 5.00 | 256.49
+-- 1 | 5.00 | 256.49
+-- 1 | 5.00 | 256.49
+-- 1 | 5.00 | 256.49
+-- 1 | 5.00 | 256.49
+-- 1 | 5.00 | 256.49
+-- 1 | 5.00 | 256.49
+-- 1 | 5.00 | 256.49
+-- 1 | 5.00 | 256.49
+-- 1 | 5.00 | 256.49
+-- 1 | 5.00 | 256.49
+-- 1 | 5.00 | 256.49
+-- 1 | 5.00 | 256.49
+-- 1 | 5.00 | 256.49
+-- 1 | 5.00 | 256.49
+-- 1 | 5.00 | 256.49
+-- 1 | 5.00 | 256.49
+-- 1 | 5.00 | 256.49
+-- 1 | 5.00 | 256.49
+-- 1 | 5.00 | 256.49
+-- 1 | 5.00 | 256.49
+-- 1 | 10.00 | 251.99
+-- 1 | 7.00 | 251.09
+-- 1 | 7.00 | 251.09
+-- 1 | 7.00 | 251.09
+-- 1 | 7.00 | 251.09
+-- 1 | 7.00 | 251.09
+-- 1 | 7.00 | 251.09
+-- 1 | 7.00 | 251.09
+-- 1 | 7.00 | 251.09
+-- 1 | 7.00 | 251.09
+-- 1 | 7.00 | 251.09
+-- 1 | 7.00 | 251.09
+-- 1 | 7.00 | 251.09
+-- 1 | 7.00 | 251.09
+-- 1 | 7.00 | 251.09
+-- 1 | 7.00 | 251.09
+-- 1 | 7.00 | 251.09
+-- 1 | 7.00 | 251.09
+-- 1 | 7.00 | 251.09
+-- 1 | 7.00 | 251.09
+-- 1 | 7.00 | 251.09
+-- 1 | 7.00 | 251.09
+-- 1 | 7.00 | 251.09
+-- 1 | 7.00 | 251.09
+-- 1 | 7.00 | 251.09
+-- 1 | 10.00 | 242.99
+-- 1 | 10.00 | 242.99
+-- 1 | 10.00 | 242.99
+-- 1 | 10.00 | 242.99
+-- 1 | 10.00 | 242.99
+-- 1 | 10.00 | 242.99
+-- 1 | 10.00 | 242.99
+-- 1 | 10.00 | 242.99
+-- 1 | 10.00 | 242.99
+-- 1 | 10.00 | 242.99
+-- 1 | 10.00 | 242.99
+-- 1 | 10.00 | 242.99
+-- 1 | 10.00 | 242.99
+-- 1 | 10.00 | 242.99
+-- 1 | 10.00 | 242.99
+-- 1 | 10.00 | 242.99
+-- 1 | 10.00 | 242.99
+-- 1 | 10.00 | 242.99
+-- 1 | 10.00 | 242.99
+-- 1 | 10.00 | 242.99
+-- 1 | 10.00 | 242.99
+-- 1 | 10.00 | 242.99
+-- 1 | 10.00 | 242.99
+-- 1 | 10.00 | 242.99
+-- 1 | 10.00 | 242.99
+-- 1 | 10.00 | 242.99
+-- 1 | 10.00 | 242.99
+-- 1 | 10.00 | 242.99
+-- 1 | 10.00 | 242.99
+-- 1 | 10.00 | 242.99
+-- 1 | 10.00 | 242.99
+-- 1 | 10.00 | 242.99
+-- 1 | 10.00 | 242.99
+-- 1 | 20.00 | 239.99
+-- 1 | 20.00 | 239.99
+-- 1 | 20.00 | 239.99
+-- 1 | 20.00 | 239.99
+-- 1 | 20.00 | 239.99
+-- 1 | 20.00 | 239.99
+-- 1 | 20.00 | 239.99
+-- 1 | 20.00 | 239.99
+-- 1 | 20.00 | 239.99
+-- 1 | 20.00 | 239.99
+-- 1 | 20.00 | 239.99
+-- 2 | 20.00 | 239.98
+-- 2 | 20.00 | 239.98
+-- 2 | 20.00 | 239.98
+-- 1 | 5.00 | 237.49
+-- 1 | 5.00 | 237.49
+-- 1 | 5.00 | 237.49
+-- 1 | 20.00 | 231.99
+-- 1 | 10.00 | 225.89
+-- 1 | 10.00 | 225.89
+-- 1 | 10.00 | 225.89
+-- 1 | 10.00 | 225.89
+-- 1 | 10.00 | 224.99
+-- 1 | 10.00 | 224.99
+-- 1 | 10.00 | 224.99
+-- 1 | 20.00 | 215.99
+-- 1 | 20.00 | 215.99
+-- 1 | 20.00 | 215.99
+-- 1 | 20.00 | 215.99
+-- 1 | 20.00 | 215.99
+-- 1 | 20.00 | 215.99
+-- 1 | 20.00 | 215.99
+-- 1 | 20.00 | 215.99
+-- 1 | 20.00 | 215.99
+-- 1 | 20.00 | 215.99
+-- 1 | 20.00 | 215.99
+-- 1 | 20.00 | 215.99
+-- 1 | 20.00 | 215.99
+-- 1 | 20.00 | 215.99
+-- 1 | 20.00 | 215.99
+-- 1 | 20.00 | 215.99
+-- 1 | 20.00 | 215.99
+-- 1 | 20.00 | 215.99
+-- 1 | 20.00 | 215.99
+-- 1 | 20.00 | 215.99
+-- 1 | 20.00 | 215.99
+-- 1 | 10.00 | 206.99
+-- 2 | 7.00 | 204.58
+-- 2 | 7.00 | 204.58
+-- 1 | 20.00 | 200.79
+-- 1 | 20.00 | 199.99
+-- 1 | 5.00 | 199.49
+-- 1 | 5.00 | 199.49
+-- 1 | 5.00 | 199.49
+-- 2 | 10.00 | 197.98
+-- 1 | 7.00 | 195.29
+-- 1 | 7.00 | 195.29
+-- 1 | 7.00 | 195.29
+-- 1 | 7.00 | 195.29
+-- 1 | 7.00 | 195.29
+-- 1 | 7.00 | 195.29
+-- 1 | 10.00 | 188.99
+-- 1 | 10.00 | 188.99
+-- 1 | 10.00 | 188.99
+-- 1 | 10.00 | 188.99
+-- 1 | 10.00 | 188.99
+-- 1 | 10.00 | 188.99
+-- 1 | 10.00 | 188.99
+-- 1 | 5.00 | 180.49
+-- 1 | 5.00 | 180.49
+-- 1 | 5.00 | 180.49
+-- 1 | 5.00 | 180.49
+-- 1 | 7.00 | 176.69
+-- 1 | 7.00 | 176.69
+-- 1 | 7.00 | 176.69
+-- 2 | 20.00 | 175.98
+-- 1 | 10.00 | 170.99
+-- 1 | 10.00 | 170.99
+-- 1 | 10.00 | 170.99
+-- 1 | 20.00 | 167.99
+-- 1 | 20.00 | 167.99
+-- 1 | 20.00 | 167.99
+-- 1 | 20.00 | 167.99
+-- 1 | 20.00 | 167.99
+-- 1 | 20.00 | 167.99
+-- 2 | 10.00 | 161.98
+-- 1 | 20.00 | 151.99
+-- 1 | 20.00 | 151.99
+-- 1 | 20.00 | 151.99
+-- 1 | 20.00 | 151.99
+-- 1 | 7.00 | 139.49
+-- 1 | 10.00 | 134.99
+-- 1 | 10.00 | 134.99
+-- 1 | 10.00 | 134.99
+-- 1 | 20.00 | 127.99
+-- 1 | 20.00 | 119.99
+-- 1 | 20.00 | 119.99
+-- 1 | 5.00 | 104.49
+-- 1 | 5.00 | 104.49
+-- 1 | 10.00 | 98.99
+-- 1 | 20.00 | 71.99
+-- 1 | 20.00 | 71.99
+
+-- INNER JOIN with two tables
+
+-- Show each product with its brand.
+-- Exercise 05. Join products to brands. Show each bike's name, brand, and list price.
+-- Return: Bike, Brand, List price.
+SELECT p.product_name AS Bike, b.brand_name AS Brand, p.list_price AS "List price"
+FROM products AS p
+INNER JOIN brands AS b ON b.brand_id = p.brand_id
+ORDER BY b.brand_name, p.product_name;
+-- Expected result with the demo data (322 rows)
+-- Bike | Brand | List price
+-- Electra Amsterdam Fashion 3i Ladies' - 2017/2018 | Electra | 899.99
+-- Electra Amsterdam Fashion 7i Ladies' - 2017 | Electra | 1099.99
+-- Electra Amsterdam Original 3i - 2015/2017 | Electra | 659.99
+-- Electra Amsterdam Original 3i Ladies' - 2017 | Electra | 659.99
+-- Electra Amsterdam Royal 8i - 2017/2018 | Electra | 1259.90
+-- Electra Amsterdam Royal 8i Ladies - 2018 | Electra | 1199.99
+-- Electra Cruiser 1 (24-Inch) - 2016 | Electra | 269.99
+-- Electra Cruiser 1 (24-Inch) - 2016 | Electra | 269.99
+-- Electra Cruiser 1 - 2016/2017/2018 | Electra | 269.99
+-- Electra Cruiser 1 Ladies' - 2018 | Electra | 269.99
+-- Electra Cruiser 1 Tall - 2016/2018 | Electra | 269.99
+-- Electra Cruiser 7D (24-Inch) Ladies' - 2016/2018 | Electra | 319.99
+-- Electra Cruiser 7D (24-Inch) Ladies' - 2016/2018 | Electra | 319.99
+-- Electra Cruiser 7D - 2016/2017/2018 | Electra | 319.99
+-- Electra Cruiser 7D Ladies' - 2016/2018 | Electra | 319.99
+-- Electra Cruiser 7D Tall - 2016/2018 | Electra | 319.99
+-- Electra Cruiser Lux 1 - 2016/2018 | Electra | 429.99
+-- Electra Cruiser Lux 1 - 2017 | Electra | 439.99
+-- Electra Cruiser Lux 1 Ladies' - 2018 | Electra | 429.99
+-- Electra Cruiser Lux 3i - 2018 | Electra | 529.99
+-- Electra Cruiser Lux 3i Ladies' - 2018 | Electra | 529.99
+-- Electra Cruiser Lux 7D - 2018 | Electra | 479.99
+-- Electra Cruiser Lux 7D Ladies' - 2018 | Electra | 479.99
+-- Electra Cruiser Lux Fat Tire 1 Ladies - 2017 | Electra | 599.99
+-- Electra Cruiser Lux Fat Tire 7D - 2018 | Electra | 639.99
+-- Electra Cyclosaurus 1 (16-inch) - Boy's - 2018 | Electra | 279.99
+-- Electra Daydreamer 3i Ladies' - 2018 | Electra | 899.99
+-- Electra Delivery 3i - 2016/2017/2018 | Electra | 959.99
+-- Electra Girl's Hawaii 1 (16-inch) - 2015/2016 | Electra | 269.99
+-- Electra Girl's Hawaii 1 (16-inch) - 2015/2016 | Electra | 269.99
+-- Electra Girl's Hawaii 1 (20-inch) - 2015/2016 | Electra | 299.99
+-- Electra Girl's Hawaii 1 16" - 2017 | Electra | 299.99
+-- Electra Girl's Hawaii 1 16" - 2017 | Electra | 299.99
+-- Electra Glam Punk 3i Ladies' - 2017 | Electra | 799.99
+-- Electra Heartchya 1 (20-inch) - Girl's - 2018 | Electra | 319.99
+-- Electra Koa 3i Ladies' - 2018 | Electra | 899.99
+-- Electra Loft Go! 8i - 2018 | Electra | 2799.99
+-- Electra Morningstar 3i Ladies' - 2018 | Electra | 749.99
+-- Electra Moto 1 - 2016 | Electra | 529.99
+-- Electra Moto 3i (20-inch) - Boy's - 2017 | Electra | 349.99
+-- Electra Moto 3i - 2018 | Electra | 639.99
+-- Electra Queen of Hearts 3i - 2018 | Electra | 749.99
+-- Electra Relic 3i - 2018 | Electra | 849.99
+-- Electra Savannah 1 (20-inch) - Girl's - 2018 | Electra | 319.99
+-- Electra Savannah 3i (20-inch) - Girl's - 2017 | Electra | 349.99
+-- Electra Soft Serve 1 (16-inch) - Girl's - 2018 | Electra | 279.99
+-- Electra Starship 1 16" - 2018 | Electra | 279.99
+-- Electra Straight 8 1 (16-inch) - Boy's - 2018 | Electra | 279.99
+-- Electra Straight 8 1 (20-inch) - Boy's - 2018 | Electra | 389.99
+-- Electra Straight 8 3i (20-inch) - Boy's - 2017 | Electra | 489.99
+-- Electra Straight 8 3i - 2018 | Electra | 909.99
+-- Electra Sugar Skulls 1 (20-inch) - Girl's - 2017 | Electra | 299.99
+-- Electra Super Moto 8i - 2018 | Electra | 899.99
+-- Electra Superbolt 1 20" - 2018 | Electra | 319.99
+-- Electra Superbolt 3i 20" - 2018 | Electra | 369.99
+-- Electra Sweet Ride 1 (20-inch) - Girl's - 2018 | Electra | 319.99
+-- Electra Sweet Ride 3i (20-inch) - Girls' - 2018 | Electra | 369.99
+-- Electra Tiger Shark 1 (20-inch) - Boys' - 2018 | Electra | 319.99
+-- Electra Tiger Shark 3i (20-inch) - Boys' - 2018 | Electra | 369.99
+-- Electra Tiger Shark 3i - 2018 | Electra | 899.99
+-- Electra Townie 3i EQ (20-inch) - Boys' - 2017 | Electra | 489.99
+-- Electra Townie 7D (20-inch) - Boys' - 2017 | Electra | 339.99
+-- Electra Townie Balloon 3i EQ - 2017/2018 | Electra | 749.99
+-- Electra Townie Balloon 3i EQ - 2017/2018 | Electra | 749.99
+-- Electra Townie Balloon 3i EQ Ladies' - 2018 | Electra | 799.99
+-- Electra Townie Balloon 3i EQ Ladies' - 2018 | Electra | 799.99
+-- Electra Townie Balloon 7i EQ - 2018 | Electra | 899.99
+-- Electra Townie Balloon 7i EQ - 2018 | Electra | 899.99
+-- Electra Townie Balloon 7i EQ Ladies' - 2017/2018 | Electra | 899.99
+-- Electra Townie Balloon 7i EQ Ladies' - 2017/2018 | Electra | 899.99
+-- Electra Townie Balloon 8D EQ - 2016/2017/2018 | Electra | 749.99
+-- Electra Townie Balloon 8D EQ - 2016/2017/2018 | Electra | 749.99
+-- Electra Townie Balloon 8D EQ Ladies' - 2016/2017/2018 | Electra | 749.99
+-- Electra Townie Balloon 8D EQ Ladies' - 2016/2017/2018 | Electra | 749.99
+-- Electra Townie Commute 27D - 2018 | Electra | 899.99
+-- Electra Townie Commute 27D - 2018 | Electra | 899.99
+-- Electra Townie Commute 27D Ladies - 2018 | Electra | 899.99
+-- Electra Townie Commute 27D Ladies - 2018 | Electra | 899.99
+-- Electra Townie Commute 8D - 2018 | Electra | 749.99
+-- Electra Townie Commute 8D - 2018 | Electra | 749.99
+-- Electra Townie Commute 8D Ladies' - 2018 | Electra | 699.99
+-- Electra Townie Commute 8D Ladies' - 2018 | Electra | 699.99
+-- Electra Townie Commute Go! - 2018 | Electra | 2999.99
+-- Electra Townie Commute Go! - 2018 | Electra | 2999.99
+-- Electra Townie Commute Go! Ladies' - 2018 | Electra | 2999.99
+-- Electra Townie Commute Go! Ladies' - 2018 | Electra | 2999.99
+-- Electra Townie Go! 8i - 2017/2018 | Electra | 2599.99
+-- Electra Townie Go! 8i - 2017/2018 | Electra | 2599.99
+-- Electra Townie Go! 8i - 2017/2018 | Electra | 2599.99
+-- Electra Townie Go! 8i Ladies' - 2018 | Electra | 2599.99
+-- Electra Townie Go! 8i Ladies' - 2018 | Electra | 2599.99
+-- Electra Townie Original 1 - 2018 | Electra | 449.99
+-- Electra Townie Original 1 Ladies' - 2018 | Electra | 449.99
+-- Electra Townie Original 21D - 2016 | Electra | 549.99
+-- Electra Townie Original 21D - 2016 | Electra | 549.99
+-- Electra Townie Original 21D - 2018 | Electra | 559.99
+-- Electra Townie Original 21D - 2018 | Electra | 559.99
+-- Electra Townie Original 21D EQ - 2017/2018 | Electra | 679.99
+-- Electra Townie Original 21D EQ - 2017/2018 | Electra | 679.99
+-- Electra Townie Original 21D EQ Ladies' - 2018 | Electra | 679.99
+-- Electra Townie Original 21D EQ Ladies' - 2018 | Electra | 679.99
+-- Electra Townie Original 21D Ladies' - 2018 | Electra | 559.99
+-- Electra Townie Original 21D Ladies' - 2018 | Electra | 559.99
+-- Electra Townie Original 3i EQ - 2017/2018 | Electra | 659.99
+-- Electra Townie Original 3i EQ Ladies' - 2018 | Electra | 639.99
+-- Electra Townie Original 7D - 2015/2016 | Electra | 499.99
+-- Electra Townie Original 7D - 2017 | Electra | 489.99
+-- Electra Townie Original 7D - 2017 | Electra | 489.99
+-- Electra Townie Original 7D EQ - 2016 | Electra | 599.99
+-- Electra Townie Original 7D EQ - 2016 | Electra | 599.99
+-- Electra Townie Original 7D EQ - 2018 | Electra | 599.99
+-- Electra Townie Original 7D EQ - Women's - 2016 | Electra | 599.99
+-- Electra Townie Original 7D EQ Ladies' - 2017/2018 | Electra | 599.99
+-- Electra Treasure 1 20" - 2018 | Electra | 319.99
+-- Electra Treasure 3i 20" - 2018 | Electra | 369.99
+-- Electra Under-The-Sea 1 16" - 2018 | Electra | 279.99
+-- Electra Water Lily 1 (16-inch) - Girl's - 2018 | Electra | 279.99
+-- Electra White Water 3i - 2018 | Electra | 749.99
+-- Haro Downtown 16 - 2017 | Haro | 329.99
+-- Haro Flightline One ST - 2017 | Haro | 379.99
+-- Haro Flightline Two 26 Plus - 2017 | Haro | 549.99
+-- Haro SR 1.1 - 2017 | Haro | 539.99
+-- Haro SR 1.2 - 2017 | Haro | 869.99
+-- Haro SR 1.3 - 2017 | Haro | 1409.99
+-- Haro Shift R3 - 2017 | Haro | 1469.99
+-- Haro Shredder 20 - 2017 | Haro | 209.99
+-- Haro Shredder 20 Girls - 2017 | Haro | 209.99
+-- Haro Shredder Pro 20 - 2017 | Haro | 249.99
+-- Heller Bloodhound Trail - 2018 | Heller | 2599.00
+-- Heller Shagamaw Frame - 2016 | Heller | 1320.99
+-- Heller Shagamaw GX1 - 2018 | Heller | 2599.00
+-- Pure Cycles Vine 8-Speed - 2016 | Pure Cycles | 429.00
+-- Pure Cycles Western 3-Speed - Women's - 2015/2016 | Pure Cycles | 449.00
+-- Pure Cycles William 3-Speed - 2016 | Pure Cycles | 449.00
+-- Ritchey Timberwolf Frameset - 2016 | Ritchey | 749.99
+-- Strider Classic 12 Balance Bike - 2018 | Strider | 89.99
+-- Strider Sport 16 - 2018 | Strider | 249.99
+-- Strider Strider 20 Sport - 2018 | Strider | 289.99
+-- Sun Bicycles Atlas X-Type - 2017 | Sun Bicycles | 416.99
+-- Sun Bicycles Biscayne Tandem 7 - 2017 | Sun Bicycles | 619.99
+-- Sun Bicycles Biscayne Tandem CB - 2017 | Sun Bicycles | 647.99
+-- Sun Bicycles Boardwalk (24-inch Wheels) - 2017 | Sun Bicycles | 402.99
+-- Sun Bicycles Brickell Tandem 7 - 2017 | Sun Bicycles | 749.99
+-- Sun Bicycles Brickell Tandem CB - 2017 | Sun Bicycles | 761.99
+-- Sun Bicycles Cruz 3 - 2017 | Sun Bicycles | 449.99
+-- Sun Bicycles Cruz 3 - 2017 | Sun Bicycles | 449.99
+-- Sun Bicycles Cruz 3 - Women's - 2017 | Sun Bicycles | 449.99
+-- Sun Bicycles Cruz 7 - 2017 | Sun Bicycles | 416.99
+-- Sun Bicycles Cruz 7 - 2017 | Sun Bicycles | 416.99
+-- Sun Bicycles Cruz 7 - Women's - 2017 | Sun Bicycles | 416.99
+-- Sun Bicycles Drifter 7 - 2017 | Sun Bicycles | 470.99
+-- Sun Bicycles Drifter 7 - Women's - 2017 | Sun Bicycles | 470.99
+-- Sun Bicycles ElectroLite - 2017 | Sun Bicycles | 1559.99
+-- Sun Bicycles Lil Bolt Type-R - 2017 | Sun Bicycles | 346.99
+-- Sun Bicycles Lil Kitt'n - 2017 | Sun Bicycles | 109.99
+-- Sun Bicycles Revolutions 24 - 2017 | Sun Bicycles | 250.99
+-- Sun Bicycles Revolutions 24 - Girl's - 2017 | Sun Bicycles | 250.99
+-- Sun Bicycles Spider 3i - 2017 | Sun Bicycles | 832.99
+-- Sun Bicycles Streamway - 2017 | Sun Bicycles | 481.99
+-- Sun Bicycles Streamway 3 - 2017 | Sun Bicycles | 551.99
+-- Sun Bicycles Streamway 7 - 2017 | Sun Bicycles | 533.99
+-- Surly Big Dummy Frameset - 2017 | Surly | 999.99
+-- Surly Big Fat Dummy Frameset - 2018 | Surly | 469.99
+-- Surly ECR - 2018 | Surly | 1899.00
+-- Surly ECR 27.5 - 2018 | Surly | 1899.00
+-- Surly ECR Frameset - 2018 | Surly | 749.99
+-- Surly Ice Cream Truck Frameset - 2016 | Surly | 469.99
+-- Surly Ice Cream Truck Frameset - 2017 | Surly | 999.99
+-- Surly Karate Monkey 27.5+ Frameset - 2017 | Surly | 2499.99
+-- Surly Krampus - 2018 | Surly | 1499.00
+-- Surly Krampus Frameset - 2018 | Surly | 2499.99
+-- Surly Ogre Frameset - 2017 | Surly | 749.99
+-- Surly Pack Rat - 2018 | Surly | 1349.00
+-- Surly Pack Rat Frameset - 2018 | Surly | 469.99
+-- Surly Steamroller - 2017 | Surly | 875.99
+-- Surly Straggler - 2016 | Surly | 1549.00
+-- Surly Straggler - 2018 | Surly | 1549.00
+-- Surly Straggler - 2018 | Surly | 1549.00
+-- Surly Straggler 650b - 2016 | Surly | 1680.99
+-- Surly Straggler 650b - 2018 | Surly | 1549.00
+-- Surly Straggler 650b - 2018 | Surly | 1549.00
+-- Surly Troll Frameset - 2017 | Surly | 832.99
+-- Surly Troll Frameset - 2018 | Surly | 2499.99
+-- Surly Wednesday - 2017 | Surly | 1632.99
+-- Surly Wednesday Frameset - 2016 | Surly | 999.99
+-- Surly Wednesday Frameset - 2017 | Surly | 469.99
+-- Trek 1120 - 2018 | Trek | 2499.99
+-- Trek 820 - 2016 | Trek | 379.99
+-- Trek 820 - 2018 | Trek | 379.99
+-- Trek Boone 5 Disc - 2018 | Trek | 3299.99
+-- Trek Boone 7 - 2017 | Trek | 3499.99
+-- Trek Boone 7 Disc - 2018 | Trek | 3999.99
+-- Trek Boone Race Shop Limited - 2017 | Trek | 3499.99
+-- Trek Boy's Kickster - 2015/2017 | Trek | 149.99
+-- Trek Checkpoint ALR 4 Women's - 2019 | Trek | 1699.99
+-- Trek Checkpoint ALR 5 - 2019 | Trek | 1999.99
+-- Trek Checkpoint ALR 5 Women's - 2019 | Trek | 1999.99
+-- Trek Checkpoint ALR Frameset - 2019 | Trek | 3199.99
+-- Trek Checkpoint ALR Women's | Trek | 3199.99
+-- Trek Checkpoint SL 5 Women's - 2019 | Trek | 2799.99
+-- Trek Checkpoint SL 6 - 2019 | Trek | 3799.99
+-- Trek Conduit+ - 2016 | Trek | 2999.99
+-- Trek Conduit+ - 2018 | Trek | 2799.99
+-- Trek Crockett 5 Disc - 2018 | Trek | 1799.99
+-- Trek Crockett 7 Disc - 2018 | Trek | 2999.99
+-- Trek CrossRip 1 - 2018 | Trek | 959.99
+-- Trek CrossRip 2 - 2018 | Trek | 1299.99
+-- Trek CrossRip+ - 2018 | Trek | 4499.99
+-- Trek Domane AL 2 - 2018 | Trek | 749.99
+-- Trek Domane AL 2 Women's - 2018 | Trek | 749.99
+-- Trek Domane AL 3 - 2018 | Trek | 919.99
+-- Trek Domane AL 3 Women's - 2018 | Trek | 919.99
+-- Trek Domane ALR 3 - 2018 | Trek | 1099.99
+-- Trek Domane ALR 4 Disc - 2018 | Trek | 1549.99
+-- Trek Domane ALR 4 Disc Women's - 2018 | Trek | 1549.99
+-- Trek Domane ALR 5 Disc - 2018 | Trek | 1799.99
+-- Trek Domane ALR 5 Gravel - 2018 | Trek | 1799.99
+-- Trek Domane ALR Disc Frameset - 2018 | Trek | 3199.99
+-- Trek Domane ALR Frameset - 2018 | Trek | 3199.99
+-- Trek Domane S 5 Disc - 2017 | Trek | 2599.99
+-- Trek Domane S 6 - 2017 | Trek | 2699.99
+-- Trek Domane SL 5 - 2018 | Trek | 2199.99
+-- Trek Domane SL 5 Disc - 2018 | Trek | 2499.99
+-- Trek Domane SL 5 Disc Women's - 2018 | Trek | 2499.99
+-- Trek Domane SL 5 Women's - 2018 | Trek | 2199.99
+-- Trek Domane SL 6 - 2017 | Trek | 3499.99
+-- Trek Domane SL 6 - 2018 | Trek | 3199.99
+-- Trek Domane SL 6 Disc - 2018 | Trek | 3499.99
+-- Trek Domane SL 7 Women's - 2018 | Trek | 4999.99
+-- Trek Domane SL 8 Disc - 2018 | Trek | 5499.99
+-- Trek Domane SL Disc Frameset - 2017 | Trek | 3199.99
+-- Trek Domane SL Frameset - 2018 | Trek | 6499.99
+-- Trek Domane SL Frameset Women's - 2018 | Trek | 6499.99
+-- Trek Domane SLR 6 - 2018 | Trek | 4999.99
+-- Trek Domane SLR 6 Disc - 2017 | Trek | 5499.99
+-- Trek Domane SLR 6 Disc - 2018 | Trek | 5499.99
+-- Trek Domane SLR 6 Disc Women's - 2018 | Trek | 5499.99
+-- Trek Domane SLR 8 Disc - 2018 | Trek | 7499.99
+-- Trek Domane SLR 9 Disc - 2018 | Trek | 11999.99
+-- Trek Domane SLR Disc Frameset - 2018 | Trek | 3199.99
+-- Trek Domane SLR Frameset - 2018 | Trek | 3199.99
+-- Trek Dual Sport+ - 2018 | Trek | 2799.99
+-- Trek Emonda ALR 6 - 2018 | Trek | 2299.99
+-- Trek Emonda S 4 - 2017 | Trek | 1499.99
+-- Trek Emonda S 5 - 2017 | Trek | 1999.99
+-- Trek Emonda SL 6 Disc - 2018 | Trek | 2999.99
+-- Trek Emonda SL 7 - 2018 | Trek | 4499.99
+-- Trek Emonda SLR 6 - 2018 | Trek | 4499.99
+-- Trek Emonda SLR 8 - 2018 | Trek | 6499.99
+-- Trek Farley Alloy Frameset - 2017 | Trek | 469.99
+-- Trek Farley Carbon Frameset - 2018 | Trek | 999.99
+-- Trek Fuel EX 5 27.5 Plus - 2017 | Trek | 2299.99
+-- Trek Fuel EX 5 Plus - 2018 | Trek | 2249.99
+-- Trek Fuel EX 7 29 - 2018 | Trek | 2499.99
+-- Trek Fuel EX 8 29 - 2016 | Trek | 2899.99
+-- Trek Fuel EX 8 29 - 2018 | Trek | 3199.99
+-- Trek Fuel EX 8 29 XT - 2018 | Trek | 3199.99
+-- Trek Fuel EX 9.8 27.5 Plus - 2017 | Trek | 5299.99
+-- Trek Fuel EX 9.8 29 - 2017 | Trek | 4999.99
+-- Trek Girl's Kickster - 2017 | Trek | 149.99
+-- Trek Kickster - 2018 | Trek | 159.99
+-- Trek Kids' Dual Sport - 2018 | Trek | 469.99
+-- Trek Kids' Neko - 2018 | Trek | 469.99
+-- Trek Lift+ - 2018 | Trek | 2799.99
+-- Trek Lift+ Lowstep - 2018 | Trek | 2799.99
+-- Trek MT 201 - 2018 | Trek | 249.99
+-- Trek Madone 9 Frameset - 2018 | Trek | 3199.99
+-- Trek Madone 9.2 - 2017 | Trek | 4999.99
+-- Trek Marlin 5 - 2018 | Trek | 489.99
+-- Trek Marlin 6 - 2018 | Trek | 579.99
+-- Trek Marlin 7 - 2017/2018 | Trek | 749.99
+-- Trek Neko+ - 2018 | Trek | 2799.99
+-- Trek Powerfly 5 - 2018 | Trek | 3499.99
+-- Trek Powerfly 5 FS - 2018 | Trek | 4499.99
+-- Trek Powerfly 5 Women's - 2018 | Trek | 3499.99
+-- Trek Powerfly 7 FS - 2018 | Trek | 4999.99
+-- Trek Powerfly 8 FS Plus - 2017 | Trek | 4999.99
+-- Trek Precaliber 12 Boy's - 2018 | Trek | 199.99
+-- Trek Precaliber 12 Boys - 2017 | Trek | 189.99
+-- Trek Precaliber 12 Girl's - 2018 | Trek | 199.99
+-- Trek Precaliber 12 Girls - 2017 | Trek | 189.99
+-- Trek Precaliber 16 Boy's - 2018 | Trek | 209.99
+-- Trek Precaliber 16 Boys - 2017 | Trek | 209.99
+-- Trek Precaliber 16 Girl's - 2018 | Trek | 209.99
+-- Trek Precaliber 16 Girls - 2017 | Trek | 209.99
+-- Trek Precaliber 20 6-speed Boy's - 2018 | Trek | 289.99
+-- Trek Precaliber 20 6-speed Girl's - 2018 | Trek | 289.99
+-- Trek Precaliber 20 Boy's - 2018 | Trek | 229.99
+-- Trek Precaliber 20 Girl's - 2018 | Trek | 229.99
+-- Trek Precaliber 24 (21-Speed) - Girls - 2017 | Trek | 349.99
+-- Trek Precaliber 24 (7-Speed) - Boys - 2018 | Trek | 319.99
+-- Trek Precaliber 24 21-speed Boy's - 2018 | Trek | 369.99
+-- Trek Precaliber 24 21-speed Girl's - 2018 | Trek | 369.99
+-- Trek Precaliber 24 7-speed Girl's - 2018 | Trek | 319.99
+-- Trek Procal AL Frameset - 2018 | Trek | 1499.99
+-- Trek Procaliber 6 - 2018 | Trek | 1799.99
+-- Trek Procaliber Frameset - 2018 | Trek | 1499.99
+-- Trek Remedy 27.5 C Frameset - 2018 | Trek | 1499.99
+-- Trek Remedy 29 Carbon Frameset - 2016 | Trek | 1799.99
+-- Trek Remedy 7 27.5 - 2018 | Trek | 2999.99
+-- Trek Remedy 9.8 - 2017 | Trek | 5299.99
+-- Trek Remedy 9.8 27.5 - 2018 | Trek | 4999.99
+-- Trek Session DH 27.5 Carbon Frameset - 2017 | Trek | 469.99
+-- Trek Silque SLR 7 Women's - 2017 | Trek | 5999.99
+-- Trek Silque SLR 8 Women's - 2017 | Trek | 6499.99
+-- Trek Slash 8 27.5 - 2016 | Trek | 3999.99
+-- Trek Stache 5 - 2017 | Trek | 1499.99
+-- Trek Stache 5 - 2018 | Trek | 1599.99
+-- Trek Stache Carbon Frameset - 2018 | Trek | 919.99
+-- Trek Super Commuter+ 7 - 2018 | Trek | 3599.99
+-- Trek Super Commuter+ 8S - 2018 | Trek | 4999.99
+-- Trek Superfly 20 - 2018 | Trek | 399.99
+-- Trek Superfly 24 - 2017/2018 | Trek | 489.99
+-- Trek Ticket S Frame - 2018 | Trek | 1469.99
+-- Trek Verve+ - 2018 | Trek | 2299.99
+-- Trek Verve+ Lowstep - 2018 | Trek | 2299.99
+-- Trek X-Caliber 7 - 2018 | Trek | 919.99
+-- Trek X-Caliber 8 - 2017 | Trek | 999.99
+-- Trek X-Caliber 8 - 2018 | Trek | 999.99
+-- Trek X-Caliber Frameset - 2018 | Trek | 1499.99
+-- Trek XM700+ - 2018 | Trek | 3499.99
+-- Trek XM700+ Lowstep - 2018 | Trek | 3499.99
+
+-- Show orders with their customer names.
+-- Exercise 06. Join orders to customers. Show who placed each order and the order date, earliest
+-- first.
+-- Return: Customer, Order date.
+SELECT CONCAT(c.first_name, ' ', c.last_name) AS Customer, o.order_date AS "Order date"
+FROM orders AS o
+INNER JOIN customers AS c ON c.customer_id = o.customer_id
+ORDER BY o.order_date, c.last_name, c.first_name;
+-- Expected result with the demo data (809 rows)
+-- Customer | Order date
+-- Lena Mills | 2016-01-03
+-- Chantell Bridges | 2016-01-04
+-- Sharyn Hopkins | 2016-01-04
+-- Justina Jenkins | 2016-01-04
+-- Neil Mccall | 2016-01-05
+-- Holly Nieves | 2016-01-05
+-- Glady Wells | 2016-01-05
+-- Lore Sykes | 2016-01-08
+-- Junita Reese | 2016-01-12
+-- Mia Delgado | 2016-01-14
+-- Catrice Hicks | 2016-01-18
+-- Neida King | 2016-01-20
+-- Carina Lynch | 2016-01-20
+-- Hipolito Padilla | 2016-01-20
+-- Danielle Bond | 2016-01-21
+-- Sarai Mckee | 2016-01-22
+-- Ruth Horton | 2016-01-27
+-- Melita Dominguez | 2016-01-29
+-- Sharell Ross | 2016-01-30
+-- Jonell Rivas | 2016-01-31
+-- Garry Juarez | 2016-02-01
+-- Raymonde Garcia | 2016-02-03
+-- Jong Guthrie | 2016-02-04
+-- Patrina Tanner | 2016-02-04
+-- Travis Goodman | 2016-02-05
+-- Trinity Riddle | 2016-02-06
+-- Sheree Blanchard | 2016-02-07
+-- Louis Powell | 2016-02-08
+-- Trang Hardin | 2016-02-09
+-- Loyce Conway | 2016-02-10
+-- Lilliam Nolan | 2016-02-11
+-- Chanel May | 2016-02-16
+-- Hee Greer | 2016-02-17
+-- Andreas Herman | 2016-02-17
+-- Brigid Sharp | 2016-02-18
+-- Aimee Merritt | 2016-02-19
+-- Mazie Fernandez | 2016-02-20
+-- Tommie Cooley | 2016-02-21
+-- Angelina Lloyd | 2016-02-21
+-- Sheree Pena | 2016-02-21
+-- Antonetta Rocha | 2016-02-21
+-- Greta Page | 2016-02-23
+-- Ronald Parsons | 2016-02-25
+-- Claris Santiago | 2016-02-26
+-- Jutta Everett | 2016-02-27
+-- James Robles | 2016-02-27
+-- Addie Hahn | 2016-02-28
+-- Han Wade | 2016-02-29
+-- Zulema Clemons | 2016-03-01
+-- Rubin Decker | 2016-03-01
+-- Orval Hunter | 2016-03-03
+-- Calandra Stanton | 2016-03-06
+-- Tempie Jacobson | 2016-03-08
+-- Efren Oliver | 2016-03-10
+-- Hilary Savage | 2016-03-10
+-- Alishia Elliott | 2016-03-12
+-- Eldridge Greer | 2016-03-14
+-- Alec Peck | 2016-03-17
+-- Lissa Vargas | 2016-03-18
+-- Shantae Hammond | 2016-03-19
+-- Monika Berg | 2016-03-20
+-- Arie Hunter | 2016-03-21
+-- Emmett Casey | 2016-03-23
+-- Alysia Nicholson | 2016-03-23
+-- Crystle Gilliam | 2016-03-26
+-- Diana Guerra | 2016-03-28
+-- Hue May | 2016-03-28
+-- Olevia Noel | 2016-04-02
+-- Rutha Howell | 2016-04-04
+-- Dacia William | 2016-04-04
+-- Conrad Mueller | 2016-04-06
+-- Leland Mcdowell | 2016-04-07
+-- Marilyn Frank | 2016-04-08
+-- Daphine Willis | 2016-04-08
+-- Hubert Stone | 2016-04-09
+-- Carie Kidd | 2016-04-10
+-- Olimpia Mays | 2016-04-11
+-- Dacia William | 2016-04-11
+-- Dorothea Miranda | 2016-04-12
+-- Davis Long | 2016-04-13
+-- Kathyrn Bush | 2016-04-18
+-- Adelle Larsen | 2016-04-19
+-- Brianna Moss | 2016-04-19
+-- Kristen Alvarez | 2016-04-22
+-- Babara Ochoa | 2016-04-22
+-- Stan Saunders | 2016-04-23
+-- Elenore William | 2016-04-27
+-- Elmo Arnold | 2016-04-28
+-- Karren Lamb | 2016-04-28
+-- Luciana Mcgee | 2016-04-28
+-- Erlinda Nielsen | 2016-04-30
+-- Katheleen Marks | 2016-05-01
+-- Hermila Mckay | 2016-05-01
+-- Leigh Burke | 2016-05-04
+-- Alina Mcleod | 2016-05-04
+-- Marget Hodge | 2016-05-05
+-- Reyes Merritt | 2016-05-06
+-- Wilda Petersen | 2016-05-07
+-- Desmond Rose | 2016-05-07
+-- Ocie Slater | 2016-05-07
+-- Grisel Maynard | 2016-05-08
+-- Major Merrill | 2016-05-08
+-- Tonda Armstrong | 2016-05-10
+-- Octavia Donaldson | 2016-05-15
+-- Sarah Kirkland | 2016-05-17
+-- Jennie Middleton | 2016-05-17
+-- Justa Thompson | 2016-05-17
+-- Garland Weaver | 2016-05-17
+-- Doreatha Ford | 2016-05-19
+-- Bethany Herring | 2016-05-19
+-- Viva Dawson | 2016-05-21
+-- Londa Gould | 2016-05-22
+-- Andy O'neill | 2016-05-25
+-- Lekisha Pope | 2016-05-25
+-- Chantay Maynard | 2016-05-27
+-- Charlene Norris | 2016-05-27
+-- Lashawn Ortiz | 2016-05-27
+-- Angele Castro | 2016-05-28
+-- Lorrie Becker | 2016-06-01
+-- Ramiro Byerston | 2016-06-01
+-- Tony Hicks | 2016-06-03
+-- Edgar Horn | 2016-06-03
+-- Dalia Carson | 2016-06-05
+-- Marissa Summers | 2016-06-08
+-- Dante Grimes | 2016-06-09
+-- Adam Henderson | 2016-06-10
+-- Charolette Rice | 2016-06-10
+-- Queenie Vance | 2016-06-11
+-- Dwain Carlson | 2016-06-12
+-- Delana Scott | 2016-06-13
+-- Joaquin Hawkins | 2016-06-15
+-- Divina Reeves | 2016-06-16
+-- Kerrie Morton | 2016-06-17
+-- Lakenya Oliver | 2016-06-20
+-- Evelina Byrd | 2016-06-21
+-- Mary Singleton | 2016-06-21
+-- Weldon Michael | 2016-06-22
+-- Latasha Stanley | 2016-06-25
+-- Delbert Wilkins | 2016-06-25
+-- Gilbert Calhoun | 2016-06-27
+-- Margorie Wynn | 2016-06-29
+-- Shasta Combs | 2016-07-01
+-- Vicki Wiggins | 2016-07-01
+-- Onita Macdonald | 2016-07-04
+-- Rudolph Velez | 2016-07-04
+-- Ileana Holt | 2016-07-05
+-- Norine Huffman | 2016-07-07
+-- Darcel Harmon | 2016-07-09
+-- Gwendolyn Miller | 2016-07-09
+-- Marni Bolton | 2016-07-11
+-- Bernetta Marquez | 2016-07-11
+-- Skye Pope | 2016-07-12
+-- Barry Buckner | 2016-07-13
+-- Vernell Goff | 2016-07-14
+-- Trena Hudson | 2016-07-17
+-- Wallace Lane | 2016-07-17
+-- Beryl Bennett | 2016-07-19
+-- Joshua Berg | 2016-07-19
+-- Cindie Franklin | 2016-07-20
+-- Burma Summers | 2016-07-20
+-- Tiesha Daniel | 2016-07-21
+-- Rita Bailey | 2016-07-24
+-- Kiara Deleon | 2016-07-24
+-- Margene Eaton | 2016-07-24
+-- Mellisa Farley | 2016-07-24
+-- Ardelia Cooley | 2016-07-25
+-- Lavonda Stephenson | 2016-07-25
+-- Heide Reed | 2016-07-26
+-- Louise Flowers | 2016-07-28
+-- Cathey Lamb | 2016-07-31
+-- Aileen Marquez | 2016-07-31
+-- Laurence Christian | 2016-08-01
+-- Minnie Compton | 2016-08-01
+-- Jamaal Albert | 2016-08-03
+-- Timothy Byers | 2016-08-03
+-- Myrtle Gardner | 2016-08-04
+-- Garry Espinoza | 2016-08-05
+-- Julius Holt | 2016-08-07
+-- Damian Mills | 2016-08-13
+-- Homer Powers | 2016-08-14
+-- Oralia Farley | 2016-08-15
+-- Shona Mcmillan | 2016-08-15
+-- Bettie Glover | 2016-08-16
+-- Marshall Johnson | 2016-08-17
+-- Afton Juarez | 2016-08-17
+-- Sanora Webster | 2016-08-17
+-- Krissy Ochoa | 2016-08-18
+-- Kandace Ayers | 2016-08-19
+-- Allie Conley | 2016-08-19
+-- Shaunda Barnett | 2016-08-20
+-- Alane Munoz | 2016-08-20
+-- Toya Pratt | 2016-08-20
+-- Shemeka Lyons | 2016-08-21
+-- Elinore Aguilar | 2016-08-23
+-- Garret Clay | 2016-08-27
+-- Chere Alston | 2016-08-29
+-- Katharine Herrera | 2016-08-29
+-- Tarra Guerrero | 2016-08-30
+-- Lucas Estes | 2016-08-31
+-- Pandora Estes | 2016-08-31
+-- Deanne Parsons | 2016-08-31
+-- Kaila Walters | 2016-08-31
+-- Keri Bridges | 2016-09-01
+-- Dannette Guerrero | 2016-09-01
+-- Jerri Guthrie | 2016-09-01
+-- Britteny Schroeder | 2016-09-01
+-- Majorie Glover | 2016-09-02
+-- Eleni Gordon | 2016-09-02
+-- Phebe Soto | 2016-09-02
+-- Nubia Anderson | 2016-09-03
+-- Veronique Fulton | 2016-09-03
+-- Delmar Wise | 2016-09-03
+-- Garry Espinoza | 2016-09-04
+-- Petronila Norris | 2016-09-05
+-- Jenee Rasmussen | 2016-09-05
+-- Leif Short | 2016-09-06
+-- Tommie Melton | 2016-09-08
+-- Hans Princeton | 2016-09-10
+-- Parthenia Figueroa | 2016-09-12
+-- Keri Bridges | 2016-09-14
+-- Ricki Bullock | 2016-09-16
+-- Christiana Gross | 2016-09-18
+-- Jamaal Albert | 2016-09-19
+-- Lorrie Pollard | 2016-09-19
+-- Cinthia Poole | 2016-09-21
+-- Dottie Roberts | 2016-09-21
+-- Vanda Holmes | 2016-09-22
+-- Ingeborg Ellison | 2016-09-23
+-- Dane Mcdaniel | 2016-09-23
+-- Felica Munoz | 2016-09-26
+-- Delfina Gilliam | 2016-09-27
+-- Mark Benton | 2016-09-28
+-- Thad Castro | 2016-09-28
+-- Georgeann Waller | 2016-09-28
+-- Mirella Duffy | 2016-09-29
+-- Adriene Rollins | 2016-09-29
+-- Pearlie Cochran | 2016-09-30
+-- Latosha Dalton | 2016-09-30
+-- Shery Randolph | 2016-09-30
+-- Yvette Rogers | 2016-09-30
+-- Felicidad Golden | 2016-10-01
+-- Freddie Mathis | 2016-10-01
+-- Danny Kim | 2016-10-02
+-- Annis Sanchez | 2016-10-03
+-- Launa Hull | 2016-10-04
+-- Inocencia Key | 2016-10-06
+-- Joel Wynn | 2016-10-06
+-- Jenniffer Bullock | 2016-10-09
+-- Lynwood Jackson | 2016-10-09
+-- Ai Forbes | 2016-10-10
+-- Angelique Merrill | 2016-10-10
+-- Jonna Brown | 2016-10-11
+-- Wanita Douvenport | 2016-10-11
+-- Kasie Rodriquez | 2016-10-11
+-- Randee Pitts | 2016-10-13
+-- Kecia Olsen | 2016-10-14
+-- Annett Rush | 2016-10-15
+-- Danille Mcfarland | 2016-10-17
+-- Kristel Bullock | 2016-10-19
+-- Jacquline Duncan | 2016-10-19
+-- Kylee Dickson | 2016-10-21
+-- Shila White | 2016-10-21
+-- Fran Yang | 2016-10-22
+-- Jamaal Baker | 2016-10-24
+-- Willow Gardner | 2016-10-26
+-- America Swanson | 2016-10-26
+-- Laurel Schultz | 2016-10-28
+-- Vallie Dixon | 2016-10-29
+-- Dewayne Herring | 2016-10-29
+-- Shay Stephenson | 2016-10-29
+-- Romaine Salazar | 2016-10-31
+-- Alisia Albert | 2016-11-02
+-- Reena Higgins | 2016-11-02
+-- Jayme Zamora | 2016-11-04
+-- Cameron Carroll | 2016-11-06
+-- Aleta Shepard | 2016-11-09
+-- Jana Thomas | 2016-11-12
+-- Elinore Aguilar | 2016-11-13
+-- Katharina Bates | 2016-11-13
+-- Delma Bailey | 2016-11-18
+-- Marcelino Mcbride | 2016-11-20
+-- Vashti Rosario | 2016-11-20
+-- Edris Barrett | 2016-11-22
+-- Carter Booth | 2016-11-23
+-- Charleen Joyner | 2016-11-23
+-- Karla Kirk | 2016-11-24
+-- Charolette Rice | 2016-11-24
+-- Joesph Delacruz | 2016-11-27
+-- Wm Pope | 2016-11-30
+-- Tuan Wolfe | 2016-12-03
+-- Aubrey Durham | 2016-12-04
+-- Shawnna Frank | 2016-12-04
+-- Marisol Goodman | 2016-12-06
+-- Hollis Rasmussen | 2016-12-08
+-- Adena Blake | 2016-12-09
+-- Debra Burks | 2016-12-09
+-- Ghislaine Compton | 2016-12-09
+-- Floretta Higgins | 2016-12-10
+-- Rayford Simon | 2016-12-11
+-- Keitha Black | 2016-12-12
+-- Sharie Whitaker | 2016-12-13
+-- Patsy Russo | 2016-12-15
+-- Donnetta Henson | 2016-12-16
+-- Merrie Fowler | 2016-12-20
+-- Tanesha Hampton | 2016-12-21
+-- Le Wood | 2016-12-21
+-- Earline Ballard | 2016-12-22
+-- Ulrike Chan | 2016-12-23
+-- Phillis Fowler | 2016-12-24
+-- Barry Albert | 2016-12-25
+-- Shirely Cantrell | 2016-12-25
+-- Tonja Bean | 2016-12-28
+-- Santos Valencia | 2016-12-29
+-- Julienne Moody | 2016-12-30
+-- Marlo Jefferson | 2017-01-03
+-- Joshua Robertson | 2017-01-03
+-- Sally Kinney | 2017-01-04
+-- Lanita Burton | 2017-01-06
+-- Augustus Schmidt | 2017-01-07
+-- Alissa Craft | 2017-01-08
+-- Romeo Steele | 2017-01-08
+-- Kermit Bowman | 2017-01-09
+-- Josh Shaw | 2017-01-09
+-- Jewel Sparks | 2017-01-10
+-- Devin Shaffer | 2017-01-11
+-- Bella Perez | 2017-01-14
+-- Marina Hinton | 2017-01-16
+-- Yanira Bradshaw | 2017-01-17
+-- Larissa Hays | 2017-01-17
+-- Jenna Saunders | 2017-01-18
+-- Elma Molina | 2017-01-20
+-- Rod Hatfield | 2017-01-21
+-- Syreeta Hendricks | 2017-01-21
+-- Keturah Massey | 2017-01-22
+-- Josef Greer | 2017-01-24
+-- Liliana Kerr | 2017-01-25
+-- Lois Steele | 2017-01-27
+-- Randolph Chase | 2017-01-28
+-- Cris Dunn | 2017-01-28
+-- Verona O'neill | 2017-01-29
+-- Laurette Hebert | 2017-01-31
+-- Tanesha Sawyer | 2017-02-02
+-- Abram Copeland | 2017-02-05
+-- Lise Hebert | 2017-02-05
+-- Rudolf Moran | 2017-02-05
+-- Kasha Todd | 2017-02-05
+-- Rory Cooper | 2017-02-06
+-- Venessa Frost | 2017-02-06
+-- Manie Maxwell | 2017-02-07
+-- Daryl Spence | 2017-02-07
+-- Edra Fitzgerald | 2017-02-08
+-- Bea Kane | 2017-02-08
+-- Jama Rodriquez | 2017-02-08
+-- Brianne Hays | 2017-02-09
+-- Ashanti Parks | 2017-02-09
+-- Laure Pena | 2017-02-10
+-- Luke Kramer | 2017-02-13
+-- Luis Tyler | 2017-02-13
+-- Renay Atkins | 2017-02-15
+-- Alissa Hood | 2017-02-15
+-- Mariette Trevino | 2017-02-16
+-- Genoveva Lloyd | 2017-02-18
+-- Corinna Adams | 2017-02-19
+-- Arline Lawson | 2017-02-19
+-- Lean Stark | 2017-02-19
+-- Kattie Stevenson | 2017-02-19
+-- Coleen Navarro | 2017-02-20
+-- Lonna Franks | 2017-02-25
+-- Delana Wagner | 2017-02-26
+-- Laverne Craft | 2017-02-27
+-- Aleta Shepard | 2017-02-27
+-- Jeni Booker | 2017-02-28
+-- Thalia Dillard | 2017-02-28
+-- Caroll Hays | 2017-02-28
+-- Shonta Mercer | 2017-03-01
+-- Carola Rodriquez | 2017-03-01
+-- Deirdre Ryan | 2017-03-01
+-- Yan Mcgowan | 2017-03-03
+-- Dionne Norris | 2017-03-04
+-- Scarlet Yates | 2017-03-04
+-- Shiela Calderon | 2017-03-05
+-- Corene Swanson | 2017-03-07
+-- Marry Benjamin | 2017-03-09
+-- Pamala Fowler | 2017-03-09
+-- Sommer Hopkins | 2017-03-09
+-- Aida Koch | 2017-03-09
+-- Reatha Perez | 2017-03-12
+-- Grace Madden | 2017-03-13
+-- Jayson Rutledge | 2017-03-13
+-- Shanelle Anderson | 2017-03-15
+-- Kandace Giles | 2017-03-15
+-- Lashandra Turner | 2017-03-15
+-- Ashleigh Finch | 2017-03-16
+-- Ladawn Downs | 2017-03-18
+-- Kandis Mills | 2017-03-18
+-- Alexandria Zamora | 2017-03-18
+-- Johna Powers | 2017-03-20
+-- Marguerite Berger | 2017-03-23
+-- Valentin Mclaughlin | 2017-03-23
+-- Raquel Neal | 2017-03-23
+-- Benito Hendrix | 2017-03-27
+-- Chi Goff | 2017-03-28
+-- Tonda Webb | 2017-03-28
+-- Letitia Franco | 2017-03-29
+-- Vikki Erickson | 2017-03-31
+-- Yang Giles | 2017-03-31
+-- Hans Princeton | 2017-04-01
+-- Leticia Snyder | 2017-04-01
+-- Barrett Sanders | 2017-04-03
+-- Buford Bridges | 2017-04-04
+-- Bennett Armstrong | 2017-04-07
+-- Sam Lester | 2017-04-07
+-- Pamelia Newman | 2017-04-07
+-- Stacie Sims | 2017-04-09
+-- Mercy Brown | 2017-04-11
+-- Valery Saunders | 2017-04-11
+-- Chloe Patel | 2017-04-12
+-- Jeannie Wilcox | 2017-04-12
+-- Cesar Wilkins | 2017-04-14
+-- Hubert Reilly | 2017-04-15
+-- Lolita O'neill | 2017-04-17
+-- Cherelle Key | 2017-04-18
+-- Lashawn Ortiz | 2017-04-21
+-- Lecia Hancock | 2017-04-22
+-- Nettie Mcdaniel | 2017-04-22
+-- Vivian Deleon | 2017-04-24
+-- Myrtie James | 2017-04-25
+-- Almeta Benjamin | 2017-04-27
+-- Bess Mcbride | 2017-04-27
+-- Joy Underwood | 2017-04-27
+-- Laureen Barry | 2017-04-28
+-- Letty Cobb | 2017-04-28
+-- Willetta Murphy | 2017-04-29
+-- Hugh Craft | 2017-05-01
+-- Louanne Martin | 2017-05-01
+-- Julianne Shannon | 2017-05-01
+-- Ashanti Hammond | 2017-05-05
+-- Klara Mosley | 2017-05-05
+-- Judith Finley | 2017-05-07
+-- Harris Pittman | 2017-05-08
+-- Hedwig Paul | 2017-05-09
+-- Edda Young | 2017-05-11
+-- Lorrie Becker | 2017-05-13
+-- Kiesha Bond | 2017-05-13
+-- Phylicia Stout | 2017-05-13
+-- Cassidy Clark | 2017-05-14
+-- Ping Quinn | 2017-05-14
+-- Yang Roth | 2017-05-15
+-- Yan Trevino | 2017-05-15
+-- Kam Wilder | 2017-05-15
+-- Ernestina Skinner | 2017-05-18
+-- Blanca Hooper | 2017-05-19
+-- Jesica Fields | 2017-05-20
+-- Maple Griffin | 2017-05-20
+-- Bridgette Guerra | 2017-05-20
+-- Trisha Johnson | 2017-05-21
+-- Domingo Casey | 2017-05-23
+-- Sebrina Gross | 2017-05-23
+-- Joi Reeves | 2017-05-23
+-- Luz House | 2017-05-24
+-- Gertrude Terry | 2017-05-25
+-- Melodie Melton | 2017-05-26
+-- Faustino Delacruz | 2017-05-27
+-- Vinnie Chan | 2017-05-28
+-- Latricia Lindsey | 2017-05-30
+-- Stephen Vega | 2017-05-30
+-- Ana Palmer | 2017-05-31
+-- Jayne Kirkland | 2017-06-02
+-- Cinda Rocha | 2017-06-02
+-- Lorrie Justice | 2017-06-03
+-- Moses Pope | 2017-06-03
+-- Jerlene Rios | 2017-06-05
+-- Karl Stephens | 2017-06-05
+-- Jule Davenport | 2017-06-07
+-- Mariam Miranda | 2017-06-07
+-- Gabriel Pitts | 2017-06-07
+-- Erma Salinas | 2017-06-10
+-- Shenna Benton | 2017-06-13
+-- Angele Schroeder | 2017-06-13
+-- Jone Bernard | 2017-06-14
+-- Alane Kennedy | 2017-06-14
+-- Rosa Kinney | 2017-06-14
+-- Eliana Reese | 2017-06-15
+-- Klara Kim | 2017-06-16
+-- Sheba Knapp | 2017-06-16
+-- Nicholas Vazquez | 2017-06-16
+-- Erlinda Humphrey | 2017-06-17
+-- Mercedez Brooks | 2017-06-18
+-- Earline Gordon | 2017-06-18
+-- Dollie Cervantes | 2017-06-19
+-- Kandace Hughes | 2017-06-19
+-- Janella Bright | 2017-06-20
+-- Alesia Horne | 2017-06-20
+-- Genny Fields | 2017-06-21
+-- Joeann Garrison | 2017-06-21
+-- Felice Guzman | 2017-06-21
+-- Jasper Castro | 2017-06-22
+-- George Pickett | 2017-06-22
+-- Ferne Kline | 2017-06-23
+-- Molly Langley | 2017-06-24
+-- Cher Alston | 2017-06-25
+-- Rosamaria Meyer | 2017-06-25
+-- Vernita Ball | 2017-06-26
+-- Agustina Lawrence | 2017-06-26
+-- Justin Newton | 2017-06-26
+-- Loan Graham | 2017-06-27
+-- Tena Huber | 2017-06-30
+-- Kallie Best | 2017-07-02
+-- Latonya Dixon | 2017-07-02
+-- Evelina Manning | 2017-07-06
+-- Senaida Thompson | 2017-07-07
+-- Erik Leblanc | 2017-07-11
+-- Gabriel Wagner | 2017-07-11
+-- Vonda Berger | 2017-07-12
+-- Mi Gray | 2017-07-13
+-- Lamar Bush | 2017-07-14
+-- Alanna Barry | 2017-07-15
+-- Earl Stanley | 2017-07-15
+-- Hildegarde Christensen | 2017-07-16
+-- Jerri Henry | 2017-07-16
+-- Joe Melton | 2017-07-16
+-- Jacquline Duncan | 2017-07-18
+-- Valeri Marshall | 2017-07-18
+-- Bobbi Banks | 2017-07-19
+-- Bart Hess | 2017-07-22
+-- Alline Beasley | 2017-07-23
+-- Kanesha Hudson | 2017-07-23
+-- Renato Morton | 2017-07-23
+-- Devin Velazquez | 2017-07-27
+-- Shauna Edwards | 2017-07-30
+-- Letisha May | 2017-07-30
+-- Rubye Mccall | 2017-07-30
+-- Doris Kaufman | 2017-08-02
+-- Caleb England | 2017-08-07
+-- Adelaida Hancock | 2017-08-07
+-- Carley Reynolds | 2017-08-07
+-- Ashely Holmes | 2017-08-10
+-- Jennette Wooten | 2017-08-10
+-- Hortencia Graham | 2017-08-12
+-- Cleopatra Tate | 2017-08-12
+-- Yolando Wade | 2017-08-13
+-- Marquerite Dawson | 2017-08-15
+-- Nita Guy | 2017-08-15
+-- Ann Heath | 2017-08-15
+-- Lucilla Williams | 2017-08-16
+-- Caridad Compton | 2017-08-17
+-- Euna Lopez | 2017-08-17
+-- Raul Melendez | 2017-08-17
+-- Regenia Vaughan | 2017-08-17
+-- Bridgette Guerra | 2017-08-18
+-- Bernardina Cooper | 2017-08-19
+-- Collen Dennis | 2017-08-19
+-- Debbra Jacobson | 2017-08-19
+-- Deshawn Mendoza | 2017-08-19
+-- Tangela Quinn | 2017-08-19
+-- Tisha Petty | 2017-08-20
+-- Gilma Dejesus | 2017-08-21
+-- Sophia Mcmillan | 2017-08-21
+-- Kasha Todd | 2017-08-21
+-- Monika Berg | 2017-08-23
+-- Penni Best | 2017-08-24
+-- Nanette Roman | 2017-08-24
+-- Yahaira Robertson | 2017-08-25
+-- Lanora Robbins | 2017-08-26
+-- Tora Dunlap | 2017-08-28
+-- Jina Cooper | 2017-08-29
+-- Shea Howell | 2017-08-29
+-- Johnathan Velazquez | 2017-09-01
+-- Shiloh Reeves | 2017-09-02
+-- Rochell Cantrell | 2017-09-03
+-- Kaylee English | 2017-09-03
+-- Risa Gallagher | 2017-09-07
+-- Ling Newman | 2017-09-08
+-- Gwenn Melton | 2017-09-10
+-- Janae Doyle | 2017-09-11
+-- Jeffry Church | 2017-09-13
+-- Leslie Higgins | 2017-09-14
+-- Sherilyn Wilcox | 2017-09-14
+-- Katelin Kennedy | 2017-09-18
+-- Jennell Solis | 2017-09-19
+-- Theresia Barron | 2017-09-24
+-- Corina Lynch | 2017-09-25
+-- Rona Rojas | 2017-09-25
+-- Zella Fernandez | 2017-09-29
+-- Jovita Bishop | 2017-09-30
+-- Jaqueline Cummings | 2017-10-01
+-- Susannah Fields | 2017-10-01
+-- Kathie Freeman | 2017-10-01
+-- Ethelyn Ray | 2017-10-01
+-- Phebe Turner | 2017-10-01
+-- Aisha Woods | 2017-10-01
+-- Melba Wilkinson | 2017-10-02
+-- Mark Garrett | 2017-10-03
+-- Hye Mercer | 2017-10-04
+-- Andreas Mayer | 2017-10-05
+-- Zelda Pratt | 2017-10-05
+-- Karren Stevenson | 2017-10-07
+-- Jaimee Day | 2017-10-09
+-- Quyen Houston | 2017-10-12
+-- Tobie Little | 2017-10-12
+-- Ophelia Decker | 2017-10-13
+-- Alma Peck | 2017-10-13
+-- Michel Blankenship | 2017-10-14
+-- Van Peters | 2017-10-14
+-- Tomeka Higgins | 2017-10-15
+-- Arminda Weber | 2017-10-15
+-- Carissa Foreman | 2017-10-17
+-- Mila Moody | 2017-10-17
+-- Jeniffer Ratliff | 2017-10-19
+-- Lucio Sherman | 2017-10-19
+-- Bong Hebert | 2017-10-23
+-- Cesar Jackson | 2017-10-23
+-- Anderson Martin | 2017-10-23
+-- Sung Chambers | 2017-10-25
+-- Trinidad Chapman | 2017-10-25
+-- Elenore Hensley | 2017-10-26
+-- Divina Madden | 2017-10-26
+-- Erlinda Osborne | 2017-10-26
+-- Carlie Terrell | 2017-10-26
+-- Nenita Mooney | 2017-10-28
+-- Lory Berg | 2017-10-30
+-- Marlen Dawson | 2017-10-31
+-- Lashawna Richardson | 2017-11-01
+-- Cheryll Snyder | 2017-11-02
+-- Cira Downs | 2017-11-04
+-- Earlean Pena | 2017-11-05
+-- Romana Barnes | 2017-11-06
+-- Courtney Wyatt | 2017-11-06
+-- Winfred Harris | 2017-11-08
+-- Marcene Curtis | 2017-11-09
+-- Alejandro Norman | 2017-11-09
+-- Santa Larson | 2017-11-10
+-- Nathaniel Richard | 2017-11-10
+-- Clementina Sargent | 2017-11-11
+-- Majorie Wyatt | 2017-11-11
+-- Laureen Paul | 2017-11-12
+-- Anton Barton | 2017-11-13
+-- Noble Glover | 2017-11-16
+-- Zoraida Patton | 2017-11-16
+-- Christiane Bradford | 2017-11-17
+-- Brenda Tate | 2017-11-17
+-- Chere Mcfadden | 2017-11-18
+-- Lavonne Anderson | 2017-11-19
+-- Josie Schultz | 2017-11-19
+-- Daryl Spence | 2017-11-21
+-- Moira Lester | 2017-11-23
+-- Daisy Ward | 2017-11-23
+-- Everett Vega | 2017-11-25
+-- Magali Dixon | 2017-11-26
+-- Dorine Thornton | 2017-11-26
+-- Katina Mcintosh | 2017-11-27
+-- Thad Gilliam | 2017-11-28
+-- Charlyn Cantrell | 2017-11-29
+-- Casey Gill | 2017-12-01
+-- Tonisha Fowler | 2017-12-02
+-- Coleman Boyd | 2017-12-04
+-- Terrance Lynn | 2017-12-04
+-- Agatha Melton | 2017-12-07
+-- Mica Barry | 2017-12-08
+-- Ciera Koch | 2017-12-08
+-- Lenita Bonner | 2017-12-09
+-- Melia Brady | 2017-12-11
+-- Emory O'connor | 2017-12-11
+-- Anya Contreras | 2017-12-14
+-- Larraine Horn | 2017-12-14
+-- Jeanice Frost | 2017-12-20
+-- Carlena Salinas | 2017-12-22
+-- Hayden Cross | 2017-12-25
+-- Garth Huff | 2017-12-25
+-- Carita Salinas | 2017-12-25
+-- Kellye Campbell | 2017-12-26
+-- Jerome Bolton | 2017-12-27
+-- Abby Gamble | 2017-12-27
+-- Denis Logan | 2017-12-30
+-- Jayne Kirkland | 2018-01-01
+-- Brittney Rojas | 2018-01-01
+-- Philip Bryan | 2018-01-02
+-- Lanelle Guerra | 2018-01-02
+-- Kendra Harrington | 2018-01-05
+-- Muriel Juarez | 2018-01-06
+-- Luke Fuller | 2018-01-07
+-- Kaley Blanchard | 2018-01-11
+-- Elmo Sweeney | 2018-01-12
+-- Ehtel Cobb | 2018-01-15
+-- Jimmy Russell | 2018-01-16
+-- Lise Alvarado | 2018-01-17
+-- Clare Neal | 2018-01-19
+-- Tuyet Rosa | 2018-01-19
+-- Jessika Bray | 2018-01-21
+-- Latoya Johns | 2018-01-21
+-- Dann Huff | 2018-01-22
+-- Gussie Harding | 2018-01-27
+-- Tena Cruz | 2018-01-28
+-- Rey Lindsay | 2018-01-28
+-- Joann Barber | 2018-01-29
+-- Jerald Blackwell | 2018-01-29
+-- Georgeanna Webster | 2018-01-29
+-- Heather Chaney | 2018-02-01
+-- Charlesetta Soto | 2018-02-01
+-- Elnora Simpson | 2018-02-05
+-- Inga Koch | 2018-02-08
+-- Deshawn Mendoza | 2018-02-09
+-- Gabriela Warren | 2018-02-09
+-- Narcisa Knapp | 2018-02-11
+-- Tenisha Lyons | 2018-02-12
+-- Bettyann Acosta | 2018-02-14
+-- Sherie Ayala | 2018-02-14
+-- Lizette Ellison | 2018-02-15
+-- Juliane Dillard | 2018-02-16
+-- Diana Reyes | 2018-02-17
+-- Linnie Branch | 2018-02-18
+-- Carmelina Sellers | 2018-02-19
+-- Kellie Franco | 2018-02-25
+-- Tobie Little | 2018-02-26
+-- Serafina Clemons | 2018-02-27
+-- Rico Salas | 2018-03-01
+-- Susann Bass | 2018-03-03
+-- Erlene Cook | 2018-03-03
+-- Arvilla Weiss | 2018-03-04
+-- Casimira Chapman | 2018-03-07
+-- Thurman Ellis | 2018-03-07
+-- Ken Charles | 2018-03-08
+-- Lynda Newman | 2018-03-08
+-- Tangela Hurley | 2018-03-14
+-- Stephanie Browning | 2018-03-15
+-- Cristobal Hutchinson | 2018-03-15
+-- Terese Palmer | 2018-03-15
+-- Micki Rutledge | 2018-03-16
+-- Deandrea Vega | 2018-03-16
+-- Lurlene Finch | 2018-03-18
+-- Chere Hardin | 2018-03-18
+-- Mireille Puckett | 2018-03-19
+-- Laverna Hernandez | 2018-03-20
+-- Joni Lee | 2018-03-20
+-- Cicely Deleon | 2018-03-21
+-- Lavinia Cotton | 2018-03-22
+-- Amparo Burks | 2018-03-23
+-- Ciera Webb | 2018-03-24
+-- Johanna Doyle | 2018-03-26
+-- Elmira Levy | 2018-03-27
+-- Yuk Vega | 2018-03-30
+-- Kaylee English | 2018-04-01
+-- Sharyn Hopkins | 2018-04-01
+-- Santos Valencia | 2018-04-01
+-- Linnie Branch | 2018-04-02
+-- Denis Logan | 2018-04-03
+-- Kathie Freeman | 2018-04-04
+-- Katelin Kennedy | 2018-04-05
+-- Lissa Vargas | 2018-04-05
+-- Tiesha Daniel | 2018-04-06
+-- Luz House | 2018-04-06
+-- Tena Cruz | 2018-04-08
+-- Abby Gamble | 2018-04-08
+-- Adelle Larsen | 2018-04-08
+-- Jayne Kirkland | 2018-04-09
+-- Kasha Todd | 2018-04-09
+-- Regenia Vaughan | 2018-04-09
+-- Elinore Aguilar | 2018-04-10
+-- Yan Mcgowan | 2018-04-10
+-- Lorrie Becker | 2018-04-11
+-- Bridgette Guerra | 2018-04-11
+-- Louanne Martin | 2018-04-11
+-- Lena Mills | 2018-04-11
+-- Melia Brady | 2018-04-12
+-- Jacquline Duncan | 2018-04-12
+-- Chi Goff | 2018-04-12
+-- Lashawn Ortiz | 2018-04-12
+-- Aleta Shepard | 2018-04-12
+-- Latasha Stanley | 2018-04-12
+-- Jeanice Frost | 2018-04-13
+-- Moses Pope | 2018-04-13
+-- Ashanti Parks | 2018-04-15
+-- Pamelia Newman | 2018-04-16
+-- Crystle Gilliam | 2018-04-17
+-- Tommie Melton | 2018-04-17
+-- Charolette Rice | 2018-04-17
+-- Jamaal Albert | 2018-04-18
+-- Debra Burks | 2018-04-18
+-- Daryl Spence | 2018-04-18
+-- Tenisha Lyons | 2018-04-19
+-- Keri Bridges | 2018-04-20
+-- Tangela Quinn | 2018-04-20
+-- Monika Berg | 2018-04-21
+-- Neil Mccall | 2018-04-21
+-- Petronila Norris | 2018-04-21
+-- Jeniffer Ratliff | 2018-04-21
+-- Garry Espinoza | 2018-04-22
+-- Syreeta Hendricks | 2018-04-22
+-- Sarai Mckee | 2018-04-22
+-- Fran Yang | 2018-04-22
+-- Jeni Booker | 2018-04-23
+-- Judith Finley | 2018-04-23
+-- Cesar Jackson | 2018-04-23
+-- Katharina Bates | 2018-04-24
+-- Jenniffer Bullock | 2018-04-24
+-- Jenee Rasmussen | 2018-04-25
+-- Anya Contreras | 2018-04-26
+-- Deshawn Mendoza | 2018-04-26
+-- Jone Bernard | 2018-04-27
+-- Charlyn Cantrell | 2018-04-27
+-- Bennett Armstrong | 2018-04-28
+-- Tobie Little | 2018-04-28
+-- Caroll Hays | 2018-04-29
+-- Diana Guerra | 2018-04-30
+-- Georgeann Waller | 2018-04-30
+-- Thalia Dillard | 2018-07-10
+-- Pamelia Newman | 2018-08-23
+-- Linnie Branch | 2018-08-25
+-- Debra Burks | 2018-11-18
+
+-- INNER JOIN with three tables
+
+-- Exercise 07. Join products, brands, and categories. Show each bike's name, brand, category, and
+-- model year.
+-- Return: Bike, Brand, Category, Model year.
+SELECT p.product_name AS Bike, b.brand_name AS Brand,
+       c.category_name AS Category, p.model_year AS "Model year"
+FROM products AS p
+INNER JOIN brands AS b ON b.brand_id = p.brand_id
+INNER JOIN categories AS c ON c.category_id = p.category_id
+ORDER BY c.category_name, b.brand_name, p.product_name;
+-- Expected result with the demo data (322 rows)
+-- Bike | Brand | Category | Model year
+-- Electra Cruiser 1 (24-Inch) - 2016 | Electra | Children Bicycles | 2016
+-- Electra Cruiser 7D (24-Inch) Ladies' - 2016/2018 | Electra | Children Bicycles | 2018
+-- Electra Cyclosaurus 1 (16-inch) - Boy's - 2018 | Electra | Children Bicycles | 2018
+-- Electra Girl's Hawaii 1 (16-inch) - 2015/2016 | Electra | Children Bicycles | 2016
+-- Electra Girl's Hawaii 1 (20-inch) - 2015/2016 | Electra | Children Bicycles | 2016
+-- Electra Girl's Hawaii 1 16" - 2017 | Electra | Children Bicycles | 2017
+-- Electra Heartchya 1 (20-inch) - Girl's - 2018 | Electra | Children Bicycles | 2018
+-- Electra Moto 3i (20-inch) - Boy's - 2017 | Electra | Children Bicycles | 2017
+-- Electra Savannah 1 (20-inch) - Girl's - 2018 | Electra | Children Bicycles | 2018
+-- Electra Savannah 3i (20-inch) - Girl's - 2017 | Electra | Children Bicycles | 2017
+-- Electra Soft Serve 1 (16-inch) - Girl's - 2018 | Electra | Children Bicycles | 2018
+-- Electra Starship 1 16" - 2018 | Electra | Children Bicycles | 2018
+-- Electra Straight 8 1 (16-inch) - Boy's - 2018 | Electra | Children Bicycles | 2018
+-- Electra Straight 8 1 (20-inch) - Boy's - 2018 | Electra | Children Bicycles | 2018
+-- Electra Straight 8 3i (20-inch) - Boy's - 2017 | Electra | Children Bicycles | 2017
+-- Electra Sugar Skulls 1 (20-inch) - Girl's - 2017 | Electra | Children Bicycles | 2017
+-- Electra Superbolt 1 20" - 2018 | Electra | Children Bicycles | 2018
+-- Electra Superbolt 3i 20" - 2018 | Electra | Children Bicycles | 2018
+-- Electra Sweet Ride 1 (20-inch) - Girl's - 2018 | Electra | Children Bicycles | 2018
+-- Electra Sweet Ride 3i (20-inch) - Girls' - 2018 | Electra | Children Bicycles | 2018
+-- Electra Tiger Shark 1 (20-inch) - Boys' - 2018 | Electra | Children Bicycles | 2018
+-- Electra Tiger Shark 3i (20-inch) - Boys' - 2018 | Electra | Children Bicycles | 2018
+-- Electra Townie 3i EQ (20-inch) - Boys' - 2017 | Electra | Children Bicycles | 2017
+-- Electra Townie 7D (20-inch) - Boys' - 2017 | Electra | Children Bicycles | 2017
+-- Electra Treasure 1 20" - 2018 | Electra | Children Bicycles | 2018
+-- Electra Treasure 3i 20" - 2018 | Electra | Children Bicycles | 2018
+-- Electra Under-The-Sea 1 16" - 2018 | Electra | Children Bicycles | 2018
+-- Electra Water Lily 1 (16-inch) - Girl's - 2018 | Electra | Children Bicycles | 2018
+-- Haro Downtown 16 - 2017 | Haro | Children Bicycles | 2017
+-- Haro Shredder 20 - 2017 | Haro | Children Bicycles | 2017
+-- Haro Shredder 20 Girls - 2017 | Haro | Children Bicycles | 2017
+-- Haro Shredder Pro 20 - 2017 | Haro | Children Bicycles | 2017
+-- Strider Classic 12 Balance Bike - 2018 | Strider | Children Bicycles | 2018
+-- Strider Sport 16 - 2018 | Strider | Children Bicycles | 2018
+-- Strider Strider 20 Sport - 2018 | Strider | Children Bicycles | 2018
+-- Sun Bicycles Lil Kitt'n - 2017 | Sun Bicycles | Children Bicycles | 2017
+-- Trek Boy's Kickster - 2015/2017 | Trek | Children Bicycles | 2017
+-- Trek Girl's Kickster - 2017 | Trek | Children Bicycles | 2017
+-- Trek Kickster - 2018 | Trek | Children Bicycles | 2018
+-- Trek MT 201 - 2018 | Trek | Children Bicycles | 2018
+-- Trek Precaliber 12 Boy's - 2018 | Trek | Children Bicycles | 2018
+-- Trek Precaliber 12 Boys - 2017 | Trek | Children Bicycles | 2017
+-- Trek Precaliber 12 Girl's - 2018 | Trek | Children Bicycles | 2018
+-- Trek Precaliber 12 Girls - 2017 | Trek | Children Bicycles | 2017
+-- Trek Precaliber 16 Boy's - 2018 | Trek | Children Bicycles | 2018
+-- Trek Precaliber 16 Boys - 2017 | Trek | Children Bicycles | 2017
+-- Trek Precaliber 16 Girl's - 2018 | Trek | Children Bicycles | 2018
+-- Trek Precaliber 16 Girls - 2017 | Trek | Children Bicycles | 2017
+-- Trek Precaliber 20 6-speed Boy's - 2018 | Trek | Children Bicycles | 2018
+-- Trek Precaliber 20 6-speed Girl's - 2018 | Trek | Children Bicycles | 2018
+-- Trek Precaliber 20 Boy's - 2018 | Trek | Children Bicycles | 2018
+-- Trek Precaliber 20 Girl's - 2018 | Trek | Children Bicycles | 2018
+-- Trek Precaliber 24 (21-Speed) - Girls - 2017 | Trek | Children Bicycles | 2017
+-- Trek Precaliber 24 (7-Speed) - Boys - 2018 | Trek | Children Bicycles | 2018
+-- Trek Precaliber 24 21-speed Boy's - 2018 | Trek | Children Bicycles | 2018
+-- Trek Precaliber 24 21-speed Girl's - 2018 | Trek | Children Bicycles | 2018
+-- Trek Precaliber 24 7-speed Girl's - 2018 | Trek | Children Bicycles | 2018
+-- Trek Superfly 20 - 2018 | Trek | Children Bicycles | 2018
+-- Trek Superfly 24 - 2017/2018 | Trek | Children Bicycles | 2018
+-- Electra Townie Balloon 3i EQ - 2017/2018 | Electra | Comfort Bicycles | 2018
+-- Electra Townie Balloon 3i EQ Ladies' - 2018 | Electra | Comfort Bicycles | 2018
+-- Electra Townie Balloon 7i EQ - 2018 | Electra | Comfort Bicycles | 2018
+-- Electra Townie Balloon 7i EQ Ladies' - 2017/2018 | Electra | Comfort Bicycles | 2018
+-- Electra Townie Balloon 8D EQ - 2016/2017/2018 | Electra | Comfort Bicycles | 2018
+-- Electra Townie Balloon 8D EQ Ladies' - 2016/2017/2018 | Electra | Comfort Bicycles | 2018
+-- Electra Townie Commute 27D - 2018 | Electra | Comfort Bicycles | 2018
+-- Electra Townie Commute 27D Ladies - 2018 | Electra | Comfort Bicycles | 2018
+-- Electra Townie Commute 8D - 2018 | Electra | Comfort Bicycles | 2018
+-- Electra Townie Commute 8D Ladies' - 2018 | Electra | Comfort Bicycles | 2018
+-- Electra Townie Go! 8i - 2017/2018 | Electra | Comfort Bicycles | 2018
+-- Electra Townie Original 1 - 2018 | Electra | Comfort Bicycles | 2018
+-- Electra Townie Original 1 Ladies' - 2018 | Electra | Comfort Bicycles | 2018
+-- Electra Townie Original 21D - 2016 | Electra | Comfort Bicycles | 2016
+-- Electra Townie Original 21D - 2018 | Electra | Comfort Bicycles | 2018
+-- Electra Townie Original 21D EQ - 2017/2018 | Electra | Comfort Bicycles | 2018
+-- Electra Townie Original 21D EQ Ladies' - 2018 | Electra | Comfort Bicycles | 2018
+-- Electra Townie Original 21D Ladies' - 2018 | Electra | Comfort Bicycles | 2018
+-- Electra Townie Original 7D - 2015/2016 | Electra | Comfort Bicycles | 2016
+-- Electra Townie Original 7D - 2017 | Electra | Comfort Bicycles | 2017
+-- Electra Townie Original 7D EQ - 2016 | Electra | Comfort Bicycles | 2016
+-- Sun Bicycles Cruz 3 - 2017 | Sun Bicycles | Comfort Bicycles | 2017
+-- Sun Bicycles Cruz 3 - Women's - 2017 | Sun Bicycles | Comfort Bicycles | 2017
+-- Sun Bicycles Cruz 7 - 2017 | Sun Bicycles | Comfort Bicycles | 2017
+-- Sun Bicycles Cruz 7 - Women's - 2017 | Sun Bicycles | Comfort Bicycles | 2017
+-- Sun Bicycles Drifter 7 - 2017 | Sun Bicycles | Comfort Bicycles | 2017
+-- Sun Bicycles Drifter 7 - Women's - 2017 | Sun Bicycles | Comfort Bicycles | 2017
+-- Sun Bicycles Streamway - 2017 | Sun Bicycles | Comfort Bicycles | 2017
+-- Sun Bicycles Streamway 3 - 2017 | Sun Bicycles | Comfort Bicycles | 2017
+-- Sun Bicycles Streamway 7 - 2017 | Sun Bicycles | Comfort Bicycles | 2017
+-- Electra Amsterdam Fashion 3i Ladies' - 2017/2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Amsterdam Fashion 7i Ladies' - 2017 | Electra | Cruisers Bicycles | 2017
+-- Electra Amsterdam Original 3i - 2015/2017 | Electra | Cruisers Bicycles | 2017
+-- Electra Amsterdam Original 3i Ladies' - 2017 | Electra | Cruisers Bicycles | 2017
+-- Electra Amsterdam Royal 8i - 2017/2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Amsterdam Royal 8i Ladies - 2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Cruiser 1 (24-Inch) - 2016 | Electra | Cruisers Bicycles | 2016
+-- Electra Cruiser 1 - 2016/2017/2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Cruiser 1 Ladies' - 2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Cruiser 1 Tall - 2016/2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Cruiser 7D (24-Inch) Ladies' - 2016/2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Cruiser 7D - 2016/2017/2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Cruiser 7D Ladies' - 2016/2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Cruiser 7D Tall - 2016/2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Cruiser Lux 1 - 2016/2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Cruiser Lux 1 - 2017 | Electra | Cruisers Bicycles | 2017
+-- Electra Cruiser Lux 1 Ladies' - 2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Cruiser Lux 3i - 2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Cruiser Lux 3i Ladies' - 2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Cruiser Lux 7D - 2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Cruiser Lux 7D Ladies' - 2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Cruiser Lux Fat Tire 1 Ladies - 2017 | Electra | Cruisers Bicycles | 2017
+-- Electra Cruiser Lux Fat Tire 7D - 2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Daydreamer 3i Ladies' - 2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Delivery 3i - 2016/2017/2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Girl's Hawaii 1 (16-inch) - 2015/2016 | Electra | Cruisers Bicycles | 2016
+-- Electra Girl's Hawaii 1 16" - 2017 | Electra | Cruisers Bicycles | 2017
+-- Electra Glam Punk 3i Ladies' - 2017 | Electra | Cruisers Bicycles | 2017
+-- Electra Koa 3i Ladies' - 2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Morningstar 3i Ladies' - 2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Moto 1 - 2016 | Electra | Cruisers Bicycles | 2016
+-- Electra Moto 3i - 2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Queen of Hearts 3i - 2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Relic 3i - 2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Straight 8 3i - 2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Super Moto 8i - 2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Tiger Shark 3i - 2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Townie Balloon 3i EQ - 2017/2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Townie Balloon 3i EQ Ladies' - 2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Townie Balloon 7i EQ - 2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Townie Balloon 7i EQ Ladies' - 2017/2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Townie Balloon 8D EQ - 2016/2017/2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Townie Balloon 8D EQ Ladies' - 2016/2017/2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Townie Commute 27D - 2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Townie Commute 27D Ladies - 2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Townie Commute 8D - 2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Townie Commute 8D Ladies' - 2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Townie Commute Go! - 2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Townie Commute Go! Ladies' - 2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Townie Go! 8i - 2017/2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Townie Go! 8i Ladies' - 2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Townie Original 21D - 2016 | Electra | Cruisers Bicycles | 2016
+-- Electra Townie Original 21D - 2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Townie Original 21D EQ - 2017/2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Townie Original 21D EQ Ladies' - 2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Townie Original 21D Ladies' - 2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Townie Original 3i EQ - 2017/2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Townie Original 3i EQ Ladies' - 2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Townie Original 7D - 2017 | Electra | Cruisers Bicycles | 2017
+-- Electra Townie Original 7D EQ - 2016 | Electra | Cruisers Bicycles | 2016
+-- Electra Townie Original 7D EQ - 2018 | Electra | Cruisers Bicycles | 2018
+-- Electra Townie Original 7D EQ - Women's - 2016 | Electra | Cruisers Bicycles | 2016
+-- Electra Townie Original 7D EQ Ladies' - 2017/2018 | Electra | Cruisers Bicycles | 2018
+-- Electra White Water 3i - 2018 | Electra | Cruisers Bicycles | 2018
+-- Pure Cycles Vine 8-Speed - 2016 | Pure Cycles | Cruisers Bicycles | 2016
+-- Pure Cycles Western 3-Speed - Women's - 2015/2016 | Pure Cycles | Cruisers Bicycles | 2016
+-- Pure Cycles William 3-Speed - 2016 | Pure Cycles | Cruisers Bicycles | 2016
+-- Sun Bicycles Atlas X-Type - 2017 | Sun Bicycles | Cruisers Bicycles | 2017
+-- Sun Bicycles Biscayne Tandem 7 - 2017 | Sun Bicycles | Cruisers Bicycles | 2017
+-- Sun Bicycles Biscayne Tandem CB - 2017 | Sun Bicycles | Cruisers Bicycles | 2017
+-- Sun Bicycles Boardwalk (24-inch Wheels) - 2017 | Sun Bicycles | Cruisers Bicycles | 2017
+-- Sun Bicycles Brickell Tandem 7 - 2017 | Sun Bicycles | Cruisers Bicycles | 2017
+-- Sun Bicycles Brickell Tandem CB - 2017 | Sun Bicycles | Cruisers Bicycles | 2017
+-- Sun Bicycles Cruz 3 - 2017 | Sun Bicycles | Cruisers Bicycles | 2017
+-- Sun Bicycles Cruz 7 - 2017 | Sun Bicycles | Cruisers Bicycles | 2017
+-- Sun Bicycles Lil Bolt Type-R - 2017 | Sun Bicycles | Cruisers Bicycles | 2017
+-- Sun Bicycles Revolutions 24 - 2017 | Sun Bicycles | Cruisers Bicycles | 2017
+-- Sun Bicycles Revolutions 24 - Girl's - 2017 | Sun Bicycles | Cruisers Bicycles | 2017
+-- Surly Straggler - 2016 | Surly | Cyclocross Bicycles | 2016
+-- Surly Straggler - 2018 | Surly | Cyclocross Bicycles | 2018
+-- Surly Straggler 650b - 2016 | Surly | Cyclocross Bicycles | 2016
+-- Surly Straggler 650b - 2018 | Surly | Cyclocross Bicycles | 2018
+-- Trek Boone 5 Disc - 2018 | Trek | Cyclocross Bicycles | 2018
+-- Trek Boone 7 - 2017 | Trek | Cyclocross Bicycles | 2017
+-- Trek Boone 7 Disc - 2018 | Trek | Cyclocross Bicycles | 2018
+-- Trek Boone Race Shop Limited - 2017 | Trek | Cyclocross Bicycles | 2017
+-- Trek Crockett 5 Disc - 2018 | Trek | Cyclocross Bicycles | 2018
+-- Trek Crockett 7 Disc - 2018 | Trek | Cyclocross Bicycles | 2018
+-- Electra Loft Go! 8i - 2018 | Electra | Electric Bikes | 2018
+-- Electra Townie Commute Go! - 2018 | Electra | Electric Bikes | 2018
+-- Electra Townie Commute Go! Ladies' - 2018 | Electra | Electric Bikes | 2018
+-- Electra Townie Go! 8i - 2017/2018 | Electra | Electric Bikes | 2018
+-- Electra Townie Go! 8i Ladies' - 2018 | Electra | Electric Bikes | 2018
+-- Sun Bicycles ElectroLite - 2017 | Sun Bicycles | Electric Bikes | 2017
+-- Trek Conduit+ - 2016 | Trek | Electric Bikes | 2016
+-- Trek Conduit+ - 2018 | Trek | Electric Bikes | 2018
+-- Trek CrossRip+ - 2018 | Trek | Electric Bikes | 2018
+-- Trek Dual Sport+ - 2018 | Trek | Electric Bikes | 2018
+-- Trek Lift+ - 2018 | Trek | Electric Bikes | 2018
+-- Trek Lift+ Lowstep - 2018 | Trek | Electric Bikes | 2018
+-- Trek Neko+ - 2018 | Trek | Electric Bikes | 2018
+-- Trek Powerfly 5 - 2018 | Trek | Electric Bikes | 2018
+-- Trek Powerfly 5 FS - 2018 | Trek | Electric Bikes | 2018
+-- Trek Powerfly 5 Women's - 2018 | Trek | Electric Bikes | 2018
+-- Trek Powerfly 7 FS - 2018 | Trek | Electric Bikes | 2018
+-- Trek Powerfly 8 FS Plus - 2017 | Trek | Electric Bikes | 2017
+-- Trek Super Commuter+ 7 - 2018 | Trek | Electric Bikes | 2018
+-- Trek Super Commuter+ 8S - 2018 | Trek | Electric Bikes | 2018
+-- Trek Verve+ - 2018 | Trek | Electric Bikes | 2018
+-- Trek Verve+ Lowstep - 2018 | Trek | Electric Bikes | 2018
+-- Trek XM700+ - 2018 | Trek | Electric Bikes | 2018
+-- Trek XM700+ Lowstep - 2018 | Trek | Electric Bikes | 2018
+-- Haro Flightline One ST - 2017 | Haro | Mountain Bikes | 2017
+-- Haro Flightline Two 26 Plus - 2017 | Haro | Mountain Bikes | 2017
+-- Haro SR 1.1 - 2017 | Haro | Mountain Bikes | 2017
+-- Haro SR 1.2 - 2017 | Haro | Mountain Bikes | 2017
+-- Haro SR 1.3 - 2017 | Haro | Mountain Bikes | 2017
+-- Haro Shift R3 - 2017 | Haro | Mountain Bikes | 2017
+-- Heller Bloodhound Trail - 2018 | Heller | Mountain Bikes | 2018
+-- Heller Shagamaw Frame - 2016 | Heller | Mountain Bikes | 2016
+-- Heller Shagamaw GX1 - 2018 | Heller | Mountain Bikes | 2018
+-- Ritchey Timberwolf Frameset - 2016 | Ritchey | Mountain Bikes | 2016
+-- Sun Bicycles Spider 3i - 2017 | Sun Bicycles | Mountain Bikes | 2017
+-- Surly Big Dummy Frameset - 2017 | Surly | Mountain Bikes | 2017
+-- Surly Big Fat Dummy Frameset - 2018 | Surly | Mountain Bikes | 2018
+-- Surly ECR 27.5 - 2018 | Surly | Mountain Bikes | 2018
+-- Surly Ice Cream Truck Frameset - 2016 | Surly | Mountain Bikes | 2016
+-- Surly Ice Cream Truck Frameset - 2017 | Surly | Mountain Bikes | 2017
+-- Surly Karate Monkey 27.5+ Frameset - 2017 | Surly | Mountain Bikes | 2017
+-- Surly Krampus - 2018 | Surly | Mountain Bikes | 2018
+-- Surly Krampus Frameset - 2018 | Surly | Mountain Bikes | 2018
+-- Surly Pack Rat Frameset - 2018 | Surly | Mountain Bikes | 2018
+-- Surly Troll Frameset - 2017 | Surly | Mountain Bikes | 2017
+-- Surly Troll Frameset - 2018 | Surly | Mountain Bikes | 2018
+-- Surly Wednesday - 2017 | Surly | Mountain Bikes | 2017
+-- Surly Wednesday Frameset - 2016 | Surly | Mountain Bikes | 2016
+-- Surly Wednesday Frameset - 2017 | Surly | Mountain Bikes | 2017
+-- Trek 820 - 2016 | Trek | Mountain Bikes | 2016
+-- Trek 820 - 2018 | Trek | Mountain Bikes | 2018
+-- Trek Farley Alloy Frameset - 2017 | Trek | Mountain Bikes | 2017
+-- Trek Farley Carbon Frameset - 2018 | Trek | Mountain Bikes | 2018
+-- Trek Fuel EX 5 27.5 Plus - 2017 | Trek | Mountain Bikes | 2017
+-- Trek Fuel EX 5 Plus - 2018 | Trek | Mountain Bikes | 2018
+-- Trek Fuel EX 7 29 - 2018 | Trek | Mountain Bikes | 2018
+-- Trek Fuel EX 8 29 - 2016 | Trek | Mountain Bikes | 2016
+-- Trek Fuel EX 8 29 - 2018 | Trek | Mountain Bikes | 2018
+-- Trek Fuel EX 8 29 XT - 2018 | Trek | Mountain Bikes | 2018
+-- Trek Fuel EX 9.8 27.5 Plus - 2017 | Trek | Mountain Bikes | 2017
+-- Trek Fuel EX 9.8 29 - 2017 | Trek | Mountain Bikes | 2017
+-- Trek Kids' Dual Sport - 2018 | Trek | Mountain Bikes | 2018
+-- Trek Kids' Neko - 2018 | Trek | Mountain Bikes | 2018
+-- Trek Marlin 5 - 2018 | Trek | Mountain Bikes | 2018
+-- Trek Marlin 6 - 2018 | Trek | Mountain Bikes | 2018
+-- Trek Marlin 7 - 2017/2018 | Trek | Mountain Bikes | 2018
+-- Trek Procal AL Frameset - 2018 | Trek | Mountain Bikes | 2018
+-- Trek Procaliber 6 - 2018 | Trek | Mountain Bikes | 2018
+-- Trek Procaliber Frameset - 2018 | Trek | Mountain Bikes | 2018
+-- Trek Remedy 27.5 C Frameset - 2018 | Trek | Mountain Bikes | 2018
+-- Trek Remedy 29 Carbon Frameset - 2016 | Trek | Mountain Bikes | 2016
+-- Trek Remedy 7 27.5 - 2018 | Trek | Mountain Bikes | 2018
+-- Trek Remedy 9.8 - 2017 | Trek | Mountain Bikes | 2017
+-- Trek Remedy 9.8 27.5 - 2018 | Trek | Mountain Bikes | 2018
+-- Trek Session DH 27.5 Carbon Frameset - 2017 | Trek | Mountain Bikes | 2017
+-- Trek Slash 8 27.5 - 2016 | Trek | Mountain Bikes | 2016
+-- Trek Stache 5 - 2017 | Trek | Mountain Bikes | 2017
+-- Trek Stache 5 - 2018 | Trek | Mountain Bikes | 2018
+-- Trek Stache Carbon Frameset - 2018 | Trek | Mountain Bikes | 2018
+-- Trek Ticket S Frame - 2018 | Trek | Mountain Bikes | 2018
+-- Trek X-Caliber 7 - 2018 | Trek | Mountain Bikes | 2018
+-- Trek X-Caliber 8 - 2017 | Trek | Mountain Bikes | 2017
+-- Trek X-Caliber 8 - 2018 | Trek | Mountain Bikes | 2018
+-- Trek X-Caliber Frameset - 2018 | Trek | Mountain Bikes | 2018
+-- Surly ECR - 2018 | Surly | Road Bikes | 2018
+-- Surly ECR Frameset - 2018 | Surly | Road Bikes | 2018
+-- Surly Ogre Frameset - 2017 | Surly | Road Bikes | 2017
+-- Surly Pack Rat - 2018 | Surly | Road Bikes | 2018
+-- Surly Steamroller - 2017 | Surly | Road Bikes | 2017
+-- Surly Straggler - 2018 | Surly | Road Bikes | 2018
+-- Surly Straggler 650b - 2018 | Surly | Road Bikes | 2018
+-- Trek 1120 - 2018 | Trek | Road Bikes | 2018
+-- Trek Checkpoint ALR 4 Women's - 2019 | Trek | Road Bikes | 2019
+-- Trek Checkpoint ALR 5 - 2019 | Trek | Road Bikes | 2019
+-- Trek Checkpoint ALR 5 Women's - 2019 | Trek | Road Bikes | 2019
+-- Trek Checkpoint ALR Frameset - 2019 | Trek | Road Bikes | 2019
+-- Trek Checkpoint ALR Women's | Trek | Road Bikes | 2018
+-- Trek Checkpoint SL 5 Women's - 2019 | Trek | Road Bikes | 2019
+-- Trek Checkpoint SL 6 - 2019 | Trek | Road Bikes | 2019
+-- Trek CrossRip 1 - 2018 | Trek | Road Bikes | 2018
+-- Trek CrossRip 2 - 2018 | Trek | Road Bikes | 2018
+-- Trek Domane AL 2 - 2018 | Trek | Road Bikes | 2018
+-- Trek Domane AL 2 Women's - 2018 | Trek | Road Bikes | 2018
+-- Trek Domane AL 3 - 2018 | Trek | Road Bikes | 2018
+-- Trek Domane AL 3 Women's - 2018 | Trek | Road Bikes | 2018
+-- Trek Domane ALR 3 - 2018 | Trek | Road Bikes | 2018
+-- Trek Domane ALR 4 Disc - 2018 | Trek | Road Bikes | 2018
+-- Trek Domane ALR 4 Disc Women's - 2018 | Trek | Road Bikes | 2018
+-- Trek Domane ALR 5 Disc - 2018 | Trek | Road Bikes | 2018
+-- Trek Domane ALR 5 Gravel - 2018 | Trek | Road Bikes | 2018
+-- Trek Domane ALR Disc Frameset - 2018 | Trek | Road Bikes | 2018
+-- Trek Domane ALR Frameset - 2018 | Trek | Road Bikes | 2018
+-- Trek Domane S 5 Disc - 2017 | Trek | Road Bikes | 2017
+-- Trek Domane S 6 - 2017 | Trek | Road Bikes | 2017
+-- Trek Domane SL 5 - 2018 | Trek | Road Bikes | 2018
+-- Trek Domane SL 5 Disc - 2018 | Trek | Road Bikes | 2018
+-- Trek Domane SL 5 Disc Women's - 2018 | Trek | Road Bikes | 2018
+-- Trek Domane SL 5 Women's - 2018 | Trek | Road Bikes | 2018
+-- Trek Domane SL 6 - 2017 | Trek | Road Bikes | 2017
+-- Trek Domane SL 6 - 2018 | Trek | Road Bikes | 2018
+-- Trek Domane SL 6 Disc - 2018 | Trek | Road Bikes | 2018
+-- Trek Domane SL 7 Women's - 2018 | Trek | Road Bikes | 2018
+-- Trek Domane SL 8 Disc - 2018 | Trek | Road Bikes | 2018
+-- Trek Domane SL Disc Frameset - 2017 | Trek | Road Bikes | 2017
+-- Trek Domane SL Frameset - 2018 | Trek | Road Bikes | 2018
+-- Trek Domane SL Frameset Women's - 2018 | Trek | Road Bikes | 2018
+-- Trek Domane SLR 6 - 2018 | Trek | Road Bikes | 2018
+-- Trek Domane SLR 6 Disc - 2017 | Trek | Road Bikes | 2017
+-- Trek Domane SLR 6 Disc - 2018 | Trek | Road Bikes | 2018
+-- Trek Domane SLR 6 Disc Women's - 2018 | Trek | Road Bikes | 2018
+-- Trek Domane SLR 8 Disc - 2018 | Trek | Road Bikes | 2018
+-- Trek Domane SLR 9 Disc - 2018 | Trek | Road Bikes | 2018
+-- Trek Domane SLR Disc Frameset - 2018 | Trek | Road Bikes | 2018
+-- Trek Domane SLR Frameset - 2018 | Trek | Road Bikes | 2018
+-- Trek Emonda ALR 6 - 2018 | Trek | Road Bikes | 2018
+-- Trek Emonda S 4 - 2017 | Trek | Road Bikes | 2017
+-- Trek Emonda S 5 - 2017 | Trek | Road Bikes | 2017
+-- Trek Emonda SL 6 Disc - 2018 | Trek | Road Bikes | 2018
+-- Trek Emonda SL 7 - 2018 | Trek | Road Bikes | 2018
+-- Trek Emonda SLR 6 - 2018 | Trek | Road Bikes | 2018
+-- Trek Emonda SLR 8 - 2018 | Trek | Road Bikes | 2018
+-- Trek Madone 9 Frameset - 2018 | Trek | Road Bikes | 2018
+-- Trek Madone 9.2 - 2017 | Trek | Road Bikes | 2017
+-- Trek Silque SLR 7 Women's - 2017 | Trek | Road Bikes | 2017
+-- Trek Silque SLR 8 Women's - 2017 | Trek | Road Bikes | 2017
+
+-- Exercise 08. Join orders, stores, and staff. Show the date, store name, and full name of the
+-- employee who handled each order.
+-- Return: Order date, Store, Employee.
+SELECT o.order_date AS "Order date", s.store_name AS Store,
+       CONCAT(e.first_name, ' ', e.last_name) AS Employee
+FROM orders AS o
+INNER JOIN stores AS s ON s.store_id = o.store_id
+INNER JOIN staffs AS e ON e.staff_id = o.staff_id
+ORDER BY o.order_date, s.store_name, e.last_name;
+-- Expected result with the demo data (809 rows)
+-- Order date | Store | Employee
+-- 2016-01-03 | Santa Cruz Bikes | Genna Serrano
+-- 2016-01-04 | Baldwin Bikes | Marcelene Boyer
+-- 2016-01-04 | Baldwin Bikes | Marcelene Boyer
+-- 2016-01-04 | Baldwin Bikes | Venita Daniel
+-- 2016-01-05 | Baldwin Bikes | Marcelene Boyer
+-- 2016-01-05 | Baldwin Bikes | Venita Daniel
+-- 2016-01-05 | Santa Cruz Bikes | Mireya Copeland
+-- 2016-01-08 | Baldwin Bikes | Marcelene Boyer
+-- 2016-01-12 | Santa Cruz Bikes | Genna Serrano
+-- 2016-01-14 | Santa Cruz Bikes | Genna Serrano
+-- 2016-01-18 | Baldwin Bikes | Marcelene Boyer
+-- 2016-01-20 | Baldwin Bikes | Marcelene Boyer
+-- 2016-01-20 | Baldwin Bikes | Marcelene Boyer
+-- 2016-01-20 | Rowlett Bikes | Kali Vargas
+-- 2016-01-21 | Baldwin Bikes | Marcelene Boyer
+-- 2016-01-22 | Baldwin Bikes | Marcelene Boyer
+-- 2016-01-27 | Baldwin Bikes | Marcelene Boyer
+-- 2016-01-29 | Baldwin Bikes | Venita Daniel
+-- 2016-01-30 | Baldwin Bikes | Venita Daniel
+-- 2016-01-31 | Baldwin Bikes | Marcelene Boyer
+-- 2016-02-01 | Baldwin Bikes | Venita Daniel
+-- 2016-02-03 | Santa Cruz Bikes | Mireya Copeland
+-- 2016-02-04 | Baldwin Bikes | Marcelene Boyer
+-- 2016-02-04 | Baldwin Bikes | Marcelene Boyer
+-- 2016-02-05 | Baldwin Bikes | Marcelene Boyer
+-- 2016-02-06 | Baldwin Bikes | Venita Daniel
+-- 2016-02-07 | Baldwin Bikes | Marcelene Boyer
+-- 2016-02-08 | Baldwin Bikes | Marcelene Boyer
+-- 2016-02-09 | Baldwin Bikes | Venita Daniel
+-- 2016-02-10 | Baldwin Bikes | Venita Daniel
+-- 2016-02-11 | Baldwin Bikes | Venita Daniel
+-- 2016-02-16 | Baldwin Bikes | Venita Daniel
+-- 2016-02-17 | Baldwin Bikes | Marcelene Boyer
+-- 2016-02-17 | Santa Cruz Bikes | Genna Serrano
+-- 2016-02-18 | Baldwin Bikes | Marcelene Boyer
+-- 2016-02-19 | Santa Cruz Bikes | Genna Serrano
+-- 2016-02-20 | Baldwin Bikes | Venita Daniel
+-- 2016-02-21 | Baldwin Bikes | Marcelene Boyer
+-- 2016-02-21 | Baldwin Bikes | Marcelene Boyer
+-- 2016-02-21 | Baldwin Bikes | Venita Daniel
+-- 2016-02-21 | Rowlett Bikes | Kali Vargas
+-- 2016-02-23 | Baldwin Bikes | Venita Daniel
+-- 2016-02-25 | Santa Cruz Bikes | Mireya Copeland
+-- 2016-02-26 | Santa Cruz Bikes | Genna Serrano
+-- 2016-02-27 | Baldwin Bikes | Venita Daniel
+-- 2016-02-27 | Santa Cruz Bikes | Mireya Copeland
+-- 2016-02-28 | Baldwin Bikes | Venita Daniel
+-- 2016-02-29 | Rowlett Bikes | Layla Terrell
+-- 2016-03-01 | Baldwin Bikes | Venita Daniel
+-- 2016-03-01 | Rowlett Bikes | Kali Vargas
+-- 2016-03-03 | Santa Cruz Bikes | Mireya Copeland
+-- 2016-03-06 | Rowlett Bikes | Layla Terrell
+-- 2016-03-08 | Baldwin Bikes | Venita Daniel
+-- 2016-03-10 | Baldwin Bikes | Marcelene Boyer
+-- 2016-03-10 | Baldwin Bikes | Venita Daniel
+-- 2016-03-12 | Baldwin Bikes | Venita Daniel
+-- 2016-03-14 | Baldwin Bikes | Marcelene Boyer
+-- 2016-03-17 | Rowlett Bikes | Kali Vargas
+-- 2016-03-18 | Baldwin Bikes | Marcelene Boyer
+-- 2016-03-19 | Baldwin Bikes | Marcelene Boyer
+-- 2016-03-20 | Santa Cruz Bikes | Genna Serrano
+-- 2016-03-21 | Baldwin Bikes | Venita Daniel
+-- 2016-03-23 | Baldwin Bikes | Venita Daniel
+-- 2016-03-23 | Baldwin Bikes | Venita Daniel
+-- 2016-03-26 | Santa Cruz Bikes | Genna Serrano
+-- 2016-03-28 | Baldwin Bikes | Marcelene Boyer
+-- 2016-03-28 | Baldwin Bikes | Venita Daniel
+-- 2016-04-02 | Baldwin Bikes | Marcelene Boyer
+-- 2016-04-04 | Baldwin Bikes | Venita Daniel
+-- 2016-04-04 | Rowlett Bikes | Layla Terrell
+-- 2016-04-06 | Baldwin Bikes | Venita Daniel
+-- 2016-04-07 | Baldwin Bikes | Venita Daniel
+-- 2016-04-08 | Baldwin Bikes | Marcelene Boyer
+-- 2016-04-08 | Baldwin Bikes | Venita Daniel
+-- 2016-04-09 | Santa Cruz Bikes | Genna Serrano
+-- 2016-04-10 | Baldwin Bikes | Venita Daniel
+-- 2016-04-11 | Baldwin Bikes | Venita Daniel
+-- 2016-04-11 | Rowlett Bikes | Kali Vargas
+-- 2016-04-12 | Baldwin Bikes | Venita Daniel
+-- 2016-04-13 | Baldwin Bikes | Marcelene Boyer
+-- 2016-04-18 | Baldwin Bikes | Marcelene Boyer
+-- 2016-04-19 | Baldwin Bikes | Venita Daniel
+-- 2016-04-19 | Baldwin Bikes | Venita Daniel
+-- 2016-04-22 | Baldwin Bikes | Marcelene Boyer
+-- 2016-04-22 | Baldwin Bikes | Marcelene Boyer
+-- 2016-04-23 | Santa Cruz Bikes | Mireya Copeland
+-- 2016-04-27 | Santa Cruz Bikes | Mireya Copeland
+-- 2016-04-28 | Baldwin Bikes | Venita Daniel
+-- 2016-04-28 | Baldwin Bikes | Venita Daniel
+-- 2016-04-28 | Santa Cruz Bikes | Genna Serrano
+-- 2016-04-30 | Baldwin Bikes | Venita Daniel
+-- 2016-05-01 | Baldwin Bikes | Venita Daniel
+-- 2016-05-01 | Rowlett Bikes | Layla Terrell
+-- 2016-05-04 | Baldwin Bikes | Marcelene Boyer
+-- 2016-05-04 | Rowlett Bikes | Layla Terrell
+-- 2016-05-05 | Baldwin Bikes | Venita Daniel
+-- 2016-05-06 | Baldwin Bikes | Venita Daniel
+-- 2016-05-07 | Baldwin Bikes | Marcelene Boyer
+-- 2016-05-07 | Baldwin Bikes | Marcelene Boyer
+-- 2016-05-07 | Baldwin Bikes | Marcelene Boyer
+-- 2016-05-08 | Baldwin Bikes | Marcelene Boyer
+-- 2016-05-08 | Rowlett Bikes | Kali Vargas
+-- 2016-05-10 | Baldwin Bikes | Marcelene Boyer
+-- 2016-05-15 | Baldwin Bikes | Venita Daniel
+-- 2016-05-17 | Baldwin Bikes | Venita Daniel
+-- 2016-05-17 | Baldwin Bikes | Venita Daniel
+-- 2016-05-17 | Santa Cruz Bikes | Mireya Copeland
+-- 2016-05-17 | Santa Cruz Bikes | Genna Serrano
+-- 2016-05-19 | Baldwin Bikes | Marcelene Boyer
+-- 2016-05-19 | Baldwin Bikes | Marcelene Boyer
+-- 2016-05-21 | Baldwin Bikes | Marcelene Boyer
+-- 2016-05-22 | Baldwin Bikes | Marcelene Boyer
+-- 2016-05-25 | Baldwin Bikes | Marcelene Boyer
+-- 2016-05-25 | Baldwin Bikes | Venita Daniel
+-- 2016-05-27 | Baldwin Bikes | Venita Daniel
+-- 2016-05-27 | Rowlett Bikes | Layla Terrell
+-- 2016-05-27 | Rowlett Bikes | Kali Vargas
+-- 2016-05-28 | Baldwin Bikes | Marcelene Boyer
+-- 2016-06-01 | Baldwin Bikes | Venita Daniel
+-- 2016-06-01 | Rowlett Bikes | Kali Vargas
+-- 2016-06-03 | Baldwin Bikes | Venita Daniel
+-- 2016-06-03 | Baldwin Bikes | Venita Daniel
+-- 2016-06-05 | Santa Cruz Bikes | Genna Serrano
+-- 2016-06-08 | Rowlett Bikes | Layla Terrell
+-- 2016-06-09 | Baldwin Bikes | Marcelene Boyer
+-- 2016-06-10 | Baldwin Bikes | Venita Daniel
+-- 2016-06-10 | Santa Cruz Bikes | Genna Serrano
+-- 2016-06-11 | Santa Cruz Bikes | Genna Serrano
+-- 2016-06-12 | Baldwin Bikes | Venita Daniel
+-- 2016-06-13 | Baldwin Bikes | Venita Daniel
+-- 2016-06-15 | Baldwin Bikes | Venita Daniel
+-- 2016-06-16 | Baldwin Bikes | Venita Daniel
+-- 2016-06-17 | Baldwin Bikes | Venita Daniel
+-- 2016-06-20 | Santa Cruz Bikes | Genna Serrano
+-- 2016-06-21 | Baldwin Bikes | Marcelene Boyer
+-- 2016-06-21 | Baldwin Bikes | Venita Daniel
+-- 2016-06-22 | Rowlett Bikes | Layla Terrell
+-- 2016-06-25 | Baldwin Bikes | Marcelene Boyer
+-- 2016-06-25 | Baldwin Bikes | Marcelene Boyer
+-- 2016-06-27 | Baldwin Bikes | Marcelene Boyer
+-- 2016-06-29 | Rowlett Bikes | Layla Terrell
+-- 2016-07-01 | Baldwin Bikes | Venita Daniel
+-- 2016-07-01 | Baldwin Bikes | Venita Daniel
+-- 2016-07-04 | Baldwin Bikes | Marcelene Boyer
+-- 2016-07-04 | Rowlett Bikes | Layla Terrell
+-- 2016-07-05 | Baldwin Bikes | Marcelene Boyer
+-- 2016-07-07 | Baldwin Bikes | Venita Daniel
+-- 2016-07-09 | Baldwin Bikes | Marcelene Boyer
+-- 2016-07-09 | Baldwin Bikes | Venita Daniel
+-- 2016-07-11 | Baldwin Bikes | Marcelene Boyer
+-- 2016-07-11 | Baldwin Bikes | Marcelene Boyer
+-- 2016-07-12 | Santa Cruz Bikes | Mireya Copeland
+-- 2016-07-13 | Baldwin Bikes | Marcelene Boyer
+-- 2016-07-14 | Rowlett Bikes | Layla Terrell
+-- 2016-07-17 | Baldwin Bikes | Venita Daniel
+-- 2016-07-17 | Baldwin Bikes | Venita Daniel
+-- 2016-07-19 | Baldwin Bikes | Marcelene Boyer
+-- 2016-07-19 | Baldwin Bikes | Marcelene Boyer
+-- 2016-07-20 | Baldwin Bikes | Marcelene Boyer
+-- 2016-07-20 | Rowlett Bikes | Layla Terrell
+-- 2016-07-21 | Baldwin Bikes | Marcelene Boyer
+-- 2016-07-24 | Baldwin Bikes | Marcelene Boyer
+-- 2016-07-24 | Baldwin Bikes | Marcelene Boyer
+-- 2016-07-24 | Baldwin Bikes | Marcelene Boyer
+-- 2016-07-24 | Baldwin Bikes | Venita Daniel
+-- 2016-07-25 | Baldwin Bikes | Marcelene Boyer
+-- 2016-07-25 | Baldwin Bikes | Venita Daniel
+-- 2016-07-26 | Baldwin Bikes | Venita Daniel
+-- 2016-07-28 | Baldwin Bikes | Venita Daniel
+-- 2016-07-31 | Baldwin Bikes | Venita Daniel
+-- 2016-07-31 | Baldwin Bikes | Venita Daniel
+-- 2016-08-01 | Baldwin Bikes | Marcelene Boyer
+-- 2016-08-01 | Rowlett Bikes | Layla Terrell
+-- 2016-08-03 | Rowlett Bikes | Kali Vargas
+-- 2016-08-03 | Santa Cruz Bikes | Genna Serrano
+-- 2016-08-04 | Baldwin Bikes | Marcelene Boyer
+-- 2016-08-05 | Rowlett Bikes | Kali Vargas
+-- 2016-08-07 | Baldwin Bikes | Venita Daniel
+-- 2016-08-13 | Baldwin Bikes | Marcelene Boyer
+-- 2016-08-14 | Baldwin Bikes | Venita Daniel
+-- 2016-08-15 | Baldwin Bikes | Venita Daniel
+-- 2016-08-15 | Santa Cruz Bikes | Genna Serrano
+-- 2016-08-16 | Baldwin Bikes | Venita Daniel
+-- 2016-08-17 | Baldwin Bikes | Marcelene Boyer
+-- 2016-08-17 | Baldwin Bikes | Marcelene Boyer
+-- 2016-08-17 | Baldwin Bikes | Venita Daniel
+-- 2016-08-18 | Baldwin Bikes | Venita Daniel
+-- 2016-08-19 | Baldwin Bikes | Venita Daniel
+-- 2016-08-19 | Baldwin Bikes | Venita Daniel
+-- 2016-08-20 | Baldwin Bikes | Marcelene Boyer
+-- 2016-08-20 | Baldwin Bikes | Venita Daniel
+-- 2016-08-20 | Rowlett Bikes | Kali Vargas
+-- 2016-08-21 | Rowlett Bikes | Kali Vargas
+-- 2016-08-23 | Rowlett Bikes | Layla Terrell
+-- 2016-08-27 | Baldwin Bikes | Marcelene Boyer
+-- 2016-08-29 | Baldwin Bikes | Venita Daniel
+-- 2016-08-29 | Santa Cruz Bikes | Mireya Copeland
+-- 2016-08-30 | Baldwin Bikes | Marcelene Boyer
+-- 2016-08-31 | Baldwin Bikes | Marcelene Boyer
+-- 2016-08-31 | Baldwin Bikes | Venita Daniel
+-- 2016-08-31 | Baldwin Bikes | Venita Daniel
+-- 2016-08-31 | Santa Cruz Bikes | Genna Serrano
+-- 2016-09-01 | Baldwin Bikes | Marcelene Boyer
+-- 2016-09-01 | Baldwin Bikes | Venita Daniel
+-- 2016-09-01 | Rowlett Bikes | Kali Vargas
+-- 2016-09-01 | Santa Cruz Bikes | Mireya Copeland
+-- 2016-09-02 | Baldwin Bikes | Marcelene Boyer
+-- 2016-09-02 | Santa Cruz Bikes | Genna Serrano
+-- 2016-09-02 | Santa Cruz Bikes | Genna Serrano
+-- 2016-09-03 | Baldwin Bikes | Venita Daniel
+-- 2016-09-03 | Baldwin Bikes | Venita Daniel
+-- 2016-09-03 | Baldwin Bikes | Venita Daniel
+-- 2016-09-04 | Rowlett Bikes | Kali Vargas
+-- 2016-09-05 | Santa Cruz Bikes | Genna Serrano
+-- 2016-09-05 | Santa Cruz Bikes | Genna Serrano
+-- 2016-09-06 | Baldwin Bikes | Marcelene Boyer
+-- 2016-09-08 | Santa Cruz Bikes | Genna Serrano
+-- 2016-09-10 | Rowlett Bikes | Kali Vargas
+-- 2016-09-12 | Baldwin Bikes | Marcelene Boyer
+-- 2016-09-14 | Rowlett Bikes | Layla Terrell
+-- 2016-09-16 | Baldwin Bikes | Venita Daniel
+-- 2016-09-18 | Baldwin Bikes | Marcelene Boyer
+-- 2016-09-19 | Baldwin Bikes | Venita Daniel
+-- 2016-09-19 | Santa Cruz Bikes | Mireya Copeland
+-- 2016-09-21 | Baldwin Bikes | Venita Daniel
+-- 2016-09-21 | Baldwin Bikes | Venita Daniel
+-- 2016-09-22 | Baldwin Bikes | Venita Daniel
+-- 2016-09-23 | Baldwin Bikes | Marcelene Boyer
+-- 2016-09-23 | Baldwin Bikes | Venita Daniel
+-- 2016-09-26 | Baldwin Bikes | Venita Daniel
+-- 2016-09-27 | Rowlett Bikes | Kali Vargas
+-- 2016-09-28 | Baldwin Bikes | Venita Daniel
+-- 2016-09-28 | Baldwin Bikes | Venita Daniel
+-- 2016-09-28 | Rowlett Bikes | Kali Vargas
+-- 2016-09-29 | Baldwin Bikes | Venita Daniel
+-- 2016-09-29 | Santa Cruz Bikes | Genna Serrano
+-- 2016-09-30 | Baldwin Bikes | Venita Daniel
+-- 2016-09-30 | Baldwin Bikes | Venita Daniel
+-- 2016-09-30 | Santa Cruz Bikes | Genna Serrano
+-- 2016-09-30 | Santa Cruz Bikes | Genna Serrano
+-- 2016-10-01 | Baldwin Bikes | Marcelene Boyer
+-- 2016-10-01 | Baldwin Bikes | Venita Daniel
+-- 2016-10-02 | Baldwin Bikes | Venita Daniel
+-- 2016-10-03 | Baldwin Bikes | Marcelene Boyer
+-- 2016-10-04 | Santa Cruz Bikes | Genna Serrano
+-- 2016-10-06 | Baldwin Bikes | Marcelene Boyer
+-- 2016-10-06 | Baldwin Bikes | Marcelene Boyer
+-- 2016-10-09 | Baldwin Bikes | Marcelene Boyer
+-- 2016-10-09 | Santa Cruz Bikes | Mireya Copeland
+-- 2016-10-10 | Baldwin Bikes | Marcelene Boyer
+-- 2016-10-10 | Baldwin Bikes | Marcelene Boyer
+-- 2016-10-11 | Baldwin Bikes | Marcelene Boyer
+-- 2016-10-11 | Baldwin Bikes | Venita Daniel
+-- 2016-10-11 | Santa Cruz Bikes | Mireya Copeland
+-- 2016-10-13 | Baldwin Bikes | Marcelene Boyer
+-- 2016-10-14 | Baldwin Bikes | Marcelene Boyer
+-- 2016-10-15 | Baldwin Bikes | Marcelene Boyer
+-- 2016-10-17 | Baldwin Bikes | Venita Daniel
+-- 2016-10-19 | Baldwin Bikes | Venita Daniel
+-- 2016-10-19 | Baldwin Bikes | Venita Daniel
+-- 2016-10-21 | Baldwin Bikes | Marcelene Boyer
+-- 2016-10-21 | Baldwin Bikes | Marcelene Boyer
+-- 2016-10-22 | Baldwin Bikes | Venita Daniel
+-- 2016-10-24 | Baldwin Bikes | Marcelene Boyer
+-- 2016-10-26 | Baldwin Bikes | Marcelene Boyer
+-- 2016-10-26 | Santa Cruz Bikes | Genna Serrano
+-- 2016-10-28 | Baldwin Bikes | Venita Daniel
+-- 2016-10-29 | Baldwin Bikes | Venita Daniel
+-- 2016-10-29 | Baldwin Bikes | Venita Daniel
+-- 2016-10-29 | Rowlett Bikes | Layla Terrell
+-- 2016-10-31 | Santa Cruz Bikes | Genna Serrano
+-- 2016-11-02 | Baldwin Bikes | Marcelene Boyer
+-- 2016-11-02 | Baldwin Bikes | Venita Daniel
+-- 2016-11-04 | Baldwin Bikes | Venita Daniel
+-- 2016-11-06 | Baldwin Bikes | Venita Daniel
+-- 2016-11-09 | Rowlett Bikes | Kali Vargas
+-- 2016-11-12 | Rowlett Bikes | Layla Terrell
+-- 2016-11-13 | Rowlett Bikes | Layla Terrell
+-- 2016-11-13 | Santa Cruz Bikes | Genna Serrano
+-- 2016-11-18 | Baldwin Bikes | Marcelene Boyer
+-- 2016-11-20 | Baldwin Bikes | Marcelene Boyer
+-- 2016-11-20 | Baldwin Bikes | Venita Daniel
+-- 2016-11-22 | Santa Cruz Bikes | Mireya Copeland
+-- 2016-11-23 | Baldwin Bikes | Marcelene Boyer
+-- 2016-11-23 | Baldwin Bikes | Marcelene Boyer
+-- 2016-11-24 | Baldwin Bikes | Marcelene Boyer
+-- 2016-11-24 | Santa Cruz Bikes | Mireya Copeland
+-- 2016-11-27 | Rowlett Bikes | Kali Vargas
+-- 2016-11-30 | Santa Cruz Bikes | Genna Serrano
+-- 2016-12-03 | Santa Cruz Bikes | Genna Serrano
+-- 2016-12-04 | Baldwin Bikes | Venita Daniel
+-- 2016-12-04 | Baldwin Bikes | Venita Daniel
+-- 2016-12-06 | Baldwin Bikes | Venita Daniel
+-- 2016-12-08 | Baldwin Bikes | Marcelene Boyer
+-- 2016-12-09 | Baldwin Bikes | Marcelene Boyer
+-- 2016-12-09 | Baldwin Bikes | Marcelene Boyer
+-- 2016-12-09 | Baldwin Bikes | Venita Daniel
+-- 2016-12-10 | Baldwin Bikes | Venita Daniel
+-- 2016-12-11 | Baldwin Bikes | Marcelene Boyer
+-- 2016-12-12 | Santa Cruz Bikes | Genna Serrano
+-- 2016-12-13 | Baldwin Bikes | Marcelene Boyer
+-- 2016-12-15 | Baldwin Bikes | Venita Daniel
+-- 2016-12-16 | Baldwin Bikes | Venita Daniel
+-- 2016-12-20 | Baldwin Bikes | Marcelene Boyer
+-- 2016-12-21 | Baldwin Bikes | Marcelene Boyer
+-- 2016-12-21 | Baldwin Bikes | Venita Daniel
+-- 2016-12-22 | Baldwin Bikes | Venita Daniel
+-- 2016-12-23 | Baldwin Bikes | Venita Daniel
+-- 2016-12-24 | Baldwin Bikes | Marcelene Boyer
+-- 2016-12-25 | Baldwin Bikes | Marcelene Boyer
+-- 2016-12-25 | Santa Cruz Bikes | Mireya Copeland
+-- 2016-12-28 | Rowlett Bikes | Kali Vargas
+-- 2016-12-29 | Baldwin Bikes | Marcelene Boyer
+-- 2016-12-30 | Baldwin Bikes | Marcelene Boyer
+-- 2017-01-03 | Baldwin Bikes | Marcelene Boyer
+-- 2017-01-03 | Santa Cruz Bikes | Mireya Copeland
+-- 2017-01-04 | Baldwin Bikes | Venita Daniel
+-- 2017-01-06 | Baldwin Bikes | Marcelene Boyer
+-- 2017-01-07 | Santa Cruz Bikes | Genna Serrano
+-- 2017-01-08 | Baldwin Bikes | Marcelene Boyer
+-- 2017-01-08 | Santa Cruz Bikes | Genna Serrano
+-- 2017-01-09 | Baldwin Bikes | Marcelene Boyer
+-- 2017-01-09 | Baldwin Bikes | Venita Daniel
+-- 2017-01-10 | Santa Cruz Bikes | Genna Serrano
+-- 2017-01-11 | Santa Cruz Bikes | Mireya Copeland
+-- 2017-01-14 | Santa Cruz Bikes | Mireya Copeland
+-- 2017-01-16 | Baldwin Bikes | Venita Daniel
+-- 2017-01-17 | Baldwin Bikes | Venita Daniel
+-- 2017-01-17 | Santa Cruz Bikes | Mireya Copeland
+-- 2017-01-18 | Baldwin Bikes | Marcelene Boyer
+-- 2017-01-20 | Baldwin Bikes | Venita Daniel
+-- 2017-01-21 | Baldwin Bikes | Marcelene Boyer
+-- 2017-01-21 | Baldwin Bikes | Venita Daniel
+-- 2017-01-22 | Rowlett Bikes | Kali Vargas
+-- 2017-01-24 | Baldwin Bikes | Marcelene Boyer
+-- 2017-01-25 | Baldwin Bikes | Venita Daniel
+-- 2017-01-27 | Baldwin Bikes | Marcelene Boyer
+-- 2017-01-28 | Baldwin Bikes | Venita Daniel
+-- 2017-01-28 | Baldwin Bikes | Venita Daniel
+-- 2017-01-29 | Santa Cruz Bikes | Genna Serrano
+-- 2017-01-31 | Baldwin Bikes | Venita Daniel
+-- 2017-02-02 | Baldwin Bikes | Venita Daniel
+-- 2017-02-05 | Baldwin Bikes | Venita Daniel
+-- 2017-02-05 | Baldwin Bikes | Venita Daniel
+-- 2017-02-05 | Santa Cruz Bikes | Genna Serrano
+-- 2017-02-05 | Santa Cruz Bikes | Genna Serrano
+-- 2017-02-06 | Rowlett Bikes | Layla Terrell
+-- 2017-02-06 | Santa Cruz Bikes | Mireya Copeland
+-- 2017-02-07 | Baldwin Bikes | Marcelene Boyer
+-- 2017-02-07 | Rowlett Bikes | Layla Terrell
+-- 2017-02-08 | Baldwin Bikes | Marcelene Boyer
+-- 2017-02-08 | Baldwin Bikes | Venita Daniel
+-- 2017-02-08 | Santa Cruz Bikes | Genna Serrano
+-- 2017-02-09 | Baldwin Bikes | Venita Daniel
+-- 2017-02-09 | Santa Cruz Bikes | Mireya Copeland
+-- 2017-02-10 | Santa Cruz Bikes | Mireya Copeland
+-- 2017-02-13 | Baldwin Bikes | Marcelene Boyer
+-- 2017-02-13 | Rowlett Bikes | Kali Vargas
+-- 2017-02-15 | Baldwin Bikes | Marcelene Boyer
+-- 2017-02-15 | Baldwin Bikes | Marcelene Boyer
+-- 2017-02-16 | Baldwin Bikes | Marcelene Boyer
+-- 2017-02-18 | Baldwin Bikes | Venita Daniel
+-- 2017-02-19 | Baldwin Bikes | Marcelene Boyer
+-- 2017-02-19 | Baldwin Bikes | Marcelene Boyer
+-- 2017-02-19 | Baldwin Bikes | Marcelene Boyer
+-- 2017-02-19 | Rowlett Bikes | Layla Terrell
+-- 2017-02-20 | Baldwin Bikes | Venita Daniel
+-- 2017-02-25 | Rowlett Bikes | Layla Terrell
+-- 2017-02-26 | Rowlett Bikes | Layla Terrell
+-- 2017-02-27 | Baldwin Bikes | Marcelene Boyer
+-- 2017-02-27 | Rowlett Bikes | Layla Terrell
+-- 2017-02-28 | Baldwin Bikes | Marcelene Boyer
+-- 2017-02-28 | Rowlett Bikes | Kali Vargas
+-- 2017-02-28 | Santa Cruz Bikes | Mireya Copeland
+-- 2017-03-01 | Baldwin Bikes | Marcelene Boyer
+-- 2017-03-01 | Baldwin Bikes | Venita Daniel
+-- 2017-03-01 | Baldwin Bikes | Venita Daniel
+-- 2017-03-03 | Santa Cruz Bikes | Genna Serrano
+-- 2017-03-04 | Baldwin Bikes | Venita Daniel
+-- 2017-03-04 | Rowlett Bikes | Kali Vargas
+-- 2017-03-05 | Baldwin Bikes | Marcelene Boyer
+-- 2017-03-07 | Baldwin Bikes | Marcelene Boyer
+-- 2017-03-09 | Baldwin Bikes | Marcelene Boyer
+-- 2017-03-09 | Baldwin Bikes | Venita Daniel
+-- 2017-03-09 | Baldwin Bikes | Venita Daniel
+-- 2017-03-09 | Santa Cruz Bikes | Mireya Copeland
+-- 2017-03-12 | Baldwin Bikes | Marcelene Boyer
+-- 2017-03-13 | Baldwin Bikes | Marcelene Boyer
+-- 2017-03-13 | Baldwin Bikes | Marcelene Boyer
+-- 2017-03-15 | Baldwin Bikes | Marcelene Boyer
+-- 2017-03-15 | Baldwin Bikes | Marcelene Boyer
+-- 2017-03-15 | Baldwin Bikes | Venita Daniel
+-- 2017-03-16 | Santa Cruz Bikes | Mireya Copeland
+-- 2017-03-18 | Rowlett Bikes | Layla Terrell
+-- 2017-03-18 | Rowlett Bikes | Layla Terrell
+-- 2017-03-18 | Santa Cruz Bikes | Mireya Copeland
+-- 2017-03-20 | Baldwin Bikes | Marcelene Boyer
+-- 2017-03-23 | Baldwin Bikes | Marcelene Boyer
+-- 2017-03-23 | Baldwin Bikes | Venita Daniel
+-- 2017-03-23 | Rowlett Bikes | Layla Terrell
+-- 2017-03-27 | Santa Cruz Bikes | Genna Serrano
+-- 2017-03-28 | Rowlett Bikes | Kali Vargas
+-- 2017-03-28 | Santa Cruz Bikes | Mireya Copeland
+-- 2017-03-29 | Baldwin Bikes | Marcelene Boyer
+-- 2017-03-31 | Baldwin Bikes | Marcelene Boyer
+-- 2017-03-31 | Baldwin Bikes | Venita Daniel
+-- 2017-04-01 | Rowlett Bikes | Layla Terrell
+-- 2017-04-01 | Rowlett Bikes | Kali Vargas
+-- 2017-04-03 | Baldwin Bikes | Marcelene Boyer
+-- 2017-04-04 | Rowlett Bikes | Layla Terrell
+-- 2017-04-07 | Baldwin Bikes | Marcelene Boyer
+-- 2017-04-07 | Baldwin Bikes | Venita Daniel
+-- 2017-04-07 | Baldwin Bikes | Venita Daniel
+-- 2017-04-09 | Baldwin Bikes | Venita Daniel
+-- 2017-04-11 | Baldwin Bikes | Marcelene Boyer
+-- 2017-04-11 | Baldwin Bikes | Venita Daniel
+-- 2017-04-12 | Baldwin Bikes | Marcelene Boyer
+-- 2017-04-12 | Baldwin Bikes | Venita Daniel
+-- 2017-04-14 | Baldwin Bikes | Venita Daniel
+-- 2017-04-15 | Baldwin Bikes | Marcelene Boyer
+-- 2017-04-17 | Baldwin Bikes | Marcelene Boyer
+-- 2017-04-18 | Baldwin Bikes | Venita Daniel
+-- 2017-04-21 | Rowlett Bikes | Layla Terrell
+-- 2017-04-22 | Baldwin Bikes | Marcelene Boyer
+-- 2017-04-22 | Baldwin Bikes | Marcelene Boyer
+-- 2017-04-24 | Baldwin Bikes | Venita Daniel
+-- 2017-04-25 | Baldwin Bikes | Marcelene Boyer
+-- 2017-04-27 | Baldwin Bikes | Venita Daniel
+-- 2017-04-27 | Baldwin Bikes | Venita Daniel
+-- 2017-04-27 | Rowlett Bikes | Kali Vargas
+-- 2017-04-28 | Baldwin Bikes | Marcelene Boyer
+-- 2017-04-28 | Baldwin Bikes | Venita Daniel
+-- 2017-04-29 | Baldwin Bikes | Marcelene Boyer
+-- 2017-05-01 | Baldwin Bikes | Marcelene Boyer
+-- 2017-05-01 | Santa Cruz Bikes | Genna Serrano
+-- 2017-05-01 | Santa Cruz Bikes | Genna Serrano
+-- 2017-05-05 | Baldwin Bikes | Venita Daniel
+-- 2017-05-05 | Santa Cruz Bikes | Genna Serrano
+-- 2017-05-07 | Santa Cruz Bikes | Genna Serrano
+-- 2017-05-08 | Baldwin Bikes | Venita Daniel
+-- 2017-05-09 | Baldwin Bikes | Marcelene Boyer
+-- 2017-05-11 | Baldwin Bikes | Marcelene Boyer
+-- 2017-05-13 | Baldwin Bikes | Marcelene Boyer
+-- 2017-05-13 | Rowlett Bikes | Kali Vargas
+-- 2017-05-13 | Santa Cruz Bikes | Mireya Copeland
+-- 2017-05-14 | Baldwin Bikes | Venita Daniel
+-- 2017-05-14 | Rowlett Bikes | Kali Vargas
+-- 2017-05-15 | Baldwin Bikes | Marcelene Boyer
+-- 2017-05-15 | Baldwin Bikes | Marcelene Boyer
+-- 2017-05-15 | Baldwin Bikes | Venita Daniel
+-- 2017-05-18 | Baldwin Bikes | Marcelene Boyer
+-- 2017-05-19 | Rowlett Bikes | Layla Terrell
+-- 2017-05-20 | Baldwin Bikes | Marcelene Boyer
+-- 2017-05-20 | Baldwin Bikes | Marcelene Boyer
+-- 2017-05-20 | Santa Cruz Bikes | Mireya Copeland
+-- 2017-05-21 | Baldwin Bikes | Venita Daniel
+-- 2017-05-23 | Baldwin Bikes | Marcelene Boyer
+-- 2017-05-23 | Baldwin Bikes | Venita Daniel
+-- 2017-05-23 | Santa Cruz Bikes | Mireya Copeland
+-- 2017-05-24 | Santa Cruz Bikes | Mireya Copeland
+-- 2017-05-25 | Baldwin Bikes | Venita Daniel
+-- 2017-05-26 | Baldwin Bikes | Marcelene Boyer
+-- 2017-05-27 | Santa Cruz Bikes | Mireya Copeland
+-- 2017-05-28 | Baldwin Bikes | Marcelene Boyer
+-- 2017-05-30 | Baldwin Bikes | Venita Daniel
+-- 2017-05-30 | Baldwin Bikes | Venita Daniel
+-- 2017-05-31 | Baldwin Bikes | Marcelene Boyer
+-- 2017-06-02 | Baldwin Bikes | Venita Daniel
+-- 2017-06-02 | Rowlett Bikes | Kali Vargas
+-- 2017-06-03 | Santa Cruz Bikes | Mireya Copeland
+-- 2017-06-03 | Santa Cruz Bikes | Mireya Copeland
+-- 2017-06-05 | Baldwin Bikes | Marcelene Boyer
+-- 2017-06-05 | Rowlett Bikes | Layla Terrell
+-- 2017-06-07 | Baldwin Bikes | Marcelene Boyer
+-- 2017-06-07 | Baldwin Bikes | Marcelene Boyer
+-- 2017-06-07 | Baldwin Bikes | Marcelene Boyer
+-- 2017-06-10 | Baldwin Bikes | Marcelene Boyer
+-- 2017-06-13 | Baldwin Bikes | Marcelene Boyer
+-- 2017-06-13 | Baldwin Bikes | Marcelene Boyer
+-- 2017-06-14 | Baldwin Bikes | Marcelene Boyer
+-- 2017-06-14 | Baldwin Bikes | Venita Daniel
+-- 2017-06-14 | Santa Cruz Bikes | Genna Serrano
+-- 2017-06-15 | Baldwin Bikes | Marcelene Boyer
+-- 2017-06-16 | Baldwin Bikes | Marcelene Boyer
+-- 2017-06-16 | Baldwin Bikes | Venita Daniel
+-- 2017-06-16 | Santa Cruz Bikes | Genna Serrano
+-- 2017-06-17 | Baldwin Bikes | Marcelene Boyer
+-- 2017-06-18 | Baldwin Bikes | Venita Daniel
+-- 2017-06-18 | Santa Cruz Bikes | Mireya Copeland
+-- 2017-06-19 | Baldwin Bikes | Marcelene Boyer
+-- 2017-06-19 | Baldwin Bikes | Venita Daniel
+-- 2017-06-20 | Baldwin Bikes | Marcelene Boyer
+-- 2017-06-20 | Rowlett Bikes | Kali Vargas
+-- 2017-06-21 | Baldwin Bikes | Marcelene Boyer
+-- 2017-06-21 | Baldwin Bikes | Marcelene Boyer
+-- 2017-06-21 | Rowlett Bikes | Layla Terrell
+-- 2017-06-22 | Baldwin Bikes | Venita Daniel
+-- 2017-06-22 | Rowlett Bikes | Kali Vargas
+-- 2017-06-23 | Baldwin Bikes | Venita Daniel
+-- 2017-06-24 | Baldwin Bikes | Marcelene Boyer
+-- 2017-06-25 | Baldwin Bikes | Marcelene Boyer
+-- 2017-06-25 | Rowlett Bikes | Layla Terrell
+-- 2017-06-26 | Baldwin Bikes | Marcelene Boyer
+-- 2017-06-26 | Baldwin Bikes | Venita Daniel
+-- 2017-06-26 | Rowlett Bikes | Layla Terrell
+-- 2017-06-27 | Baldwin Bikes | Venita Daniel
+-- 2017-06-30 | Baldwin Bikes | Venita Daniel
+-- 2017-07-02 | Baldwin Bikes | Marcelene Boyer
+-- 2017-07-02 | Baldwin Bikes | Marcelene Boyer
+-- 2017-07-06 | Santa Cruz Bikes | Mireya Copeland
+-- 2017-07-07 | Baldwin Bikes | Venita Daniel
+-- 2017-07-11 | Santa Cruz Bikes | Mireya Copeland
+-- 2017-07-11 | Santa Cruz Bikes | Mireya Copeland
+-- 2017-07-12 | Baldwin Bikes | Marcelene Boyer
+-- 2017-07-13 | Baldwin Bikes | Marcelene Boyer
+-- 2017-07-14 | Santa Cruz Bikes | Genna Serrano
+-- 2017-07-15 | Baldwin Bikes | Venita Daniel
+-- 2017-07-15 | Baldwin Bikes | Venita Daniel
+-- 2017-07-16 | Baldwin Bikes | Marcelene Boyer
+-- 2017-07-16 | Baldwin Bikes | Marcelene Boyer
+-- 2017-07-16 | Rowlett Bikes | Kali Vargas
+-- 2017-07-18 | Baldwin Bikes | Venita Daniel
+-- 2017-07-18 | Santa Cruz Bikes | Genna Serrano
+-- 2017-07-19 | Baldwin Bikes | Marcelene Boyer
+-- 2017-07-22 | Baldwin Bikes | Venita Daniel
+-- 2017-07-23 | Baldwin Bikes | Marcelene Boyer
+-- 2017-07-23 | Baldwin Bikes | Marcelene Boyer
+-- 2017-07-23 | Baldwin Bikes | Venita Daniel
+-- 2017-07-27 | Baldwin Bikes | Venita Daniel
+-- 2017-07-30 | Baldwin Bikes | Venita Daniel
+-- 2017-07-30 | Baldwin Bikes | Venita Daniel
+-- 2017-07-30 | Santa Cruz Bikes | Mireya Copeland
+-- 2017-08-02 | Baldwin Bikes | Venita Daniel
+-- 2017-08-07 | Baldwin Bikes | Venita Daniel
+-- 2017-08-07 | Rowlett Bikes | Layla Terrell
+-- 2017-08-07 | Rowlett Bikes | Kali Vargas
+-- 2017-08-10 | Baldwin Bikes | Marcelene Boyer
+-- 2017-08-10 | Baldwin Bikes | Venita Daniel
+-- 2017-08-12 | Baldwin Bikes | Marcelene Boyer
+-- 2017-08-12 | Baldwin Bikes | Venita Daniel
+-- 2017-08-13 | Baldwin Bikes | Marcelene Boyer
+-- 2017-08-15 | Baldwin Bikes | Marcelene Boyer
+-- 2017-08-15 | Baldwin Bikes | Marcelene Boyer
+-- 2017-08-15 | Baldwin Bikes | Venita Daniel
+-- 2017-08-16 | Rowlett Bikes | Layla Terrell
+-- 2017-08-17 | Baldwin Bikes | Venita Daniel
+-- 2017-08-17 | Baldwin Bikes | Venita Daniel
+-- 2017-08-17 | Baldwin Bikes | Venita Daniel
+-- 2017-08-17 | Baldwin Bikes | Venita Daniel
+-- 2017-08-18 | Santa Cruz Bikes | Genna Serrano
+-- 2017-08-19 | Baldwin Bikes | Marcelene Boyer
+-- 2017-08-19 | Baldwin Bikes | Marcelene Boyer
+-- 2017-08-19 | Baldwin Bikes | Marcelene Boyer
+-- 2017-08-19 | Baldwin Bikes | Marcelene Boyer
+-- 2017-08-19 | Baldwin Bikes | Venita Daniel
+-- 2017-08-20 | Baldwin Bikes | Marcelene Boyer
+-- 2017-08-21 | Baldwin Bikes | Venita Daniel
+-- 2017-08-21 | Santa Cruz Bikes | Mireya Copeland
+-- 2017-08-21 | Santa Cruz Bikes | Genna Serrano
+-- 2017-08-23 | Santa Cruz Bikes | Mireya Copeland
+-- 2017-08-24 | Baldwin Bikes | Venita Daniel
+-- 2017-08-24 | Santa Cruz Bikes | Mireya Copeland
+-- 2017-08-25 | Baldwin Bikes | Marcelene Boyer
+-- 2017-08-26 | Rowlett Bikes | Layla Terrell
+-- 2017-08-28 | Baldwin Bikes | Marcelene Boyer
+-- 2017-08-29 | Baldwin Bikes | Marcelene Boyer
+-- 2017-08-29 | Baldwin Bikes | Venita Daniel
+-- 2017-09-01 | Baldwin Bikes | Marcelene Boyer
+-- 2017-09-02 | Baldwin Bikes | Marcelene Boyer
+-- 2017-09-03 | Baldwin Bikes | Marcelene Boyer
+-- 2017-09-03 | Santa Cruz Bikes | Genna Serrano
+-- 2017-09-07 | Baldwin Bikes | Marcelene Boyer
+-- 2017-09-08 | Baldwin Bikes | Marcelene Boyer
+-- 2017-09-10 | Santa Cruz Bikes | Mireya Copeland
+-- 2017-09-11 | Baldwin Bikes | Venita Daniel
+-- 2017-09-13 | Baldwin Bikes | Venita Daniel
+-- 2017-09-14 | Baldwin Bikes | Venita Daniel
+-- 2017-09-14 | Rowlett Bikes | Kali Vargas
+-- 2017-09-18 | Santa Cruz Bikes | Genna Serrano
+-- 2017-09-19 | Baldwin Bikes | Marcelene Boyer
+-- 2017-09-24 | Santa Cruz Bikes | Mireya Copeland
+-- 2017-09-25 | Baldwin Bikes | Marcelene Boyer
+-- 2017-09-25 | Baldwin Bikes | Venita Daniel
+-- 2017-09-29 | Santa Cruz Bikes | Genna Serrano
+-- 2017-09-30 | Baldwin Bikes | Venita Daniel
+-- 2017-10-01 | Baldwin Bikes | Marcelene Boyer
+-- 2017-10-01 | Baldwin Bikes | Marcelene Boyer
+-- 2017-10-01 | Baldwin Bikes | Venita Daniel
+-- 2017-10-01 | Santa Cruz Bikes | Mireya Copeland
+-- 2017-10-01 | Santa Cruz Bikes | Mireya Copeland
+-- 2017-10-01 | Santa Cruz Bikes | Genna Serrano
+-- 2017-10-02 | Baldwin Bikes | Venita Daniel
+-- 2017-10-03 | Baldwin Bikes | Venita Daniel
+-- 2017-10-04 | Baldwin Bikes | Marcelene Boyer
+-- 2017-10-05 | Baldwin Bikes | Marcelene Boyer
+-- 2017-10-05 | Baldwin Bikes | Marcelene Boyer
+-- 2017-10-07 | Baldwin Bikes | Venita Daniel
+-- 2017-10-09 | Baldwin Bikes | Marcelene Boyer
+-- 2017-10-12 | Baldwin Bikes | Marcelene Boyer
+-- 2017-10-12 | Rowlett Bikes | Layla Terrell
+-- 2017-10-13 | Baldwin Bikes | Venita Daniel
+-- 2017-10-13 | Baldwin Bikes | Venita Daniel
+-- 2017-10-14 | Baldwin Bikes | Marcelene Boyer
+-- 2017-10-14 | Baldwin Bikes | Marcelene Boyer
+-- 2017-10-15 | Baldwin Bikes | Marcelene Boyer
+-- 2017-10-15 | Baldwin Bikes | Venita Daniel
+-- 2017-10-17 | Baldwin Bikes | Marcelene Boyer
+-- 2017-10-17 | Baldwin Bikes | Venita Daniel
+-- 2017-10-19 | Baldwin Bikes | Venita Daniel
+-- 2017-10-19 | Santa Cruz Bikes | Mireya Copeland
+-- 2017-10-23 | Baldwin Bikes | Marcelene Boyer
+-- 2017-10-23 | Baldwin Bikes | Marcelene Boyer
+-- 2017-10-23 | Santa Cruz Bikes | Mireya Copeland
+-- 2017-10-25 | Baldwin Bikes | Marcelene Boyer
+-- 2017-10-25 | Baldwin Bikes | Venita Daniel
+-- 2017-10-26 | Baldwin Bikes | Marcelene Boyer
+-- 2017-10-26 | Baldwin Bikes | Venita Daniel
+-- 2017-10-26 | Rowlett Bikes | Kali Vargas
+-- 2017-10-26 | Santa Cruz Bikes | Mireya Copeland
+-- 2017-10-28 | Baldwin Bikes | Marcelene Boyer
+-- 2017-10-30 | Baldwin Bikes | Venita Daniel
+-- 2017-10-31 | Baldwin Bikes | Venita Daniel
+-- 2017-11-01 | Rowlett Bikes | Layla Terrell
+-- 2017-11-02 | Baldwin Bikes | Marcelene Boyer
+-- 2017-11-04 | Santa Cruz Bikes | Mireya Copeland
+-- 2017-11-05 | Baldwin Bikes | Marcelene Boyer
+-- 2017-11-06 | Baldwin Bikes | Marcelene Boyer
+-- 2017-11-06 | Santa Cruz Bikes | Genna Serrano
+-- 2017-11-08 | Baldwin Bikes | Venita Daniel
+-- 2017-11-09 | Baldwin Bikes | Venita Daniel
+-- 2017-11-09 | Santa Cruz Bikes | Mireya Copeland
+-- 2017-11-10 | Baldwin Bikes | Venita Daniel
+-- 2017-11-10 | Baldwin Bikes | Venita Daniel
+-- 2017-11-11 | Baldwin Bikes | Marcelene Boyer
+-- 2017-11-11 | Baldwin Bikes | Marcelene Boyer
+-- 2017-11-12 | Baldwin Bikes | Marcelene Boyer
+-- 2017-11-13 | Baldwin Bikes | Venita Daniel
+-- 2017-11-16 | Santa Cruz Bikes | Mireya Copeland
+-- 2017-11-16 | Santa Cruz Bikes | Genna Serrano
+-- 2017-11-17 | Baldwin Bikes | Marcelene Boyer
+-- 2017-11-17 | Rowlett Bikes | Layla Terrell
+-- 2017-11-18 | Baldwin Bikes | Venita Daniel
+-- 2017-11-19 | Baldwin Bikes | Marcelene Boyer
+-- 2017-11-19 | Baldwin Bikes | Marcelene Boyer
+-- 2017-11-21 | Baldwin Bikes | Venita Daniel
+-- 2017-11-23 | Baldwin Bikes | Marcelene Boyer
+-- 2017-11-23 | Baldwin Bikes | Venita Daniel
+-- 2017-11-25 | Baldwin Bikes | Marcelene Boyer
+-- 2017-11-26 | Baldwin Bikes | Marcelene Boyer
+-- 2017-11-26 | Baldwin Bikes | Marcelene Boyer
+-- 2017-11-27 | Baldwin Bikes | Marcelene Boyer
+-- 2017-11-28 | Baldwin Bikes | Venita Daniel
+-- 2017-11-29 | Santa Cruz Bikes | Mireya Copeland
+-- 2017-12-01 | Baldwin Bikes | Marcelene Boyer
+-- 2017-12-02 | Baldwin Bikes | Marcelene Boyer
+-- 2017-12-04 | Baldwin Bikes | Venita Daniel
+-- 2017-12-04 | Baldwin Bikes | Venita Daniel
+-- 2017-12-07 | Rowlett Bikes | Layla Terrell
+-- 2017-12-08 | Baldwin Bikes | Marcelene Boyer
+-- 2017-12-08 | Santa Cruz Bikes | Genna Serrano
+-- 2017-12-09 | Baldwin Bikes | Marcelene Boyer
+-- 2017-12-11 | Baldwin Bikes | Venita Daniel
+-- 2017-12-11 | Santa Cruz Bikes | Mireya Copeland
+-- 2017-12-14 | Rowlett Bikes | Layla Terrell
+-- 2017-12-14 | Santa Cruz Bikes | Genna Serrano
+-- 2017-12-20 | Baldwin Bikes | Marcelene Boyer
+-- 2017-12-22 | Santa Cruz Bikes | Mireya Copeland
+-- 2017-12-25 | Baldwin Bikes | Venita Daniel
+-- 2017-12-25 | Santa Cruz Bikes | Genna Serrano
+-- 2017-12-25 | Santa Cruz Bikes | Genna Serrano
+-- 2017-12-26 | Santa Cruz Bikes | Genna Serrano
+-- 2017-12-27 | Baldwin Bikes | Marcelene Boyer
+-- 2017-12-27 | Santa Cruz Bikes | Genna Serrano
+-- 2017-12-30 | Santa Cruz Bikes | Genna Serrano
+-- 2018-01-01 | Baldwin Bikes | Marcelene Boyer
+-- 2018-01-01 | Rowlett Bikes | Kali Vargas
+-- 2018-01-02 | Baldwin Bikes | Marcelene Boyer
+-- 2018-01-02 | Baldwin Bikes | Marcelene Boyer
+-- 2018-01-05 | Baldwin Bikes | Marcelene Boyer
+-- 2018-01-06 | Baldwin Bikes | Venita Daniel
+-- 2018-01-07 | Baldwin Bikes | Marcelene Boyer
+-- 2018-01-11 | Santa Cruz Bikes | Genna Serrano
+-- 2018-01-12 | Baldwin Bikes | Venita Daniel
+-- 2018-01-15 | Baldwin Bikes | Venita Daniel
+-- 2018-01-16 | Baldwin Bikes | Venita Daniel
+-- 2018-01-17 | Baldwin Bikes | Marcelene Boyer
+-- 2018-01-19 | Baldwin Bikes | Marcelene Boyer
+-- 2018-01-19 | Santa Cruz Bikes | Genna Serrano
+-- 2018-01-21 | Rowlett Bikes | Layla Terrell
+-- 2018-01-21 | Santa Cruz Bikes | Mireya Copeland
+-- 2018-01-22 | Baldwin Bikes | Venita Daniel
+-- 2018-01-27 | Santa Cruz Bikes | Genna Serrano
+-- 2018-01-28 | Baldwin Bikes | Marcelene Boyer
+-- 2018-01-28 | Baldwin Bikes | Venita Daniel
+-- 2018-01-29 | Baldwin Bikes | Marcelene Boyer
+-- 2018-01-29 | Baldwin Bikes | Venita Daniel
+-- 2018-01-29 | Rowlett Bikes | Layla Terrell
+-- 2018-02-01 | Baldwin Bikes | Venita Daniel
+-- 2018-02-01 | Santa Cruz Bikes | Mireya Copeland
+-- 2018-02-05 | Santa Cruz Bikes | Genna Serrano
+-- 2018-02-08 | Rowlett Bikes | Layla Terrell
+-- 2018-02-09 | Baldwin Bikes | Venita Daniel
+-- 2018-02-09 | Santa Cruz Bikes | Mireya Copeland
+-- 2018-02-11 | Baldwin Bikes | Venita Daniel
+-- 2018-02-12 | Baldwin Bikes | Venita Daniel
+-- 2018-02-14 | Baldwin Bikes | Venita Daniel
+-- 2018-02-14 | Rowlett Bikes | Kali Vargas
+-- 2018-02-15 | Baldwin Bikes | Venita Daniel
+-- 2018-02-16 | Santa Cruz Bikes | Genna Serrano
+-- 2018-02-17 | Baldwin Bikes | Marcelene Boyer
+-- 2018-02-18 | Baldwin Bikes | Venita Daniel
+-- 2018-02-19 | Baldwin Bikes | Marcelene Boyer
+-- 2018-02-25 | Baldwin Bikes | Marcelene Boyer
+-- 2018-02-26 | Rowlett Bikes | Kali Vargas
+-- 2018-02-27 | Baldwin Bikes | Venita Daniel
+-- 2018-03-01 | Baldwin Bikes | Venita Daniel
+-- 2018-03-03 | Baldwin Bikes | Venita Daniel
+-- 2018-03-03 | Rowlett Bikes | Kali Vargas
+-- 2018-03-04 | Baldwin Bikes | Marcelene Boyer
+-- 2018-03-07 | Baldwin Bikes | Marcelene Boyer
+-- 2018-03-07 | Baldwin Bikes | Marcelene Boyer
+-- 2018-03-08 | Baldwin Bikes | Marcelene Boyer
+-- 2018-03-08 | Baldwin Bikes | Venita Daniel
+-- 2018-03-14 | Baldwin Bikes | Marcelene Boyer
+-- 2018-03-15 | Baldwin Bikes | Marcelene Boyer
+-- 2018-03-15 | Baldwin Bikes | Venita Daniel
+-- 2018-03-15 | Rowlett Bikes | Kali Vargas
+-- 2018-03-16 | Baldwin Bikes | Marcelene Boyer
+-- 2018-03-16 | Baldwin Bikes | Venita Daniel
+-- 2018-03-18 | Baldwin Bikes | Venita Daniel
+-- 2018-03-18 | Santa Cruz Bikes | Genna Serrano
+-- 2018-03-19 | Baldwin Bikes | Venita Daniel
+-- 2018-03-20 | Baldwin Bikes | Marcelene Boyer
+-- 2018-03-20 | Santa Cruz Bikes | Genna Serrano
+-- 2018-03-21 | Baldwin Bikes | Venita Daniel
+-- 2018-03-22 | Baldwin Bikes | Marcelene Boyer
+-- 2018-03-23 | Baldwin Bikes | Venita Daniel
+-- 2018-03-24 | Baldwin Bikes | Venita Daniel
+-- 2018-03-26 | Baldwin Bikes | Venita Daniel
+-- 2018-03-27 | Rowlett Bikes | Kali Vargas
+-- 2018-03-30 | Baldwin Bikes | Marcelene Boyer
+-- 2018-04-01 | Baldwin Bikes | Venita Daniel
+-- 2018-04-01 | Baldwin Bikes | Venita Daniel
+-- 2018-04-01 | Baldwin Bikes | Venita Daniel
+-- 2018-04-02 | Baldwin Bikes | Venita Daniel
+-- 2018-04-03 | Santa Cruz Bikes | Genna Serrano
+-- 2018-04-04 | Baldwin Bikes | Venita Daniel
+-- 2018-04-05 | Baldwin Bikes | Venita Daniel
+-- 2018-04-05 | Santa Cruz Bikes | Genna Serrano
+-- 2018-04-06 | Baldwin Bikes | Marcelene Boyer
+-- 2018-04-06 | Santa Cruz Bikes | Mireya Copeland
+-- 2018-04-08 | Baldwin Bikes | Marcelene Boyer
+-- 2018-04-08 | Baldwin Bikes | Venita Daniel
+-- 2018-04-08 | Baldwin Bikes | Venita Daniel
+-- 2018-04-09 | Baldwin Bikes | Marcelene Boyer
+-- 2018-04-09 | Rowlett Bikes | Layla Terrell
+-- 2018-04-09 | Santa Cruz Bikes | Genna Serrano
+-- 2018-04-10 | Rowlett Bikes | Layla Terrell
+-- 2018-04-10 | Santa Cruz Bikes | Genna Serrano
+-- 2018-04-11 | Rowlett Bikes | Kali Vargas
+-- 2018-04-11 | Santa Cruz Bikes | Mireya Copeland
+-- 2018-04-11 | Santa Cruz Bikes | Mireya Copeland
+-- 2018-04-11 | Santa Cruz Bikes | Genna Serrano
+-- 2018-04-12 | Baldwin Bikes | Marcelene Boyer
+-- 2018-04-12 | Baldwin Bikes | Venita Daniel
+-- 2018-04-12 | Baldwin Bikes | Venita Daniel
+-- 2018-04-12 | Rowlett Bikes | Layla Terrell
+-- 2018-04-12 | Rowlett Bikes | Kali Vargas
+-- 2018-04-12 | Santa Cruz Bikes | Genna Serrano
+-- 2018-04-13 | Baldwin Bikes | Marcelene Boyer
+-- 2018-04-13 | Santa Cruz Bikes | Mireya Copeland
+-- 2018-04-15 | Baldwin Bikes | Marcelene Boyer
+-- 2018-04-16 | Baldwin Bikes | Venita Daniel
+-- 2018-04-17 | Santa Cruz Bikes | Mireya Copeland
+-- 2018-04-17 | Santa Cruz Bikes | Mireya Copeland
+-- 2018-04-17 | Santa Cruz Bikes | Genna Serrano
+-- 2018-04-18 | Baldwin Bikes | Marcelene Boyer
+-- 2018-04-18 | Baldwin Bikes | Venita Daniel
+-- 2018-04-18 | Santa Cruz Bikes | Genna Serrano
+-- 2018-04-19 | Baldwin Bikes | Marcelene Boyer
+-- 2018-04-20 | Baldwin Bikes | Marcelene Boyer
+-- 2018-04-20 | Rowlett Bikes | Layla Terrell
+-- 2018-04-21 | Santa Cruz Bikes | Mireya Copeland
+-- 2018-04-21 | Santa Cruz Bikes | Genna Serrano
+-- 2018-04-21 | Santa Cruz Bikes | Genna Serrano
+-- 2018-04-21 | Santa Cruz Bikes | Genna Serrano
+-- 2018-04-22 | Baldwin Bikes | Venita Daniel
+-- 2018-04-22 | Baldwin Bikes | Venita Daniel
+-- 2018-04-22 | Baldwin Bikes | Venita Daniel
+-- 2018-04-22 | Rowlett Bikes | Layla Terrell
+-- 2018-04-23 | Baldwin Bikes | Venita Daniel
+-- 2018-04-23 | Santa Cruz Bikes | Mireya Copeland
+-- 2018-04-23 | Santa Cruz Bikes | Genna Serrano
+-- 2018-04-24 | Santa Cruz Bikes | Mireya Copeland
+-- 2018-04-24 | Santa Cruz Bikes | Mireya Copeland
+-- 2018-04-25 | Santa Cruz Bikes | Genna Serrano
+-- 2018-04-26 | Baldwin Bikes | Marcelene Boyer
+-- 2018-04-26 | Santa Cruz Bikes | Mireya Copeland
+-- 2018-04-27 | Santa Cruz Bikes | Mireya Copeland
+-- 2018-04-27 | Santa Cruz Bikes | Genna Serrano
+-- 2018-04-28 | Baldwin Bikes | Venita Daniel
+-- 2018-04-28 | Rowlett Bikes | Kali Vargas
+-- 2018-04-29 | Baldwin Bikes | Venita Daniel
+-- 2018-04-30 | Baldwin Bikes | Marcelene Boyer
+-- 2018-04-30 | Baldwin Bikes | Marcelene Boyer
+-- 2018-07-10 | Rowlett Bikes | Kali Vargas
+-- 2018-08-23 | Baldwin Bikes | Venita Daniel
+-- 2018-08-25 | Baldwin Bikes | Venita Daniel
+-- 2018-11-18 | Baldwin Bikes | Marcelene Boyer
+
+-- Self-join: employees and their direct managers.
+-- Exercise 09. Use a self-join on staff to list each employee with their direct manager. Return
+-- only employees who have a manager.
+-- Return: Employee, Manager.
+SELECT CONCAT(e.first_name, ' ', e.last_name) AS Employee,
+       CONCAT(m.first_name, ' ', m.last_name) AS Manager
+FROM staffs AS e
+INNER JOIN staffs AS m ON m.staff_id = e.manager_id
+ORDER BY m.last_name, e.last_name;
+-- Expected result with the demo data (9 rows)
+-- Employee | Manager
+-- Genna Serrano | Mireya Copeland
+-- Virgie Wiggins | Mireya Copeland
+-- Bernardine Houston | Venita Daniel
+-- Layla Terrell | Venita Daniel
+-- Marcelene Boyer | Jannette David
+-- Venita Daniel | Jannette David
+-- Mireya Copeland | Fabiola Jackson
+-- Jannette David | Fabiola Jackson
+-- Kali Vargas | Fabiola Jackson
+

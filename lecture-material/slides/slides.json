@@ -1,0 +1,54 @@
+[
+  {
+    "id": "01_Introduction",
+    "title": "Chapter 1 – Introduction"
+  },
+  {
+    "id": "02_Relational_Algebra",
+    "title": "Chapter 2 – Relational models and relational algebra"
+  },
+  {
+    "id": "03_SQL_Introduction",
+    "title": "Chapter 3 – Introduction to SQL"
+  },
+  {
+    "id": "04_Relational_Design",
+    "title": "Chapter 4 – Relational Database Design"
+  },
+  {
+    "id": "05_Database_Design_Process",
+    "title": "Chapter 5 – Database Design Process"
+  },
+  {
+    "id": "06_Conceptual_Design",
+    "title": "Chapter 6 – Conceptual Database Design"
+  },
+  {
+    "id": "07_Advanced_SQL_1",
+    "title": "Chapter 7 – Advanced SQL, Part 1: Aggregates, Joins and Sorting"
+  },
+  {
+    "id": "07_Advanced_SQL_2",
+    "title": "Chapter 7 – Advanced SQL, Part 2: Recursion and Division"
+  },
+  {
+    "id": "07_Advanced_SQL_3",
+    "title": "Chapter 7 – Advanced SQL, Part 3: Routines, Cursors and Triggers"
+  },
+  {
+    "id": "07_Advanced_SQL_4",
+    "title": "Chapter 7 – Advanced SQL, Part 4: Views and Access Control"
+  },
+  {
+    "id": "08_Transaction_Management",
+    "title": "Chapter 8 – Transaction Management"
+  },
+  {
+    "id": "09_Application_Programming_JPA",
+    "title": "Chapter 9 – Application Programming and JPA"
+  },
+  {
+    "id": "SQL-Test",
+    "title": "SQL Test · Zoo"
+  }
+]

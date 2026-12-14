@@ -1,0 +1,1095 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 3 – Introduction to SQL · Datenbanken</title>
+<link rel="stylesheet" href="../theme.css">
+<script src="../player.js" defer></script>
+<script src="../SQL-Test/query.js" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <symbol id="list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1m-1 6h1m-1 6h1"/></symbol>
+  <symbol id="screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+  <symbol id="pages" viewBox="0 0 24 24"><path d="M12 6c-3-3-6-3-10-2v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-4-1-7-1-10 2v15"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></symbol>
+  <symbol id="collapse" viewBox="0 0 24 24"><path d="M3 9h6V3m12 6h-6V3M9 21v-6H3m12 6v-6h6"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+</svg>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="identity">
+      <button type="button" class="button icon-button index-toggle" id="index-toggle" aria-label="Folienübersicht" aria-controls="sidebar" aria-expanded="false"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#list"/></svg></button>
+      <span class="mark" aria-hidden="true"></span>
+      <div><div class="course">Datenbanken</div><h1>Chapter 3 – Introduction to SQL</h1></div>
+    </div>
+    <div class="top-actions">
+      <div class="modes" role="group" aria-label="Ansicht">
+        <button type="button" class="mode" id="present-mode" aria-pressed="true"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#screen"/></svg><span>Vortrag</span></button>
+        <button type="button" class="mode" id="read-mode" aria-pressed="false"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#pages"/></svg><span>Skript</span></button>
+      </div>
+      <button type="button" class="button icon-button" id="fullscreen" title="Vollbild (F)" aria-label="Vollbild"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#expand"/></svg></button>
+    </div>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar" id="sidebar" aria-labelledby="index-title">
+      <div class="index-head">
+        <h2 id="index-title">Folienübersicht</h2>
+        <label class="sr-only" for="search">Folien durchsuchen</label>
+        <input id="search" class="search" type="search" placeholder="Folien durchsuchen …" autocomplete="off">
+      </div>
+      <nav class="index" id="index" aria-label="Folien"></nav>
+      <p class="empty" id="empty" role="status" hidden>Keine passenden Folien.</p>
+    </aside>
+    <button class="shade" type="button" id="shade" aria-label="Folienübersicht schließen"></button>
+    <main class="main">
+      <div class="player" id="player">
+        <div class="viewport" id="viewport"><div class="frame" id="frame" role="region" aria-label="Aktuelle Folie"></div></div>
+        <footer class="controls">
+          <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+          <div id="caption" class="caption" lang="en" aria-hidden="true"></div>
+          <div class="arrows">
+            <button type="button" class="button icon-button" id="previous" title="Zurück (←)" aria-label="Vorherige Folie"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#left"/></svg></button>
+            <span class="counter" id="counter" aria-hidden="true"></span>
+            <button type="button" class="button icon-button next" id="next" title="Weiter (→)" aria-label="Nächste Folie"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#right"/></svg></button>
+            <button type="button" class="button icon-button exit-fullscreen" id="exit-fullscreen" title="Vollbild beenden (Esc)" aria-label="Vollbild beenden"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#collapse"/></svg></button>
+          </div>
+          <span class="sr-only" id="announcement" role="status"></span>
+        </footer>
+      </div>
+      <section id="reader" class="reader" aria-label="Folienskript" hidden>
+        <div class="reader-inner" id="reader-inner">
+          <div class="reader-actions"><button type="button" class="button" id="print">Skript drucken</button></div>
+        </div>
+      </section>
+      <noscript><p>Aktiviere JavaScript, um die Folien zu öffnen.</p></noscript>
+    </main>
+  </div>
+</div>
+<template data-slide lang="en" data-source-slide="1" data-group="Foundations">
+<article class="slide-content ra-slide ch03-slide"><h2>Teaser · Compare relation sizes</h2>
+<div class="ra-stack">
+<div class="ra-stack">
+<p class="ra-note">For each inequality, ask whether it holds for all relations R and S, or for at least one choice of R and S.</p>
+<div class="ra-table-frame"><table class="ra-table"><caption>Five claims</caption><thead><tr><th scope="col"></th><th scope="col">Cardinality comparison</th></tr></thead><tbody>
+<tr><td>1</td><td>|R × S| &gt; |R ⋈ S|</td></tr>
+<tr><td>2</td><td>|R × S| &gt; |R|</td></tr>
+<tr><td>3</td><td>|R × S| &lt; |S|</td></tr>
+<tr><td>4</td><td>|R ⋈ S| &gt; |R|</td></tr>
+<tr><td>5</td><td>|R ⋈ S| &lt; |R|</td></tr>
+</tbody></table></div>
+<p class="ra-small">× is cross product; ⋈ is join.</p>
+</div>
+</div>
+</article>
+</template>
+
+<template data-slide lang="en" data-title="Chapter 3 – Introduction to SQL" data-source-slide="2">
+  <div class="slide-cover">
+    <div class="slide-cover__brand"><img src="../assets/th-rosenheim.svg" width="152" height="48" alt="Technische Hochschule Rosenheim" lang="de"></div>
+    <div class="slide-cover__panel"><p class="slide-cover__course">Databases lectures · Chapter 3</p>
+      <h2>Introduction to SQL</h2><p class="slide-cover__author">Kai Höfig</p></div>
+  </div>
+</template>
+
+<template data-slide lang="en" data-source-slide="3">
+<article class="slide-content ra-slide ch03-slide"><h2>SQL · Structured Query Language</h2>
+<div class="ra-stack">
+<div class="ra-table-frame"><table class="ra-table"><caption>What the statements do</caption><thead><tr><th scope="col">Area</th><th scope="col">Purpose</th><th scope="col">Examples</th></tr></thead><tbody>
+<tr><td>DDL</td><td>Define database structures</td><td>CREATE, ALTER and DROP tables, views or indexes</td></tr>
+<tr><td>DML</td><td>Change rows</td><td>INSERT, UPDATE and DELETE</td></tr>
+<tr><td>DQL</td><td>Read and combine rows</td><td>SELECT, joins, calculations and ordering</td></tr>
+<tr><td>DCL</td><td>Manage rights</td><td>GRANT and REVOKE</td></tr>
+<tr><td>TCL</td><td>Manage transactions</td><td>COMMIT and ROLLBACK</td></tr>
+</tbody></table></div><p class="ra-note">SQL uses a relatively simple, English-like syntax. DDL, DML and DQL are the focus of this chapter. Security and transactions follow later.</p>
+</div>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="4">
+<article class="slide-content ra-slide ch03-slide"><h2>SQL versions</h2>
+<div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-table-frame"><table class="ra-table"><caption>Selected milestones</caption><thead><tr><th scope="col">Period</th><th scope="col">Milestones</th></tr></thead><tbody>
+<tr><td>1970s</td><td>IBM Research develops SEQUEL (1974) and SEQUEL2 (1976).</td></tr>
+<tr><td>1980s</td><td>SQL (1982), ANSI SQL-86 and SQL-89 with two levels and IEF.</td></tr>
+<tr><td>1990s</td><td>SQL-92 (SQL2), then SQL:1999 (SQL3).</td></tr>
+<tr><td>2000s</td><td>SQL:2003, SQL/XML:2006 and SQL:2008.</td></tr>
+<tr><td>2011–2023</td><td>SQL:2011 and later editions, including SQL:2023.</td></tr>
+</tbody></table></div>
+<p class="ra-note">Vendors implement different subsets and extensions. The examples here use PostgreSQL.</p>
+<p class="ra-small"><a href="https://www.iso.org/standard/76583.html" target="_blank" rel="noopener noreferrer">ISO SQL:2023 framework</a></p>
+</div>
+</div>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="5">
+<article class="slide-content ra-slide ch03-slide"><h2>Practical significance of SQL</h2>
+<div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>Build and operate databases</h3><ul><li>Create tables, views and rights.</li><li>Administer, back up and optimise a database through management tools.</li></ul></section>
+<section class="ra-card"><h3>Build applications</h3><ul><li>Read or change data from web, desktop and mobile applications.</li><li>Use SQL from a database client or an application driver.</li></ul></section>
+</div>
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>Analyse information</h3><p>Query data warehouses and business intelligence systems.</p></section>
+<section class="ra-card"><h3>Support business processes</h3><p>Share and maintain data across corporate systems, including ERP.</p></section>
+</div>
+<p class="ra-note">The lab uses a database server and client on the same host.</p>
+</div>
+</div>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="6">
+<article class="slide-content ra-slide ch03-slide"><h2>Why Transact-SQL?</h2>
+<div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>Transferable concepts</h3><p>Joins, filtering and aggregation are useful across SQL dialects.</p></section>
+<section class="ra-card"><h3>Lab context</h3><p>The demonstrations use PostgreSQL.</p></section>
+</div>
+<figure class="ch03-ranking"><img src="images/ranking-november-2022.png" alt="DB-Engines ranking of ten database systems in November 2022"><figcaption>Historical snapshot · DB-Engines, November 2022.</figcaption></figure>
+</div>
+</div>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="7">
+<article class="slide-content ra-slide ch03-slide"><h2>Equivalent queries and query optimisation</h2>
+<div class="ra-stack">
+<div class="ra-stack">
+<p class="ra-note">Equivalent queries return the same result. Their execution plans may have very different costs.</p>
+<div class="ra-route"><span>SQL query</span><b aria-hidden="true">→</b><span>Equivalent expressions</span><b aria-hidden="true">→</b><span>Chosen execution plan</span><b aria-hidden="true">→</b><span>Result</span></div>
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>Relational algebra</h3><p>Algebraic rules let an optimiser rewrite equivalent expressions.</p></section>
+<section class="ra-card"><h3>Query optimiser</h3><p>The DBMS chooses a practical plan, for example by changing access paths or operation order.</p></section>
+</div>
+<p class="ra-note">For the examples and exercises, start with a simple, readable query.</p>
+</div>
+</div>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="8">
+<article class="slide-content ra-slide ch03-slide"><h2>How the examples are organised</h2>
+<div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-layout ra-layout--three">
+<section class="ra-card"><h3>Define structures</h3><p>Create, change and remove table schemas.</p></section>
+<section class="ra-card"><h3>Change rows</h3><p>Insert, update and delete tuples while respecting constraints.</p></section>
+<section class="ra-card"><h3>Read rows</h3><p>Use the SQL query core to project, filter and combine relations.</p></section>
+</div>
+<p class="ra-note">Each example uses a small schema with the attributes needed for that operation.</p>
+</div>
+</div>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="9" data-group="Data definition">
+<article class="slide-content ra-slide ch03-slide"><h2>SQL DDL · Core statements</h2>
+<div class="ra-stack">
+<div class="ra-table-frame"><table class="ra-table"><caption>Changes to the schema</caption><thead><tr><th scope="col">Statement</th><th scope="col">Effect</th><th scope="col">Data dictionary</th></tr></thead><tbody>
+<tr><td data-sql>CREATE TABLE</td><td>Creates an empty relation and defines its constraints.</td><td>Adds a schema entry.</td></tr>
+<tr><td data-sql>ALTER TABLE</td><td>Changes columns or constraints on an existing relation.</td><td>Updates metadata.</td></tr>
+<tr><td>DROP TABLE</td><td>Removes a relation, subject to dependencies.</td><td>Removes its schema entry.</td></tr>
+</tbody></table></div>
+</div>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="10">
+<article class="slide-content ra-slide ch03-slide"><h2>Example · CREATE TABLE</h2>
+<div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-layout ra-layout--detail">
+<pre class="ra-code ch03-code"><code>CREATE TABLE customers (
+        customer_id INT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+        first_name  VARCHAR(255) NOT NULL,
+        last_name   VARCHAR(255) NOT NULL,
+        phone       VARCHAR(25),
+        email       VARCHAR(255) NOT NULL,
+        street      VARCHAR(255),
+        city        VARCHAR(50),
+        state       VARCHAR(25),
+        zip_code    VARCHAR(5)
+    );</code></pre>
+<div class="ra-stack">
+<section class="ra-card"><h3>Relation and attribute</h3><p><code>customers</code> names the relation. <code>email</code> is an attribute.</p></section>
+<section class="ra-card"><h3>Type and constraint</h3><p><code>VARCHAR(255)</code> specifies a type. <code>NOT NULL</code> and <code>PRIMARY KEY</code> constrain values.</p></section>
+</div>
+</div>
+</div>
+</div>
+
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL spells identity columns GENERATED BY DEFAULT AS IDENTITY. T-SQL uses IDENTITY(seed, increment).</aside>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="11">
+<article class="slide-content ra-slide ch03-slide"><h2>Numeric and temporal data types</h2>
+<div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-table-frame"><table class="ra-table"><caption>PostgreSQL types</caption><thead><tr><th scope="col">Type</th><th scope="col">Meaning</th><th scope="col">Example</th></tr></thead><tbody>
+<tr><td>BIGINT, INT, SMALLINT, TINYINT, BIT</td><td>Exact values</td><td>42</td></tr>
+<tr><td>DECIMAL(p,s)</td><td>Fixed precision and scale</td><td>DECIMAL(5,2) stores 123.45</td></tr>
+<tr><td>FLOAT</td><td>Approximate numeric values</td><td>CAST(&#x27;2E-44&#x27; AS FLOAT)</td></tr>
+<tr><td>TIME, DATE, TIMESTAMP</td><td>Times, dates and timestamps</td><td>CAST(&#x27;2012-08-29&#x27; AS DATE)</td></tr>
+</tbody></table></div>
+<p class="ra-small"><a href="https://learn.microsoft.com/en-us/sql/t-sql/data-types/data-types-transact-sql" target="_blank" rel="noopener noreferrer">Transact-SQL data types</a></p>
+</div>
+</div>
+
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL uses TIMESTAMP and Unicode-capable text types. T-SQL uses DATETIME and separate nchar or nvarchar types.</aside>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="12">
+<article class="slide-content ra-slide ch03-slide"><h2>Fixed- and variable-length strings</h2>
+<div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>CHAR</h3><p>Fixed-length character data. Use it for values with a stable size, such as a short code.</p></section>
+<section class="ra-card"><h3>VARCHAR / TEXT</h3><p>Variable-length character data. Use it for names, streets and other variable text.</p></section>
+</div>
+<p class="ra-note"><code>CHAR(n)</code> and <code>VARCHAR(n)</code> limit characters. <code>TEXT</code> has no declared length limit.</p>
+<p class="ra-small">Choose <code>MAX</code> types deliberately when the data needs their larger capacity.</p>
+</div>
+</div>
+
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL uses TIMESTAMP and Unicode-capable text types. T-SQL uses DATETIME and separate nchar or nvarchar types.</aside>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="13">
+<article class="slide-content ra-slide ch03-slide"><h2>Integrity constraints</h2>
+<div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-layout ra-layout--three">
+<section class="ra-card"><h3>Domain</h3><p>A grade must fall in its permitted range.</p></section>
+<section class="ra-card"><h3>Key</h3><p>A key must identify a row uniquely.</p></section>
+<section class="ra-card"><h3>References</h3><p>A foreign-key value must refer to an existing key where the constraint requires it.</p></section>
+</div>
+<div class="ra-table-frame"><table class="ra-table"><caption>Where the rule is enforced</caption><thead><tr><th scope="col">Placement</th><th scope="col">Access path</th></tr></thead><tbody>
+<tr><td>Application routines</td><td>Every application implements the rule.</td></tr>
+<tr><td>Shared application layer</td><td>Applications call the same service.</td></tr>
+<tr><td>DBMS constraint</td><td>The engine checks statements that affect the data.</td></tr>
+</tbody></table></div>
+<p class="ra-note">This chapter focuses on DBMS constraints. A change that violates an enforced constraint is rejected.</p>
+</div>
+</div>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="14">
+<article class="slide-content ra-slide ch03-slide"><h2>Primary keys and unique constraints</h2>
+<div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-layout ra-layout--three">
+<section class="ra-card"><h3>One key column</h3><pre class="ra-code ch03-code"><code>CREATE TABLE profs (
+  login CHAR(20) PRIMARY KEY,
+  surname VARCHAR(256),
+  familyname VARCHAR(256)
+);</code></pre></section>
+<section class="ra-card"><h3>Composite primary key</h3><pre class="ra-code ch03-code"><code>CREATE TABLE lectures (
+  name VARCHAR(256),
+  semester VARCHAR(256),
+  PRIMARY KEY (name, semester)
+);</code></pre></section>
+<section class="ra-card"><h3>Additional unique key</h3><pre class="ra-code ch03-code"><code>CREATE TABLE cars (
+  number_plate CHAR(16) PRIMARY KEY,
+  serial_number CHAR(256) UNIQUE
+);</code></pre></section>
+</div>
+<p class="ra-note">A table has at most one primary key and can have several unique constraints. Choose a clustered index deliberately when physical ordering matters.</p>
+</div>
+</div>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="15">
+<article class="slide-content ra-slide ch03-slide"><h2>Artificial keys with IDENTITY</h2>
+<div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>Define an identity column</h3><pre class="ra-code ch03-code"><code>CREATE TABLE person (
+  pid INT GENERATED BY DEFAULT AS IDENTITY (START WITH 5 INCREMENT BY 1) PRIMARY KEY,
+  name VARCHAR(256)
+);</code></pre></section>
+<section class="ra-card"><h3>Insert without supplying the key</h3><pre class="ra-code ch03-code"><code>INSERT INTO person (name)
+VALUES (&#x27;Clarissa&#x27;), (&#x27;Alexander&#x27;);</code></pre></section>
+</div>
+<p>In this fresh table the seed is 5, the increment is 1 and the two generated IDs are 5 and 6.</p>
+<p class="ra-note">A BY DEFAULT identity accepts explicit IDs. After loading them, advance the sequence if necessary.</p>
+</div>
+</div>
+
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL spells identity columns GENERATED BY DEFAULT AS IDENTITY. T-SQL uses IDENTITY(seed, increment). A BY DEFAULT identity accepts explicit keys without the T-SQL IDENTITY_INSERT session switch.</aside>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="16">
+<article class="slide-content ra-slide ch03-slide"><h2>Surrogate and natural keys</h2>
+<div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>Surrogate key</h3><p>A generated identifier can keep references narrow and independent of changing business values.</p></section>
+<section class="ra-card"><h3>Natural key</h3><p>A domain identifier can carry useful meaning into related tables. Wider or changing keys can increase query and update complexity.</p></section>
+</div>
+<section class="ra-card"><h3>Combine an internal ID with business uniqueness</h3><pre class="ra-code ch03-code"><code>CREATE TABLE cars (
+  id INT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  plate CHAR(8) UNIQUE,
+  serial_number INT UNIQUE
+);</code></pre></section>
+<p class="ra-note">Choose according to stability, meaning, index size and the queries the design needs.</p>
+</div>
+</div>
+
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL spells identity columns GENERATED BY DEFAULT AS IDENTITY. T-SQL uses IDENTITY(seed, increment).</aside>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="17">
+<article class="slide-content ra-slide ch03-slide"><h2>Foreign-key constraints</h2>
+<div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-layout ra-layout--detail">
+<section class="ra-card"><h3>Grades</h3><pre class="ra-code ch03-code"><code>CREATE TABLE grades (
+  grade DECIMAL(2,1),
+  student INT REFERENCES student(matnr),
+  lecture_name VARCHAR(256),
+  lecture_semester VARCHAR(256),
+  FOREIGN KEY (lecture_name, lecture_semester)
+    REFERENCES lectures(name, semester)
+);</code></pre></section>
+<div class="ra-stack">
+<div class="ra-table-frame"><table class="ra-table"><caption>Referenced keys</caption><thead><tr><th scope="col">Table</th><th scope="col">Primary key</th></tr></thead><tbody>
+<tr><td>student</td><td>matnr</td></tr>
+<tr><td>lectures</td><td>name, semester</td></tr>
+</tbody></table></div>
+<p class="ra-note">Create the referenced tables first. Match each component of a composite key in order.</p>
+</div>
+</div>
+<div class="ra-route"><span>grades.student → student.matnr</span><b aria-hidden="true">→</b><span>grades.(lecture_name, lecture_semester) → lectures.(name, semester)</span></div>
+</div>
+</div>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="18">
+<article class="slide-content ra-slide ch03-slide"><h2>Referential actions in practice</h2>
+<div class="ra-stack">
+<div class="ra-stack">
+<section class="ra-card"><h3>Define the relationship</h3><pre class="ra-code ch03-code"><code>CREATE TABLE cars (
+    plate CHAR(8) PRIMARY KEY,
+    serial_number INT UNIQUE
+);
+CREATE TABLE owner (
+    name VARCHAR(200) PRIMARY KEY,
+    his_car CHAR(8) REFERENCES cars(plate)
+        ON DELETE SET NULL ON UPDATE CASCADE
+);</code></pre></section>
+<div class="ra-table-frame"><table class="ra-table"><caption>After the changes</caption><thead><tr><th scope="col">Action on cars</th><th scope="col">Affected owner</th><th scope="col">Result</th></tr></thead><tbody>
+<tr><td>Change RO-SE-01 to RO-TT-11</td><td>Maria</td><td>his_car becomes RO-TT-11</td></tr>
+<tr><td>Delete HH-AB-12</td><td>Klaus</td><td>his_car becomes NULL</td></tr>
+</tbody></table></div>
+<p class="ra-small">The starting owner references are Maria → RO-SE-01 and Klaus → HH-AB-12.</p>
+</div>
+</div>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="19">
+<article class="slide-content ra-slide ch03-slide"><h2>Foreign keys · Referential actions</h2>
+<div class="ra-stack">
+<div class="ra-table-frame"><table class="ra-table"><caption>Set independently for ON UPDATE and ON DELETE</caption><thead><tr><th scope="col">Action</th><th scope="col">Effect on referencing rows</th></tr></thead><tbody>
+<tr><td>CASCADE</td><td>Propagates a key change or deletes the dependent rows.</td></tr>
+<tr><td data-sql>SET NULL</td><td>Clears the reference. The foreign-key columns must allow NULL.</td></tr>
+<tr><td data-sql>SET DEFAULT</td><td>Uses the default. The resulting reference still has to satisfy the constraint.</td></tr>
+<tr><td>NO ACTION</td><td>Default. A parent change that would violate the constraint is rejected.</td></tr>
+</tbody></table></div>
+</div>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="20">
+<article class="slide-content ra-slide ch03-slide"><h2>NULL and NOT NULL in PostgreSQL</h2>
+<div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>NULL</h3><p>Represents missing, unknown or inapplicable data. Use IS NULL and IS NOT NULL to test it.</p></section>
+<section class="ra-card"><h3>NOT NULL</h3><p>The column must have a value. Primary-key columns are NOT NULL. A nullable UNIQUE column and a primary key have different rules.</p></section>
+</div>
+<section class="ra-card"><h3>Require an email address</h3><pre class="ra-code ch03-code"><code>CREATE TABLE person (
+  pid INT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  name VARCHAR(256) NULL,
+  email VARCHAR(256) NOT NULL
+);</code></pre></section>
+</div>
+</div>
+
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL spells identity columns GENERATED BY DEFAULT AS IDENTITY. T-SQL uses IDENTITY(seed, increment).</aside>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="21">
+<article class="slide-content ra-slide ch03-slide"><h2>Domain integrity · DEFAULT and CHECK</h2>
+<div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>DEFAULT</h3><p>Provides a value when an INSERT omits the column.</p></section>
+<section class="ra-card"><h3>CHECK</h3><p>Constrains values in a row. PostgreSQL rejects rows for which the condition evaluates to false.</p></section>
+</div>
+<section class="ra-card"><h3>Drink example</h3><pre class="ra-code ch03-code"><code>CREATE TABLE drink (
+  name VARCHAR(255) DEFAULT &#x27;not set&#x27;,
+  alk INT CHECK (alk BETWEEN 0 AND 100),
+  CHECK (name NOT LIKE &#x27;%Zombie%&#x27; OR alk &gt; 0)
+);</code></pre></section>
+<p class="ra-small">Add NOT NULL if missing values must also be rejected.</p>
+</div>
+</div>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="22">
+<article class="slide-content ra-slide ch03-slide"><h2>Domain rules in other SQL dialects</h2>
+<div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>Reusable domain · standard-style syntax</h3><pre class="ra-code ch03-code"><code>CREATE DOMAIN WineColour AS VARCHAR(5)
+DEFAULT &#x27;Red&#x27;
+CHECK (VALUE IN (&#x27;Red&#x27;, &#x27;White&#x27;, &#x27;Rose&#x27;));</code></pre></section>
+<section class="ra-card"><h3>Database-wide rule · illustration</h3><pre class="ra-code ch03-code"><code>CREATE ASSERTION Rentals
+CHECK ((SELECT COUNT(*) FROM Cars) &lt; 1000);</code></pre></section>
+</div>
+<p class="ra-note">PostgreSQL implements CREATE DOMAIN. CREATE ASSERTION is presented as standard SQL syntax and requires a different implementation here.</p>
+</div>
+</div>
+
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL implements CREATE DOMAIN. SQL Server uses a different mechanism for user-defined types.</aside>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="23">
+<article class="slide-content ra-slide ch03-slide"><h2>Peer programming 1 · SQL DDL</h2>
+<div class="ra-stack">
+<div class="ra-stack">
+<p class="ra-note">Model a small cocktail database with a partner.</p>
+<div class="ra-layout ra-layout--three">
+<section class="ra-card"><h3>1 · Choose relations</h3><p>What tables and attributes are needed?</p></section>
+<section class="ra-card"><h3>2 · Specify integrity</h3><p>What keys and relationships identify the data?</p></section>
+<section class="ra-card"><h3>3 · Practise DDL</h3><p>Create, change and drop tables in your exercise database.</p></section>
+</div>
+<p class="ra-small">Use PostgreSQL in SQL Lab or a connected SQL editor.</p>
+</div>
+</div>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="24">
+<article class="slide-content ra-slide ch03-slide"><h2>DROP TABLE and dependencies</h2>
+<div class="ra-stack">
+<div class="ra-stack">
+<section class="ra-card"><h3>Two tables with a dependency</h3><pre class="ra-code ch03-code"><code>CREATE TABLE A (a INT PRIMARY KEY);
+CREATE TABLE B (b INT REFERENCES A(a));
+
+DROP TABLE A; -- rejected while B references A
+DROP TABLE B;
+DROP TABLE A;</code></pre></section>
+<p class="ra-note">DROP TABLE removes both data and its schema. Remove a referencing table or its constraint before dropping the referenced table.</p>
+</div>
+</div>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="25">
+<article class="slide-content ra-slide ch03-slide"><h2>ALTER TABLE in PostgreSQL</h2>
+<div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>Add a column</h3><pre class="ra-code ch03-code"><code>ALTER TABLE students
+ADD addr VARCHAR(256);</code></pre></section>
+<section class="ra-card"><h3>Tighten or remove a column</h3><pre class="ra-code ch03-code"><code>UPDATE students SET addr = '' WHERE addr IS NULL;
+ALTER TABLE students
+  ALTER COLUMN addr SET NOT NULL;
+ALTER TABLE students DROP COLUMN addr;</code></pre></section>
+</div>
+<section class="ra-card"><h3>Give a new constraint a name</h3><pre class="ra-code ch03-code"><code>ALTER TABLE students
+ADD CONSTRAINT addr_and_name_is_unique
+UNIQUE (addr, name);</code></pre></section>
+<p class="ra-small">Treat the final block as a separate example while addr still exists.</p>
+</div>
+</div>
+
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL uses ALTER COLUMN … SET NOT NULL without restating the type.</aside>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="26" data-group="Changing data">
+<article class="slide-content ra-slide ch03-slide"><h2>INSERT in PostgreSQL</h2>
+<div class="ra-stack">
+<div class="ra-stack">
+<section class="ra-card"><h3>Insert several students</h3><pre class="ra-code ch03-code"><code>CREATE TABLE students (
+  matnr INT PRIMARY KEY, name VARCHAR(256), bdate DATE
+);
+INSERT INTO students (matnr, name) VALUES
+  (1234, &#x27;Fred&#x27;), (1235, &#x27;Sarah&#x27;),
+  (1236, &#x27;Violet&#x27;), (1237, &#x27;Max&#x27;);</code></pre></section>
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>Omitted fields</h3><p>An omitted column uses its default, a generated value or NULL when allowed.</p></section>
+<section class="ra-card"><h3>Constraint violation</h3><p>A conflicting key rejects the complete INSERT statement.</p></section>
+</div>
+</div>
+</div>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="27">
+<article class="slide-content ra-slide ch03-slide"><h2>INSERT … SELECT</h2>
+<div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-layout ra-layout--two">
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Source · students</caption><thead><tr><th scope="col">Column</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>matnr</td><td>INT · primary key</td></tr>
+<tr><td>name</td><td>VARCHAR(256)</td></tr>
+<tr><td>bdate</td><td>DATE</td></tr>
+</tbody></table></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Target · old_students</caption><thead><tr><th scope="col">Column</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>matnr</td><td>INT · primary key</td></tr>
+<tr><td>name</td><td>VARCHAR(256)</td></tr>
+<tr><td>bdate</td><td>DATE</td></tr>
+<tr><td>backup_date</td><td>DATE</td></tr>
+</tbody></table></div>
+</div>
+<section class="ra-card"><h3>Copy selected rows and add a date</h3><pre class="ra-code ch03-code"><code>INSERT INTO old_students (matnr, name, bdate, backup_date)
+SELECT matnr, name, bdate, CAST(CURRENT_TIMESTAMP AS DATE)
+FROM students
+WHERE bdate &lt; CAST(&#x27;1900-01-01&#x27; AS DATE);</code></pre></section>
+<p class="ra-note">The SELECT supplies the inserted rows. A target constraint violation can reject the statement.</p>
+</div>
+</div>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="28">
+<article class="slide-content ra-slide ch03-slide"><h2>DELETE in PostgreSQL</h2>
+<div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>Delete matching rows</h3><pre class="ra-code ch03-code"><code>DELETE FROM students
+WHERE bdate &lt; CAST(&#x27;1900-01-01&#x27; AS DATE);
+
+DELETE FROM students WHERE matnr = 1234;</code></pre></section>
+<section class="ra-card"><h3>Empty a table</h3><pre class="ra-code ch03-code"><code>DELETE FROM students;
+
+TRUNCATE TABLE students;</code></pre></section>
+</div>
+<p class="ra-note">DELETE removes rows while preserving the schema. Check the WHERE predicate first, and identify a specific row by its key when that is the intent.</p>
+<p class="ra-small">Both commands have constraints and different operational behaviour. These are isolated teaching examples.</p>
+</div>
+</div>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="29">
+<article class="slide-content ra-slide ch03-slide"><h2>UPDATE in PostgreSQL</h2>
+<div class="ra-stack">
+<div class="ra-stack">
+<p>Assume profs has a unique login, a name and an office.</p>
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>Change one row by key</h3><pre class="ra-code ch03-code"><code>UPDATE profs
+SET office = &#x27;B0.9a&#x27;
+WHERE login = &#x27;HoKa&#x27;;</code></pre></section>
+<section class="ra-card"><h3>Change all rows</h3><pre class="ra-code ch03-code"><code>UPDATE profs
+SET office = 'THRO-' || office;</code></pre></section>
+</div>
+<p class="ra-note">Without WHERE, the statement affects every row. The DBMS still enforces the applicable constraints.</p>
+</div>
+</div>
+
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL concatenates with || or CONCAT. T-SQL also uses +.</aside>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="30">
+<article class="slide-content ra-slide ch03-slide"><h2>Return modified rows with RETURNING</h2>
+<div class="ra-stack">
+<div class="ra-stack">
+<p>Assume students uses <code>id INT GENERATED BY DEFAULT AS IDENTITY</code> as its key.</p>
+<div class="ra-layout ra-layout--three">
+<section class="ra-card"><h3>Insert and return generated IDs</h3><pre class="ra-code ch03-code"><code>INSERT INTO students (name)
+VALUES ('Tick'), ('Trick'), ('Track')
+RETURNING id;</code></pre></section>
+<section class="ra-card"><h3>Update and return new values</h3><pre class="ra-code ch03-code"><code>UPDATE students
+SET name = name || ' the awesome'
+WHERE name = 'Tick' RETURNING id, name;</code></pre></section>
+<section class="ra-card"><h3>Delete and return the old ID</h3><pre class="ra-code ch03-code"><code>DELETE FROM students WHERE id = 3
+RETURNING id;</code></pre></section>
+</div>
+<p class="ra-note">The RETURNING clause can return selected values from affected rows, including keys generated by INSERT.</p>
+</div>
+</div>
+
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL uses RETURNING at the end of INSERT, UPDATE or DELETE. T-SQL uses OUTPUT with inserted or deleted.</aside>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="31">
+<article class="slide-content ra-slide ch03-slide"><h2>Peer programming 2 · Change operations</h2>
+<div class="ra-stack">
+<div class="ra-stack">
+<p class="ra-note">Use the cocktail schema from the first exercise.</p>
+<div class="ra-layout ra-layout--three">
+<section class="ra-card"><h3>Add records</h3><p>Which drinks and ingredients do you want to enter?</p></section>
+<section class="ra-card"><h3>Revise records</h3><p>Change an ingredient or quantity using a targeted UPDATE.</p></section>
+<section class="ra-card"><h3>Remove records</h3><p>Choose a row to delete and predict which constraints apply.</p></section>
+</div>
+<p class="ra-small">Compare the impact of a generated key and a natural key when a referenced value changes.</p>
+</div>
+</div>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="32" data-group="Querying data">
+<article class="slide-content ra-slide ch03-slide"><h2>SQL queries and relational algebra</h2>
+<div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>SQL · give the result column a label</h3><pre class="ra-code ch03-code"><code>SELECT name AS Human
+FROM person;</code></pre></section>
+<section class="ra-card"><h3>Algebra · rename a projected attribute</h3><p class="ra-equation"><math><mrow><msub><mo>ρ</mo><mrow><mi>Human</mi><mo>←</mo><mi>name</mi></mrow></msub><mo>(</mo><msub><mo>π</mo><mi>name</mi></msub><mo>(</mo><mi>person</mi><mo>)</mo><mo>)</mo></mrow></math></p></section>
+</div>
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>Declarative query</h3><p>SQL describes the result. The optimiser can transform and reorder operations.</p></section>
+<section class="ra-card"><h3>Set and bag semantics</h3><p>Classical relational algebra uses sets; a SQL query can retain duplicates unless it removes them explicitly.</p></section>
+</div>
+<p class="ra-small">SQL also supports ordering, grouping, aggregate functions and data-changing statements.</p>
+</div>
+</div>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="33">
+<article class="slide-content ra-slide ch03-slide"><h2>The SELECT–FROM–WHERE block</h2>
+<div class="ra-stack">
+<div class="ra-table-frame"><table class="ra-table"><caption>The core clauses and their extensions</caption><thead><tr><th scope="col">Clause</th><th scope="col">Role</th></tr></thead><tbody>
+<tr><td data-sql>SELECT</td><td>Project output expressions, including functions and aggregates.</td></tr>
+<tr><td data-sql>FROM</td><td>Choose input relations, aliases and joins.</td></tr>
+<tr><td data-sql>WHERE</td><td>Keep rows that meet a condition; predicates can use subqueries.</td></tr>
+<tr><td data-sql>GROUP BY</td><td>Group input rows for aggregates.</td></tr>
+<tr><td data-sql>HAVING</td><td>Filter groups.</td></tr>
+<tr><td data-sql>ORDER BY</td><td>Order the result for presentation.</td></tr>
+</tbody></table></div>
+</div>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="34">
+<article class="slide-content ra-slide ch03-slide"><h2>A query defines a result relation</h2>
+<div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-route"><span>FROM · input tables</span><b aria-hidden="true">→</b><span>WHERE · matching rows</span><b aria-hidden="true">→</b><span>SELECT · output columns</span></div>
+<div class="ra-table-frame"><table class="ra-table"><caption>Shape of the result</caption><thead><tr><th scope="col">Part</th><th scope="col">Contribution</th></tr></thead><tbody>
+<tr><td data-sql>FROM</td><td>Base relations and join conditions determine candidate rows.</td></tr>
+<tr><td data-sql>WHERE</td><td>Evaluates the condition for each candidate row.</td></tr>
+<tr><td data-sql>SELECT</td><td>Defines the result column names and computes values for the retained rows.</td></tr>
+</tbody></table></div>
+<p class="ra-note">A view stores a query definition that can be used again as a named relation.</p>
+</div>
+</div>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="35">
+<article class="slide-content ra-slide ch03-slide"><h2>FROM · Cross product and aliases</h2>
+<div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-layout ra-layout--two">
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>profs</caption><thead><tr><th scope="col">name</th><th scope="col">office</th></tr></thead><tbody>
+<tr><td>HoKa</td><td>B1.18</td></tr>
+<tr><td>TiMa</td><td>B1.18</td></tr>
+<tr><td>Fike</td><td>NULL</td></tr>
+</tbody></table></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>offices</caption><thead><tr><th scope="col">name</th></tr></thead><tbody>
+<tr><td>B0.9a</td></tr>
+<tr><td>B1.18</td></tr>
+<tr><td>B1.20</td></tr>
+</tbody></table></div>
+</div>
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>Combine both relations</h3><pre class="ra-code ch03-code"><code>SELECT * FROM profs, offices;
+-- 3 × 3 = 9 result rows</code></pre></section>
+<section class="ra-card"><h3>Use the same table twice</h3><pre class="ra-code ch03-code"><code>SELECT *
+FROM profs AS p1, profs AS p2
+WHERE p1.office = p2.office;</code></pre></section>
+</div>
+<p class="ra-note">What pairs does the second query return? Consider self-pairs and the NULL office.</p>
+</div>
+</div>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="36">
+<article class="slide-content ra-slide ch03-slide"><h2>FROM · Named subqueries</h2>
+<div class="ra-stack">
+<div class="ra-stack">
+<section class="ra-card"><h3>A derived table needs an alias</h3><pre class="ra-code ch03-code"><code>SELECT * FROM (SELECT * FROM profs) AS p;</code></pre></section>
+<section class="ra-card"><h3>Attach each lecture’s best grade</h3><pre class="ra-code ch03-code"><code>SELECT grades.*, best_grades.best
+FROM grades
+JOIN (SELECT MIN(grade) AS best, lecture
+      FROM grades GROUP BY lecture) AS best_grades
+  ON grades.lecture = best_grades.lecture;</code></pre></section>
+<p class="ra-note">The derived table has one row per lecture. Joining it back supplies the minimum to each grade row.</p>
+</div>
+</div>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="37">
+<article class="slide-content ra-slide ch03-slide"><h2>FROM · Express an inner join</h2>
+<div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-route"><span>profs.office</span><b aria-hidden="true">→</b><span>matches</span><b aria-hidden="true">→</b><span>offices.name</span></div>
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>Cross product plus filter</h3><pre class="ra-code ch03-code"><code>SELECT *
+FROM profs, offices
+WHERE profs.office = offices.name;</code></pre></section>
+<section class="ra-card"><h3>Join condition beside the inputs</h3><pre class="ra-code ch03-code"><code>SELECT *
+FROM profs
+INNER JOIN offices
+  ON profs.office = offices.name;</code></pre></section>
+</div>
+<p class="ra-note">These are equivalent equijoins. PostgreSQL expresses the join with INNER JOIN … ON.</p>
+</div>
+</div>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="38" data-sql-example="ch03-38">
+<article class="slide-content sql-demo ch03-demo"><h2>WHERE · Filter rows with a condition</h2>
+<p class="sql-demo__lead">A row remains in the result when the WHERE predicate is true.</p><div class="sql-demo__grid">
+<form class="sql-demo__panel" data-sql-form data-sql-example="ch03-38">
+  <label class="sql-demo__label">SQL query
+    <textarea name="sql" rows="8" maxlength="10000" spellcheck="false" autocapitalize="off" autocomplete="off">SELECT Name AS Animal, CompoundName AS Habitat
+FROM Animal
+WHERE CompoundName = 'Pony Yard'
+ORDER BY Name;</textarea>
+  </label>
+  <div class="sql-demo__actions"><button type="submit" class="button next">Run query</button><button type="reset" class="button">Reset example</button></div>
+</form>
+<section class="sql-demo__panel sql-demo__result" aria-label="Query result">
+<h3>Query result</h3>
+<p data-sql-feedback role="status">Example result · 2 rows shown</p>
+<div class="sql-demo__table" data-sql-output tabindex="0" role="region" aria-label="Result rows"><div class="ra-table-frame"><table class="ra-table"><thead><tr><th scope="col">Animal</th><th scope="col">Habitat</th></tr></thead><tbody>
+<tr><td>Bramble the Rabbit</td><td>Pony Yard</td></tr>
+<tr><td>Clover the Pony</td><td>Pony Yard</td></tr>
+</tbody></table></div></div>
+</section>
+</div><p class="sql-demo__tip"><strong>Try it</strong> · Change the compound to <code>Wetlands</code>.</p><p class="ch03-original"><strong>Original example</strong> · <code>SELECT * FROM grades WHERE grade &lt; 1.3;</code> The same technique can compare rows of one lecture using two aliases.</p>
+
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · The PostgreSQL lab uses the public schema. The T-SQL example uses dbo.</aside>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="39" data-sql-example="ch03-39">
+<article class="slide-content sql-demo ch03-demo dialect-compact"><h2>WHERE · Range and wildcard selection</h2>
+<p class="sql-demo__lead">LIKE checks a text pattern. % matches any number of characters, including zero; _ matches one.</p><div class="sql-demo__grid">
+<form class="sql-demo__panel" data-sql-form data-sql-example="ch03-39">
+  <label class="sql-demo__label">SQL query
+    <textarea name="sql" rows="6" maxlength="10000" spellcheck="false" autocapitalize="off" autocomplete="off">SELECT Name AS Animal
+FROM Animal
+WHERE Name LIKE '%the Lion'
+ORDER BY Name;</textarea>
+  </label>
+  <div class="sql-demo__actions"><button type="submit" class="button next">Run query</button><button type="reset" class="button">Reset example</button></div>
+</form>
+<section class="sql-demo__panel sql-demo__result" aria-label="Query result">
+<h3>Query result</h3>
+<p data-sql-feedback role="status">Example result · 2 rows shown</p>
+<div class="sql-demo__table" data-sql-output tabindex="0" role="region" aria-label="Result rows"><div class="ra-table-frame"><table class="ra-table"><thead><tr><th scope="col">Animal</th></tr></thead><tbody>
+<tr><td>Atlas the Lion</td></tr>
+<tr><td>Pearl the Lion</td></tr>
+</tbody></table></div></div>
+</section>
+</div><p class="sql-demo__tip"><strong>Try it</strong> · Change the pattern to <code>'%the Pony'</code>.</p><p class="ch03-original"><strong>Original example</strong> · <code>grade BETWEEN 1.0 AND 2.0</code> includes both endpoints. In the lecture example, <code>LIKE '_atabase%'</code> uses both wildcards.</p>
+
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL LIKE is case-sensitive here. Use ILIKE for case-insensitive matching. SQL Server LIKE follows its collation.</aside>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="40">
+<article class="slide-content ra-slide ch03-slide"><h2>WHERE · Quantifiers and sets (1)</h2>
+<div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-table-frame"><table class="ra-table"><caption>Comparison with a subquery</caption><thead><tr><th scope="col">Operator</th><th scope="col">Tests</th></tr></thead><tbody>
+<tr><td>SOME / ANY</td><td>At least one comparison is true.</td></tr>
+<tr><td>ALL</td><td>Each comparison must hold.</td></tr>
+<tr><td>EXISTS</td><td>The subquery returns at least one row.</td></tr>
+<tr><td>IN</td><td>A value matches a member of the returned list.</td></tr>
+</tbody></table></div>
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>Compare every grade</h3><pre class="ra-code ch03-code"><code>SELECT * FROM grades
+WHERE grade &gt;= ALL (SELECT grade FROM grades);</code></pre></section>
+<section class="ra-card"><h3>Check whether a professor exists</h3><pre class="ra-code ch03-code"><code>SELECT * FROM grades
+WHERE EXISTS (SELECT 1 FROM profs);</code></pre></section>
+</div>
+</div>
+</div>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="41">
+<article class="slide-content ra-slide ch03-slide"><h2>WHERE · Quantifiers and sets (2)</h2>
+<div class="ra-stack">
+<div class="ra-stack">
+<p class="ra-note">A correlated subquery refers to a row from the enclosing query.</p>
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>Find the best grades per lecture</h3><pre class="ra-code ch03-code"><code>SELECT g.* FROM grades AS g
+WHERE g.grade &lt;= ALL (
+  SELECT x.grade FROM grades AS x
+  WHERE x.lecture = g.lecture
+);</code></pre></section>
+<section class="ra-card"><h3>Find offices without a professor</h3><pre class="ra-code ch03-code"><code>SELECT o.* FROM offices AS o
+WHERE NOT EXISTS (
+  SELECT 1 FROM profs AS p
+  WHERE p.office = o.name
+);</code></pre></section>
+</div>
+<p class="ra-small">The examples refer to g.lecture and o.name from the outer query.</p>
+</div>
+</div>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="42">
+<article class="slide-content ra-slide ch03-slide"><h2>WHERE · Quantifiers and sets (3)</h2>
+<div class="ra-stack">
+<p class="ra-note">IN can test membership in a fixed list or a list returned by a subquery.</p>
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>Use a fixed list</h3><pre class="ra-code ch03-code"><code>SELECT name FROM profs
+WHERE office IN (&#x27;B1.18&#x27;, &#x27;B1.20&#x27;)
+  AND office NOT IN (&#x27;A0.1a&#x27;);</code></pre></section>
+<section class="ra-card"><h3>Use a query to produce the list</h3><pre class="ra-code ch03-code"><code>SELECT name FROM profs
+WHERE office NOT IN (
+  SELECT name FROM offices
+  WHERE name LIKE &#x27;A%&#x27;
+);</code></pre></section>
+</div>
+<p class="ra-small">For NOT IN, check whether the input or subquery can contain NULL.</p>
+</div>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="43">
+<article class="slide-content ra-slide ch03-slide"><h2>Correlated subqueries and joins</h2>
+<div class="ra-stack">
+<p class="ra-note">A join can express a correlated existence test when duplicate matches cannot multiply the result.</p>
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>Correlated EXISTS</h3><pre class="ra-code ch03-code"><code>SELECT p.name FROM profs AS p
+WHERE EXISTS (
+  SELECT 1 FROM offices AS o
+  WHERE o.name = p.office
+    AND o.name NOT LIKE &#x27;A%&#x27;
+);</code></pre></section>
+<section class="ra-card"><h3>Equivalent join for a unique office name</h3><pre class="ra-code ch03-code"><code>SELECT p.name
+FROM profs AS p JOIN offices AS o
+  ON o.name = p.office
+WHERE o.name NOT LIKE &#x27;A%&#x27;;</code></pre></section>
+</div>
+<p class="ra-small">The office name is unique in this example. For a general anti-join, preserve the original NULL and missing-row semantics.</p>
+</div>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="44" data-sql-example="ch03-44">
+<article class="slide-content sql-demo ch03-demo"><h2>SELECT · Project and label columns</h2>
+<p class="sql-demo__lead">The SELECT list chooses the fields and labels that appear in the result.</p><div class="sql-demo__grid">
+<form class="sql-demo__panel" data-sql-form data-sql-example="ch03-44">
+  <label class="sql-demo__label">SQL query
+    <textarea name="sql" rows="8" maxlength="10000" spellcheck="false" autocapitalize="off" autocomplete="off">SELECT Name AS Animal,
+       CompoundName AS Habitat
+FROM Animal
+WHERE CompoundName = 'Pony Yard'
+ORDER BY Name;</textarea>
+  </label>
+  <div class="sql-demo__actions"><button type="submit" class="button next">Run query</button><button type="reset" class="button">Reset example</button></div>
+</form>
+<section class="sql-demo__panel sql-demo__result" aria-label="Query result">
+<h3>Query result</h3>
+<p data-sql-feedback role="status">Example result · 2 rows shown</p>
+<div class="sql-demo__table" data-sql-output tabindex="0" role="region" aria-label="Result rows"><div class="ra-table-frame"><table class="ra-table"><thead><tr><th scope="col">Animal</th><th scope="col">Habitat</th></tr></thead><tbody>
+<tr><td>Bramble the Rabbit</td><td>Pony Yard</td></tr>
+<tr><td>Clover the Pony</td><td>Pony Yard</td></tr>
+</tbody></table></div></div>
+</section>
+</div><p class="sql-demo__tip"><strong>Try it</strong> · Rename <code>Habitat</code> to <code>Enclosure</code> and run again.</p><p class="ch03-original"><strong>Original example</strong> · <code>SELECT name, name AS [Same name again], office FROM profs;</code> Use qualified column names when multiple inputs contain the same name.</p>
+
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · The PostgreSQL lab uses the public schema. The T-SQL example uses dbo.</aside>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="45" data-sql-example="ch03-45">
+<article class="slide-content sql-demo ch03-demo dialect-compact"><h2>SELECT DISTINCT · Remove duplicates</h2>
+<p class="sql-demo__lead">The same enclosure appears once for each animal unless DISTINCT removes repeated rows.</p><div class="sql-demo__grid">
+<form class="sql-demo__panel" data-sql-form data-sql-example="ch03-45">
+  <label class="sql-demo__label">SQL query
+    <textarea name="sql" rows="6" maxlength="10000" spellcheck="false" autocapitalize="off" autocomplete="off">SELECT DISTINCT CompoundName AS Habitat
+FROM Animal
+WHERE CompoundName IN ('Bird House', 'Pony Yard')
+ORDER BY CompoundName;</textarea>
+  </label>
+  <div class="sql-demo__actions"><button type="submit" class="button next">Run query</button><button type="reset" class="button">Reset example</button></div>
+</form>
+<section class="sql-demo__panel sql-demo__result" aria-label="Query result">
+<h3>Query result</h3>
+<p data-sql-feedback role="status">Example result · 2 rows shown</p>
+<div class="sql-demo__table" data-sql-output tabindex="0" role="region" aria-label="Result rows"><div class="ra-table-frame"><table class="ra-table"><thead><tr><th scope="col">Habitat</th></tr></thead><tbody>
+<tr><td>Bird House</td></tr>
+<tr><td>Pony Yard</td></tr>
+</tbody></table></div></div>
+</section>
+</div><p class="sql-demo__tip"><strong>Try it</strong> · Remove <code>DISTINCT</code> and compare the number of rows.</p><p class="ch03-original"><strong>Original example</strong> · With R = {a, b, c} and S = {a, b, c}, projecting the first value of R × S gives nine SQL rows or three distinct values.</p>
+
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · The PostgreSQL lab uses the public schema. The T-SQL example uses dbo.</aside>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="46">
+<article class="slide-content ra-slide ch03-slide"><h2>SELECT · Scalar expressions</h2>
+<div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-layout ra-layout--three">
+<section class="ra-card"><h3>Numbers</h3><pre class="ra-code ch03-code"><code>SELECT (grade + 1) * 0.5,
+       grade + grade
+FROM grades;</code></pre></section>
+<section class="ra-card"><h3>Strings</h3><pre class="ra-code ch03-code"><code>SELECT CONCAT(name, ' is in room ', office),
+       LENGTH(office),
+       LEFT(office, POSITION('.' IN office || '.') - 1)
+FROM profs;</code></pre></section>
+<section class="ra-card"><h3>Dates</h3><pre class="ra-code ch03-code"><code>SELECT EXTRACT(DAY FROM CURRENT_TIMESTAMP),
+       CURRENT_TIMESTAMP + INTERVAL '20 seconds';</code></pre></section>
+</div>
+<p class="ra-note">Scalar expressions calculate an output value for each row.</p>
+</div>
+</div>
+
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL uses POSITION and || for string search and concatenation. T-SQL uses CHARINDEX and +. PostgreSQL uses EXTRACT and intervals for the date examples.</aside>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="47">
+<article class="slide-content ra-slide ch03-slide"><h2>Scalar expressions outside SELECT</h2>
+<div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>Filter on a calculated value</h3><pre class="ra-code ch03-code"><code>SELECT * FROM students
+WHERE bdate &lt; CURRENT_DATE - INTERVAL '10 years';</code></pre></section>
+<section class="ra-card"><h3>Calculate a replacement value</h3><pre class="ra-code ch03-code"><code>UPDATE bikes
+SET price = price * 1.1
+WHERE POSITION('Bikecompany' IN name) &gt; 0;</code></pre></section>
+</div>
+<p class="ra-small">Expressions can appear in WHERE, SET, HAVING or CASE. The interval comparison checks the birthday cutoff directly.</p>
+</div>
+</div>
+
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL uses intervals for timestamp arithmetic and EXTRACT for date parts. PostgreSQL uses POSITION and || for string search and concatenation. T-SQL uses CHARINDEX and +.</aside>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="48" data-sql-example="ch03-48">
+<article class="slide-content sql-demo ch03-demo"><h2>CASE · Build a conditional column</h2>
+<p class="sql-demo__lead">CASE returns a label based on the habitat of each animal.</p><div class="sql-demo__grid">
+<form class="sql-demo__panel" data-sql-form data-sql-example="ch03-48">
+  <label class="sql-demo__label">SQL query
+    <textarea name="sql" rows="8" maxlength="10000" spellcheck="false" autocapitalize="off" autocomplete="off">SELECT Name AS Animal,
+       CASE WHEN CompoundName = 'Pony Yard'
+            THEN 'Meet the ponies'
+            ELSE 'Other habitat' END AS Visit
+FROM Animal
+WHERE Name IN ('Clover the Pony', 'Pip the Quail')
+ORDER BY Name;</textarea>
+  </label>
+  <div class="sql-demo__actions"><button type="submit" class="button next">Run query</button><button type="reset" class="button">Reset example</button></div>
+</form>
+<section class="sql-demo__panel sql-demo__result" aria-label="Query result">
+<h3>Query result</h3>
+<p data-sql-feedback role="status">Example result · 2 rows shown</p>
+<div class="sql-demo__table" data-sql-output tabindex="0" role="region" aria-label="Result rows"><div class="ra-table-frame"><table class="ra-table"><thead><tr><th scope="col">Animal</th><th scope="col">Visit</th></tr></thead><tbody>
+<tr><td>Clover the Pony</td><td>Meet the ponies</td></tr>
+<tr><td>Pip the Quail</td><td>Other habitat</td></tr>
+</tbody></table></div></div>
+</section>
+</div><p class="sql-demo__tip"><strong>Try it</strong> · Change the last label in the <code>ELSE</code> branch.</p><p class="ch03-original"><strong>Original example</strong> · The office example uses <code>CASE WHEN office IS NULL … WHEN office LIKE 'B%' OR office LIKE 'A%' … ELSE office END</code>.</p>
+
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · The PostgreSQL lab uses the public schema. The T-SQL example uses dbo.</aside>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="49">
+<article class="slide-content ra-slide ch03-slide"><h2>CAST and CONCAT</h2>
+<div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>Convert types explicitly</h3><pre class="ra-code ch03-code"><code>SELECT CAST(matnr AS CHAR(4)) + &#x27; has a &#x27; +
+       CAST(grade AS CHAR(3)) FROM grades;
+
+SELECT CAST(grade AS INT) FROM grades;</code></pre></section>
+<section class="ra-card"><h3>Combine values as text</h3><pre class="ra-code ch03-code"><code>SELECT CONCAT(matnr, &#x27; has a &#x27;, grade)
+FROM grades;</code></pre></section>
+</div>
+<section class="ra-card"><h3>Make result types match for a set operation</h3><pre class="ra-code ch03-code"><code>SELECT CAST(name AS CHAR(256)) FROM profs
+UNION
+SELECT CAST(name AS CHAR(256)) FROM students;</code></pre></section>
+<p class="ra-note">Use a type and length suited to the values. A conversion can truncate text or change numeric precision.</p>
+</div>
+</div>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="50">
+<article class="slide-content ra-slide ch03-slide"><h2>Set operations in PostgreSQL</h2>
+<div class="ra-stack">
+<div class="ra-stack">
+<div class="ra-table-frame"><table class="ra-table"><caption>Same column count, compatible types</caption><thead><tr><th scope="col">Operator</th><th scope="col">Rows kept</th></tr></thead><tbody>
+<tr><td data-sql>UNION</td><td>Rows in either input, with duplicates removed.</td></tr>
+<tr><td data-sql>UNION ALL</td><td>All rows, including duplicates.</td></tr>
+<tr><td data-sql>INTERSECT</td><td>Rows present in both inputs.</td></tr>
+<tr><td data-sql>EXCEPT</td><td>Rows from the first input absent from the second.</td></tr>
+</tbody></table></div>
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>Matching result schemas</h3><pre class="ra-code ch03-code"><code>SELECT name FROM profs
+INTERSECT
+SELECT name FROM students;</code></pre></section>
+<section class="ra-card"><h3>Invalid shape</h3><pre class="ra-code ch03-code"><code>SELECT name, office FROM profs
+UNION
+SELECT name FROM students;</code></pre></section>
+</div>
+<p class="ra-small">Column names follow the first query. PostgreSQL resolves compatible inputs to a common type; incompatible conversions can fail.</p>
+</div>
+</div>
+
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL resolves a common type for set-operation columns. SQL Server follows its own type-precedence rules.</aside>
+</article>
+</template>
+
+<template data-slide lang="en" data-source-slide="51" data-group="Summary">
+<article class="slide-content ra-slide ch03-slide"><h2>Summary · The SQL core</h2>
+<div class="ra-stack">
+<div class="ra-table-frame"><table class="ra-table"><caption>Relational operations and their SQL counterparts</caption><thead><tr><th scope="col">Relational algebra</th><th scope="col">SQL</th></tr></thead><tbody>
+<tr><td>Projection</td><td data-sql>SELECT DISTINCT</td></tr>
+<tr><td>Selection</td><td data-sql>WHERE</td></tr>
+<tr><td>Cross product</td><td><span data-sql>CROSS JOIN</span> or a comma-separated <span data-sql>FROM</span> list</td></tr>
+<tr><td>Join</td><td><span data-sql>JOIN … ON</span> or <span data-sql>FROM</span> with a matching <span data-sql>WHERE</span> condition</td></tr>
+<tr><td>Renaming</td><td>Aliases with <span data-sql>AS</span></td></tr>
+<tr><td>Difference</td><td data-sql>EXCEPT</td></tr>
+<tr><td>Intersection</td><td data-sql>INTERSECT</td></tr>
+<tr><td>Union</td><td data-sql>UNION</td></tr>
+</tbody></table></div>
+</div>
+</article>
+</template>
+</body>
+</html>

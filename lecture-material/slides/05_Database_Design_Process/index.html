@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Database Design Process · Databases</title>
+<link rel="stylesheet" href="../theme.css">
+<script src="../player.js" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <symbol id="list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1m-1 6h1m-1 6h1"/></symbol>
+  <symbol id="screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+  <symbol id="pages" viewBox="0 0 24 24"><path d="M12 6c-3-3-6-3-10-2v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-4-1-7-1-10 2v15"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></symbol>
+  <symbol id="collapse" viewBox="0 0 24 24"><path d="M3 9h6V3m12 6h-6V3M9 21v-6H3m12 6v-6h6"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+</svg>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="identity">
+      <button type="button" class="button icon-button index-toggle" id="index-toggle" aria-label="Folienübersicht" aria-controls="sidebar" aria-expanded="false"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#list"/></svg></button>
+      <span class="mark" aria-hidden="true"></span>
+      <div><div class="course">Databases</div><h1>Database Design Process</h1></div>
+    </div>
+    <div class="top-actions">
+      <div class="modes" role="group" aria-label="Ansicht">
+        <button type="button" class="mode" id="present-mode" aria-pressed="true"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#screen"/></svg><span>Vortrag</span></button>
+        <button type="button" class="mode" id="read-mode" aria-pressed="false"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#pages"/></svg><span>Skript</span></button>
+      </div>
+      <button type="button" class="button icon-button" id="fullscreen" title="Vollbild (F)" aria-label="Vollbild"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#expand"/></svg></button>
+    </div>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar" id="sidebar" aria-labelledby="index-title">
+      <div class="index-head">
+        <h2 id="index-title">Folienübersicht</h2>
+        <label class="sr-only" for="search">Folien durchsuchen</label>
+        <input id="search" class="search" type="search" placeholder="Folien durchsuchen …" autocomplete="off">
+      </div>
+      <nav class="index" id="index" aria-label="Folien"></nav>
+      <p class="empty" id="empty" role="status" hidden>Keine passenden Folien.</p>
+    </aside>
+    <button class="shade" type="button" id="shade" aria-label="Folienübersicht schließen"></button>
+    <main class="main">
+      <div class="player" id="player">
+        <div class="viewport" id="viewport"><div class="frame" id="frame" role="region" aria-label="Aktuelle Folie"></div></div>
+        <footer class="controls">
+          <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+          <div id="caption" class="caption" lang="en" aria-hidden="true"></div>
+          <div class="arrows">
+            <button type="button" class="button icon-button" id="previous" title="Zurück (←)" aria-label="Vorherige Folie"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#left"/></svg></button>
+            <span class="counter" id="counter" aria-hidden="true"></span>
+            <button type="button" class="button icon-button next" id="next" title="Weiter (→)" aria-label="Nächste Folie"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#right"/></svg></button>
+            <button type="button" class="button icon-button exit-fullscreen" id="exit-fullscreen" title="Vollbild beenden (Esc)" aria-label="Vollbild beenden"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#collapse"/></svg></button>
+          </div>
+          <span class="sr-only" id="announcement" role="status"></span>
+        </footer>
+      </div>
+      <section id="reader" class="reader" aria-label="Folienskript" hidden>
+        <div class="reader-inner" id="reader-inner">
+          <div class="reader-actions"><button type="button" class="button" id="print">Skript drucken</button></div>
+        </div>
+      </section>
+      <noscript><p>Aktiviere JavaScript, um die Folien zu öffnen.</p></noscript>
+    </main>
+  </div>
+</div>
+<template data-slide data-group="Design goals" data-title="Database Design Process" data-source-slide="1" lang="en">
+<div class="slide-cover">
+<div class="slide-cover__brand"><img src="../assets/th-rosenheim.svg" width="152" height="48" alt="Technische Hochschule Rosenheim" lang="de"></div>
+<div class="slide-cover__panel"><p class="slide-cover__course">Databases · Chapter 5</p><h2>Database Design Process</h2><p class="slide-cover__author">Kai Höfig</p></div>
+</div>
+</template>
+<template data-slide data-group="Design goals" data-title="Objective of database design" data-source-slide="2" lang="en">
+<article class="slide-content ra-slide dd-slide"><h2>Objective of database design</h2><div class="ra-stack"><p>A good design keeps data useful as applications, workloads and infrastructure change.</p>
+<div class="ra-layout ra-layout--two ra-layout--stretch"><section class="ra-card"><h3>How should we store it?</h3><ul><li>Support changing requirements for performance, availability and distribution.</li><li>Avoid unnecessary duplication to prevent anomalies and save space.</li></ul></section><section class="ra-card"><h3>What should we store?</h3><ul><li>Too little data can prevent future analysis.</li><li>Keeping all available data can support analytics and machine learning, but has a cost.</li></ul></section></div></div></article>
+</template>
+<template data-slide data-group="Design goals" data-title="Database design" data-source-slide="3" lang="en">
+<article class="slide-content ra-slide dd-slide"><h2>Database design</h2><div class="ra-stack"><p>Each design step turns one model into the next. The transition can be manual, automated or semi-automated.</p>
+<div class="ra-route"><span>Application requirements</span> → <span>Abstract models</span> → <span>Implemented database</span></div>
+<div class="ra-layout ra-layout--two ra-layout--stretch"><section class="ra-card"><h3>Preserve information</h3><p>Any facts represented in the earlier model can still be represented in the new model.</p></section><section class="ra-card"><h3>Preserve consistency</h3><p>Rules and constraints in the earlier model can still be enforced in the new model.</p></section></div></div></article>
+</template>
+<template data-slide data-group="Design goals" data-title="Quality criteria for design documents" data-source-slide="4" lang="en">
+<article class="slide-content ra-slide dd-slide"><h2>Quality criteria for design documents</h2><div class="ra-stack"><div class="ra-layout ra-layout--three ra-layout--stretch"><section class="ra-card"><h3>Coverage</h3><ul><li>Cover the requirements completely.</li><li>Avoid redundant descriptions.</li></ul></section><section class="ra-card"><h3>Correctness</h3><ul><li>Keep the document internally consistent.</li><li>Use expressive constructs with clear formal meaning.</li></ul></section><section class="ra-card"><h3>Usability</h3><ul><li>Make the documents readable.</li><li>Consider extensibility, modularity, reuse and tool support.</li></ul></section></div></div></article>
+</template>
+<template data-slide data-group="Design phases" data-title="Requirements analysis" data-source-slide="5" lang="en">
+<article class="slide-content ra-slide dd-slide"><h2>Requirements analysis</h2><div class="ra-stack"><div class="dd-layout"><ol class="dd-phases" aria-label="Database design phases"><li aria-current="step"><span aria-hidden="true">01</span><b>Requirements analysis</b></li><li><span aria-hidden="true">02</span><b>Conceptual design</b></li><li><span aria-hidden="true">03</span><b>Distribution design</b></li><li><span aria-hidden="true">04</span><b>Logical design</b></li><li><span aria-hidden="true">05</span><b>Data definition</b></li><li><span aria-hidden="true">06</span><b>Physical design</b></li><li><span aria-hidden="true">07</span><b>Maintenance</b></li></ol><div class="ra-stack"><p>Collect and analyse the information needs of the teams that will use the database.</p><div class="ra-layout ra-layout--two ra-layout--stretch"><section class="ra-card"><h3>Data analysis</h3><p>Which facts must be recorded?</p></section><section class="ra-card"><h3>Functional analysis</h3><p>What must users and applications do with those facts?</p></section></div><aside class="ra-note"><b>Output:</b> An informal description of the domain, such as text, lists and forms. See Software Engineering for requirements methods.</aside></div></div></div></article>
+</template>
+<template data-slide data-group="Design phases" data-title="Conceptual design" data-source-slide="6" lang="en">
+<article class="slide-content ra-slide dd-slide"><h2>Conceptual design</h2><div class="ra-stack"><div class="dd-layout"><ol class="dd-phases" aria-label="Database design phases"><li><span aria-hidden="true">01</span><b>Requirements analysis</b></li><li aria-current="step"><span aria-hidden="true">02</span><b>Conceptual design</b></li><li><span aria-hidden="true">03</span><b>Distribution design</b></li><li><span aria-hidden="true">04</span><b>Logical design</b></li><li><span aria-hidden="true">05</span><b>Data definition</b></li><li><span aria-hidden="true">06</span><b>Physical design</b></li><li><span aria-hidden="true">07</span><b>Maintenance</b></li></ol><div class="ra-stack"><p>Model the domain independently of the eventual database system. Compare departmental views and reconcile conflicts.</p><section class="ra-card"><h3>Conflicts to resolve</h3><ul><li>Naming: synonyms and homonyms.</li><li>Type and structure: different ways to represent the same thing.</li><li>Value ranges and constraints: different domains or keys.</li></ul></section><aside class="ra-note"><b>Output:</b> One consistent conceptual schema, typically expressed as an ER or UML diagram.</aside></div></div></div></article>
+</template>
+<template data-slide data-group="Design phases" data-title="Distribution design" data-source-slide="7" lang="en">
+<article class="slide-content ra-slide dd-slide"><h2>Distribution design</h2><div class="ra-stack"><div class="dd-layout"><ol class="dd-phases" aria-label="Database design phases"><li><span aria-hidden="true">01</span><b>Requirements analysis</b></li><li><span aria-hidden="true">02</span><b>Conceptual design</b></li><li aria-current="step"><span aria-hidden="true">03</span><b>Distribution design</b></li><li><span aria-hidden="true">04</span><b>Logical design</b></li><li><span aria-hidden="true">05</span><b>Data definition</b></li><li><span aria-hidden="true">06</span><b>Physical design</b></li><li><span aria-hidden="true">07</span><b>Maintenance</b></li></ol><div class="ra-stack"><p>This optional phase plans distributed storage when the data needs to live on several computers.</p><section class="ra-card"><h3>Design questions</h3><ul><li>Decide which data to distribute and how to place it.</li><li>You can make these decisions later during physical design.</li></ul></section><aside class="ra-note">The Data Warehouse course covers distribution in more depth.</aside></div></div></div></article>
+</template>
+<template data-slide data-group="Design phases" data-title="Logical design" data-source-slide="8" lang="en">
+<article class="slide-content ra-slide dd-slide"><h2>Logical design</h2><div class="ra-stack"><div class="dd-layout"><ol class="dd-phases" aria-label="Database design phases"><li><span aria-hidden="true">01</span><b>Requirements analysis</b></li><li><span aria-hidden="true">02</span><b>Conceptual design</b></li><li><span aria-hidden="true">03</span><b>Distribution design</b></li><li aria-current="step"><span aria-hidden="true">04</span><b>Logical design</b></li><li><span aria-hidden="true">05</span><b>Data definition</b></li><li><span aria-hidden="true">06</span><b>Physical design</b></li><li><span aria-hidden="true">07</span><b>Maintenance</b></li></ol><div class="ra-stack"><p>Transform the conceptual schema into the data model supported by the selected DBMS.</p><section class="ra-card"><h3>Relational example</h3><ul><li>Map an ER model to relation schemas.</li><li>Normalize the result to reduce redundancy and the risk of anomalies.</li></ul></section><aside class="ra-note"><b>Output:</b> A logical schema, such as a collection of relations with keys and constraints.</aside></div></div></div></article>
+</template>
+<template data-slide data-group="Design phases" data-title="Data definition" data-source-slide="9" lang="en">
+<article class="slide-content ra-slide dd-slide"><h2>Data definition</h2><div class="ra-stack"><div class="dd-layout"><ol class="dd-phases" aria-label="Database design phases"><li><span aria-hidden="true">01</span><b>Requirements analysis</b></li><li><span aria-hidden="true">02</span><b>Conceptual design</b></li><li><span aria-hidden="true">03</span><b>Distribution design</b></li><li><span aria-hidden="true">04</span><b>Logical design</b></li><li aria-current="step"><span aria-hidden="true">05</span><b>Data definition</b></li><li><span aria-hidden="true">06</span><b>Physical design</b></li><li><span aria-hidden="true">07</span><b>Maintenance</b></li></ol><div class="ra-stack"><p>Implement the logical schema in a specific DBMS, such as Oracle, IBM Db2 or Microsoft SQL Server.</p><section class="ra-card"><h3>Define the database</h3><ul><li>Use the DBMS data definition language (DDL) for tables and constraints.</li><li>Implement integrity rules and define the views users need.</li><li>Use the DBMS data manipulation language (DML) to work with the stored data.</li></ul></section><aside class="ra-note"><b>Output:</b> An executable database definition for the chosen system.</aside></div></div></div></article>
+</template>
+<template data-slide data-group="Design phases" data-title="Physical design" data-source-slide="10" lang="en">
+<article class="slide-content ra-slide dd-slide"><h2>Physical design</h2><div class="ra-stack"><div class="dd-layout"><ol class="dd-phases" aria-label="Database design phases"><li><span aria-hidden="true">01</span><b>Requirements analysis</b></li><li><span aria-hidden="true">02</span><b>Conceptual design</b></li><li><span aria-hidden="true">03</span><b>Distribution design</b></li><li><span aria-hidden="true">04</span><b>Logical design</b></li><li><span aria-hidden="true">05</span><b>Data definition</b></li><li aria-current="step"><span aria-hidden="true">06</span><b>Physical design</b></li><li><span aria-hidden="true">07</span><b>Maintenance</b></li></ol><div class="ra-stack"><p>Choose storage structures and access paths for the expected workloads.</p><section class="ra-card"><h3>Indexes</h3><p>An index provides key-based access to matching rows. A tree-based index can help locate a tuple without scanning the entire table.</p></section><section class="ra-card"><h3>Cost of a full scan</h3><p>Reading 100 GB at 50 MB/s takes about 2,000 seconds, or 33 minutes, at the stated transfer rate. This estimate covers data transfer alone.</p></section><aside class="ra-note">Storage and index definitions may be available through SQL and DBMS-specific clauses.</aside></div></div></div></article>
+</template>
+<template data-slide data-group="Design phases" data-title="Maintenance" data-source-slide="11" lang="en">
+<article class="slide-content ra-slide dd-slide"><h2>Maintenance</h2><div class="ra-stack"><div class="dd-layout"><ol class="dd-phases" aria-label="Database design phases"><li><span aria-hidden="true">01</span><b>Requirements analysis</b></li><li><span aria-hidden="true">02</span><b>Conceptual design</b></li><li><span aria-hidden="true">03</span><b>Distribution design</b></li><li><span aria-hidden="true">04</span><b>Logical design</b></li><li><span aria-hidden="true">05</span><b>Data definition</b></li><li><span aria-hidden="true">06</span><b>Physical design</b></li><li aria-current="step"><span aria-hidden="true">07</span><b>Maintenance</b></li></ol><div class="ra-stack"><p>Maintain and adapt the database as the workload, requirements and platform evolve.</p><section class="ra-card"><h3>Typical tasks</h3><ul><li>Improve physical storage and access paths.</li><li>Adapt the design to new requirements or system platforms.</li><li>Port the schema and data to another DBMS when needed.</li></ul></section></div></div></div></article>
+</template>
+<template data-slide data-group="Evaluation" data-title="Methods that support each phase" data-source-slide="12" lang="en">
+<article class="slide-content ra-slide dd-slide"><h2>Methods that support each phase</h2><div class="ra-stack"><p>Check that each design step preserves both the information and the constraints that the database needs.</p>
+<div class="ra-layout ra-layout--three ra-layout--stretch"><section class="ra-card"><h3>Verification</h3><p>Prove a property of the schema formally.</p></section><section class="ra-card"><h3>Prototyping</h3><p>Try the database and its main workflows before the final implementation.</p></section><section class="ra-card"><h3>Validation with test data</h3><p>Use representative real or artificial data to check that the design meets requirements.</p></section></div></div></article>
+</template>
+<template data-slide data-group="Evaluation" data-title="Summary" data-source-slide="13" lang="en">
+<article class="slide-content ra-slide dd-slide"><h2>Summary</h2><div class="ra-stack"><div class="dd-layout"><ol class="dd-phases" aria-label="Database design phases"><li><span aria-hidden="true">01</span><b>Requirements analysis</b></li><li><span aria-hidden="true">02</span><b>Conceptual design</b></li><li><span aria-hidden="true">03</span><b>Distribution design</b></li><li><span aria-hidden="true">04</span><b>Logical design</b></li><li><span aria-hidden="true">05</span><b>Data definition</b></li><li><span aria-hidden="true">06</span><b>Physical design</b></li><li><span aria-hidden="true">07</span><b>Maintenance</b></li></ol><div class="ra-stack"><p>Database design moves from abstract requirements to a working database through a sequence of models.</p><section class="ra-card"><h3>Carry forward two properties</h3><ul><li>The next model represents the facts we still need.</li><li>The next model enforces the rules that still apply.</li></ul></section></div></div></div></article>
+</template>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "demo-databases-lab",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "pg": "8.23.1",
+    "pgsql-parser": "17.10.1"
+  }
+}

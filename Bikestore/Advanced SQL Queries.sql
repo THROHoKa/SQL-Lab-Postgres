@@ -1,0 +1,1568 @@
+-- Worked solutions. Run BikeStore.sql and select the BikeStore database.
+-- Expected output lists every row. NULL marks a missing value.
+-- Row order may vary with database collation and where sort values tie.
+
+-- Connect to the BikeStore database before running this file.
+
+-- BikeStores | Advanced SQL Queries
+-- Run this file in the BikeStore database.
+
+-- One table with one grouping column
+
+-- Exercise 01. Count orders separately for each status code.
+-- Return: Status, Orders.
+SELECT order_status AS Status, COUNT(order_id) AS Orders
+FROM orders
+GROUP BY order_status
+ORDER BY order_status;
+-- Expected result with the demo data (4 rows)
+-- Status | Orders
+-- 1 | 33
+-- 2 | 31
+-- 3 | 22
+-- 4 | 723
+
+-- Exercise 02. Calculate the average product list price for each model year. Display two decimal
+-- places.
+-- Return: Model year, Average list price.
+SELECT model_year AS "Model year", CAST(AVG(list_price) AS decimal(12, 2)) AS "Average list price"
+FROM products
+GROUP BY model_year
+ORDER BY model_year;
+-- Expected result with the demo data (4 rows)
+-- Model year | Average list price
+-- 2016 | 980.30
+-- 2017 | 1279.93
+-- 2018 | 1665.99
+-- 2019 | 2583.32
+
+-- Exercise 03. Calculate the total units ordered per product ID. Sort from highest to lowest
+-- quantity.
+-- Return: Product ID, Units ordered.
+SELECT product_id AS "Product ID", SUM(quantity) AS "Units ordered"
+FROM order_items
+GROUP BY product_id
+ORDER BY "Units ordered" DESC, product_id;
+-- Expected result with the demo data (268 rows)
+-- Product ID | Units ordered
+-- 16 | 89
+-- 12 | 84
+-- 9 | 79
+-- 10 | 78
+-- 25 | 78
+-- 4 | 76
+-- 7 | 76
+-- 24 | 76
+-- 11 | 74
+-- 13 | 74
+-- 5 | 73
+-- 15 | 73
+-- 22 | 73
+-- 21 | 72
+-- 14 | 69
+-- 26 | 68
+-- 23 | 67
+-- 17 | 65
+-- 20 | 65
+-- 2 | 62
+-- 8 | 60
+-- 3 | 59
+-- 6 | 59
+-- 18 | 59
+-- 19 | 56
+-- 65 | 29
+-- 71 | 26
+-- 81 | 25
+-- 82 | 25
+-- 95 | 24
+-- 45 | 23
+-- 62 | 23
+-- 89 | 23
+-- 92 | 23
+-- 28 | 22
+-- 49 | 22
+-- 56 | 22
+-- 100 | 22
+-- 103 | 22
+-- 36 | 21
+-- 43 | 21
+-- 52 | 20
+-- 70 | 20
+-- 93 | 20
+-- 101 | 20
+-- 29 | 19
+-- 33 | 19
+-- 78 | 19
+-- 97 | 19
+-- 48 | 18
+-- 50 | 18
+-- 63 | 18
+-- 75 | 18
+-- 77 | 18
+-- 85 | 18
+-- 91 | 18
+-- 42 | 17
+-- 46 | 17
+-- 58 | 17
+-- 104 | 17
+-- 105 | 17
+-- 61 | 16
+-- 66 | 16
+-- 72 | 16
+-- 94 | 16
+-- 96 | 16
+-- 109 | 16
+-- 27 | 15
+-- 47 | 15
+-- 55 | 15
+-- 87 | 15
+-- 88 | 15
+-- 107 | 15
+-- 111 | 15
+-- 37 | 14
+-- 41 | 14
+-- 54 | 14
+-- 69 | 14
+-- 108 | 14
+-- 30 | 13
+-- 44 | 13
+-- 67 | 13
+-- 83 | 13
+-- 106 | 13
+-- 110 | 13
+-- 40 | 12
+-- 51 | 12
+-- 53 | 12
+-- 57 | 12
+-- 98 | 12
+-- 102 | 12
+-- 32 | 11
+-- 34 | 11
+-- 35 | 11
+-- 38 | 11
+-- 60 | 11
+-- 64 | 11
+-- 76 | 11
+-- 80 | 11
+-- 84 | 11
+-- 86 | 11
+-- 99 | 11
+-- 59 | 10
+-- 73 | 10
+-- 79 | 10
+-- 90 | 10
+-- 39 | 9
+-- 74 | 9
+-- 235 | 9
+-- 31 | 8
+-- 68 | 8
+-- 252 | 8
+-- 203 | 7
+-- 126 | 6
+-- 153 | 6
+-- 171 | 6
+-- 226 | 6
+-- 300 | 6
+-- 306 | 6
+-- 128 | 5
+-- 151 | 5
+-- 188 | 5
+-- 194 | 5
+-- 223 | 5
+-- 230 | 5
+-- 248 | 5
+-- 257 | 5
+-- 268 | 5
+-- 271 | 5
+-- 275 | 5
+-- 292 | 5
+-- 304 | 5
+-- 119 | 4
+-- 120 | 4
+-- 124 | 4
+-- 131 | 4
+-- 162 | 4
+-- 165 | 4
+-- 173 | 4
+-- 178 | 4
+-- 205 | 4
+-- 216 | 4
+-- 229 | 4
+-- 253 | 4
+-- 254 | 4
+-- 263 | 4
+-- 283 | 4
+-- 308 | 4
+-- 310 | 4
+-- 123 | 3
+-- 133 | 3
+-- 145 | 3
+-- 149 | 3
+-- 155 | 3
+-- 160 | 3
+-- 175 | 3
+-- 179 | 3
+-- 180 | 3
+-- 182 | 3
+-- 202 | 3
+-- 208 | 3
+-- 209 | 3
+-- 213 | 3
+-- 215 | 3
+-- 217 | 3
+-- 225 | 3
+-- 228 | 3
+-- 238 | 3
+-- 243 | 3
+-- 255 | 3
+-- 261 | 3
+-- 265 | 3
+-- 282 | 3
+-- 286 | 3
+-- 298 | 3
+-- 301 | 3
+-- 307 | 3
+-- 311 | 3
+-- 115 | 2
+-- 116 | 2
+-- 117 | 2
+-- 129 | 2
+-- 137 | 2
+-- 138 | 2
+-- 139 | 2
+-- 142 | 2
+-- 144 | 2
+-- 147 | 2
+-- 158 | 2
+-- 159 | 2
+-- 161 | 2
+-- 163 | 2
+-- 164 | 2
+-- 166 | 2
+-- 168 | 2
+-- 172 | 2
+-- 186 | 2
+-- 187 | 2
+-- 189 | 2
+-- 190 | 2
+-- 196 | 2
+-- 199 | 2
+-- 207 | 2
+-- 231 | 2
+-- 237 | 2
+-- 240 | 2
+-- 242 | 2
+-- 244 | 2
+-- 251 | 2
+-- 259 | 2
+-- 260 | 2
+-- 264 | 2
+-- 274 | 2
+-- 276 | 2
+-- 278 | 2
+-- 295 | 2
+-- 297 | 2
+-- 303 | 2
+-- 312 | 2
+-- 112 | 1
+-- 113 | 1
+-- 127 | 1
+-- 130 | 1
+-- 132 | 1
+-- 134 | 1
+-- 135 | 1
+-- 140 | 1
+-- 141 | 1
+-- 146 | 1
+-- 148 | 1
+-- 150 | 1
+-- 156 | 1
+-- 167 | 1
+-- 170 | 1
+-- 174 | 1
+-- 181 | 1
+-- 184 | 1
+-- 192 | 1
+-- 197 | 1
+-- 198 | 1
+-- 201 | 1
+-- 206 | 1
+-- 212 | 1
+-- 214 | 1
+-- 218 | 1
+-- 220 | 1
+-- 221 | 1
+-- 222 | 1
+-- 227 | 1
+-- 233 | 1
+-- 241 | 1
+-- 245 | 1
+-- 247 | 1
+-- 250 | 1
+-- 256 | 1
+-- 262 | 1
+-- 270 | 1
+-- 273 | 1
+-- 280 | 1
+-- 281 | 1
+-- 288 | 1
+-- 290 | 1
+-- 294 | 1
+-- 296 | 1
+-- 299 | 1
+-- 305 | 1
+-- 309 | 1
+-- 313 | 1
+
+-- Aggregation after a join
+
+-- Exercise 04. Join categories to products and calculate each category's average list price to two
+-- decimal places.
+-- Return: Category, Average list price.
+SELECT c.category_name AS Category, CAST(AVG(p.list_price) AS decimal(12, 2)) AS "Average list price"
+FROM categories AS c
+INNER JOIN products AS p ON p.category_id = c.category_id
+GROUP BY c.category_name
+ORDER BY c.category_name;
+-- Expected result with the demo data (7 rows)
+-- Category | Average list price
+-- Children Bicycles | 287.79
+-- Comfort Bicycles | 682.12
+-- Cruisers Bicycles | 730.41
+-- Cyclocross Bicycles | 2542.79
+-- Electric Bikes | 3281.66
+-- Mountain Bikes | 1649.76
+-- Road Bikes | 3175.76
+
+-- Exercise 05. Calculate total units sold per brand. Include order lines only from completed
+-- orders (status 4).
+-- Return: Brand, Units sold.
+SELECT b.brand_name AS Brand, SUM(i.quantity) AS "Units sold"
+FROM order_items AS i
+INNER JOIN products AS p ON p.product_id = i.product_id
+INNER JOIN brands AS b ON b.brand_id = p.brand_id
+INNER JOIN orders AS o ON o.order_id = i.order_id
+WHERE o.order_status = 4
+GROUP BY b.brand_name
+ORDER BY "Units sold" DESC, b.brand_name;
+-- Expected result with the demo data (9 rows)
+-- Brand | Units sold
+-- Electra | 1196
+-- Trek | 782
+-- Surly | 397
+-- Sun Bicycles | 317
+-- Pure Cycles | 169
+-- Haro | 150
+-- Heller | 73
+-- Ritchey | 61
+-- Strider | 3
+
+-- Nested aggregation: sum each order first, then average the order totals.
+-- Exercise 06. Find the average value of an order after discounts. First total the discounted
+-- lines for each order, then average the order totals.
+-- Return: Average order value after discount.
+WITH RECURSIVE OrderTotals AS (
+    SELECT order_id, SUM(quantity * list_price * (1 - discount)) AS OrderTotal
+    FROM order_items
+    GROUP BY order_id
+)
+SELECT CAST(AVG(OrderTotal) AS decimal(12, 2)) AS "Average order value after discount"
+FROM OrderTotals;
+-- Expected result with the demo data (1 row)
+-- Average order value after discount
+-- 4770.59
+
+-- Average number of orders among customers who placed at least one order.
+-- Exercise 07. Find the average number of orders per customer among customers who placed at least
+-- one order. Count first, then average.
+-- Return: Orders per customer.
+WITH RECURSIVE OrdersPerCustomer AS (
+    SELECT customer_id, COUNT(order_id) AS TotalCount
+    FROM orders
+    WHERE customer_id IS NOT NULL
+    GROUP BY customer_id
+)
+SELECT CAST(AVG(CAST(TotalCount AS decimal(12, 2))) AS decimal(12, 2)) AS "Orders per customer"
+FROM OrdersPerCustomer;
+-- Expected result with the demo data (1 row)
+-- Orders per customer
+-- 1.12
+
+-- LEFT JOIN: include every product, even products with no order lines.
+-- With no match, COUNT(i.order_id) returns 0 while COUNT(*) would return 1.
+-- Exercise 08. List every bike, its order-line count, and its total units ordered. Include bikes
+-- that have never been ordered and display zeros for them.
+-- Return: Bike, Order lines, Units ordered.
+SELECT p.product_name AS Bike, COUNT(i.order_id) AS "Order lines",
+       COALESCE(SUM(i.quantity), 0) AS "Units ordered"
+FROM products AS p
+LEFT JOIN order_items AS i ON i.product_id = p.product_id
+GROUP BY p.product_id, p.product_name
+ORDER BY "Order lines", p.product_name;
+-- Expected result with the demo data (322 rows)
+-- Bike | Order lines | Units ordered
+-- Electra Amsterdam Royal 8i - 2017/2018 | 0 | 0
+-- Electra Cruiser Lux 7D - 2018 | 0 | 0
+-- Electra Cruiser Lux 7D Ladies' - 2018 | 0 | 0
+-- Electra Daydreamer 3i Ladies' - 2018 | 0 | 0
+-- Electra Loft Go! 8i - 2018 | 0 | 0
+-- Electra Morningstar 3i Ladies' - 2018 | 0 | 0
+-- Electra Moto 3i - 2018 | 0 | 0
+-- Electra Savannah 1 (20-inch) - Girl's - 2018 | 0 | 0
+-- Electra Soft Serve 1 (16-inch) - Girl's - 2018 | 0 | 0
+-- Electra Straight 8 1 (16-inch) - Boy's - 2018 | 0 | 0
+-- Electra Superbolt 1 20" - 2018 | 0 | 0
+-- Electra Sweet Ride 1 (20-inch) - Girl's - 2018 | 0 | 0
+-- Electra Tiger Shark 1 (20-inch) - Boys' - 2018 | 0 | 0
+-- Electra Townie Balloon 8D EQ Ladies' - 2016/2017/2018 | 0 | 0
+-- Electra Townie Go! 8i Ladies' - 2018 | 0 | 0
+-- Electra Townie Original 1 - 2018 | 0 | 0
+-- Electra Townie Original 21D EQ Ladies' - 2018 | 0 | 0
+-- Electra Townie Original 21D Ladies' - 2018 | 0 | 0
+-- Electra Townie Original 3i EQ Ladies' - 2018 | 0 | 0
+-- Electra White Water 3i - 2018 | 0 | 0
+-- Surly Krampus Frameset - 2018 | 0 | 0
+-- Surly Straggler - 2018 | 0 | 0
+-- Surly Straggler 650b - 2018 | 0 | 0
+-- Surly Troll Frameset - 2018 | 0 | 0
+-- Trek 820 - 2016 | 0 | 0
+-- Trek Checkpoint ALR 4 Women's - 2019 | 0 | 0
+-- Trek Checkpoint ALR 5 - 2019 | 0 | 0
+-- Trek Checkpoint ALR 5 Women's - 2019 | 0 | 0
+-- Trek Checkpoint ALR Frameset - 2019 | 0 | 0
+-- Trek Checkpoint ALR Women's | 0 | 0
+-- Trek Checkpoint SL 5 Women's - 2019 | 0 | 0
+-- Trek Checkpoint SL 6 - 2019 | 0 | 0
+-- Trek Conduit+ - 2018 | 0 | 0
+-- Trek Domane ALR 3 - 2018 | 0 | 0
+-- Trek Domane SL 5 Disc Women's - 2018 | 0 | 0
+-- Trek Domane SL 5 Women's - 2018 | 0 | 0
+-- Trek Domane SL Frameset Women's - 2018 | 0 | 0
+-- Trek Domane SLR 6 Disc - 2018 | 0 | 0
+-- Trek Domane SLR 6 Disc Women's - 2018 | 0 | 0
+-- Trek Emonda SLR 8 - 2018 | 0 | 0
+-- Trek Kids' Dual Sport - 2018 | 0 | 0
+-- Trek Lift+ - 2018 | 0 | 0
+-- Trek Madone 9 Frameset - 2018 | 0 | 0
+-- Trek Marlin 6 - 2018 | 0 | 0
+-- Trek Powerfly 5 - 2018 | 0 | 0
+-- Trek Precaliber 12 Boy's - 2018 | 0 | 0
+-- Trek Precaliber 12 Girl's - 2018 | 0 | 0
+-- Trek Precaliber 20 6-speed Boy's - 2018 | 0 | 0
+-- Trek Precaliber 24 21-speed Boy's - 2018 | 0 | 0
+-- Trek Precaliber 24 7-speed Girl's - 2018 | 0 | 0
+-- Trek Procaliber 6 - 2018 | 0 | 0
+-- Trek Super Commuter+ 7 - 2018 | 0 | 0
+-- Trek Superfly 20 - 2018 | 0 | 0
+-- Trek X-Caliber 8 - 2018 | 0 | 0
+-- Electra Amsterdam Royal 8i Ladies - 2018 | 1 | 2
+-- Electra Cruiser 1 Ladies' - 2018 | 1 | 1
+-- Electra Cruiser 1 Tall - 2016/2018 | 1 | 1
+-- Electra Cruiser 7D (24-Inch) Ladies' - 2016/2018 | 1 | 1
+-- Electra Cruiser 7D (24-Inch) Ladies' - 2016/2018 | 1 | 1
+-- Electra Cruiser 7D - 2016/2017/2018 | 1 | 1
+-- Electra Cruiser 7D Ladies' - 2016/2018 | 1 | 1
+-- Electra Cruiser Lux 3i Ladies' - 2018 | 1 | 2
+-- Electra Cruiser Lux Fat Tire 7D - 2018 | 1 | 1
+-- Electra Relic 3i - 2018 | 1 | 2
+-- Electra Straight 8 1 (20-inch) - Boy's - 2018 | 1 | 1
+-- Electra Superbolt 3i 20" - 2018 | 1 | 1
+-- Electra Tiger Shark 3i (20-inch) - Boys' - 2018 | 1 | 1
+-- Electra Tiger Shark 3i - 2018 | 1 | 1
+-- Electra Townie Balloon 3i EQ - 2017/2018 | 1 | 1
+-- Electra Townie Balloon 3i EQ Ladies' - 2018 | 1 | 2
+-- Electra Townie Commute 27D - 2018 | 1 | 1
+-- Electra Townie Commute 27D - 2018 | 1 | 1
+-- Electra Townie Commute 27D Ladies - 2018 | 1 | 2
+-- Electra Townie Commute 8D - 2018 | 1 | 1
+-- Electra Townie Commute 8D Ladies' - 2018 | 1 | 2
+-- Electra Townie Commute 8D Ladies' - 2018 | 1 | 2
+-- Electra Townie Commute Go! - 2018 | 1 | 1
+-- Electra Townie Commute Go! Ladies' - 2018 | 1 | 2
+-- Electra Townie Go! 8i - 2017/2018 | 1 | 1
+-- Electra Townie Go! 8i - 2017/2018 | 1 | 1
+-- Electra Townie Go! 8i - 2017/2018 | 1 | 2
+-- Electra Townie Original 1 Ladies' - 2018 | 1 | 1
+-- Electra Townie Original 21D - 2018 | 1 | 1
+-- Electra Townie Original 21D - 2018 | 1 | 1
+-- Electra Townie Original 21D Ladies' - 2018 | 1 | 2
+-- Electra Townie Original 3i EQ - 2017/2018 | 1 | 1
+-- Electra Townie Original 7D EQ - 2018 | 1 | 1
+-- Electra Treasure 1 20" - 2018 | 1 | 2
+-- Electra Treasure 3i 20" - 2018 | 1 | 1
+-- Electra Under-The-Sea 1 16" - 2018 | 1 | 2
+-- Strider Sport 16 - 2018 | 1 | 2
+-- Surly ECR - 2018 | 1 | 2
+-- Surly ECR Frameset - 2018 | 1 | 1
+-- Surly Pack Rat - 2018 | 1 | 2
+-- Surly Pack Rat Frameset - 2018 | 1 | 1
+-- Surly Straggler 650b - 2018 | 1 | 2
+-- Trek 820 - 2018 | 1 | 1
+-- Trek Boone 5 Disc - 2018 | 1 | 1
+-- Trek Boone 7 Disc - 2018 | 1 | 2
+-- Trek CrossRip 1 - 2018 | 1 | 2
+-- Trek CrossRip 2 - 2018 | 1 | 1
+-- Trek Domane AL 2 Women's - 2018 | 1 | 2
+-- Trek Domane ALR 4 Disc - 2018 | 1 | 2
+-- Trek Domane ALR 5 Gravel - 2018 | 1 | 2
+-- Trek Domane ALR Disc Frameset - 2018 | 1 | 2
+-- Trek Domane SL 5 - 2018 | 1 | 1
+-- Trek Domane SL 6 Disc - 2018 | 1 | 1
+-- Trek Domane SL 8 Disc - 2018 | 1 | 1
+-- Trek Domane SL Frameset - 2018 | 1 | 1
+-- Trek Domane SLR 6 - 2018 | 1 | 1
+-- Trek Domane SLR Disc Frameset - 2018 | 1 | 1
+-- Trek Dual Sport+ - 2018 | 1 | 2
+-- Trek Emonda SL 7 - 2018 | 1 | 1
+-- Trek Fuel EX 5 Plus - 2018 | 1 | 2
+-- Trek Fuel EX 8 29 XT - 2018 | 1 | 2
+-- Trek Lift+ Lowstep - 2018 | 1 | 2
+-- Trek MT 201 - 2018 | 1 | 1
+-- Trek Marlin 5 - 2018 | 1 | 1
+-- Trek Marlin 7 - 2017/2018 | 1 | 2
+-- Trek Neko+ - 2018 | 1 | 2
+-- Trek Powerfly 5 FS - 2018 | 1 | 1
+-- Trek Precaliber 16 Boy's - 2018 | 1 | 1
+-- Trek Precaliber 20 6-speed Girl's - 2018 | 1 | 1
+-- Trek Precaliber 20 Boy's - 2018 | 1 | 2
+-- Trek Precaliber 24 (7-Speed) - Boys - 2018 | 1 | 2
+-- Trek Precaliber 24 21-speed Girl's - 2018 | 1 | 2
+-- Trek Procal AL Frameset - 2018 | 1 | 1
+-- Trek Remedy 27.5 C Frameset - 2018 | 1 | 1
+-- Trek Remedy 9.8 27.5 - 2018 | 1 | 1
+-- Trek Stache 5 - 2018 | 1 | 1
+-- Trek Stache Carbon Frameset - 2018 | 1 | 1
+-- Trek Superfly 24 - 2017/2018 | 1 | 1
+-- Trek Verve+ - 2018 | 1 | 2
+-- Trek Verve+ Lowstep - 2018 | 1 | 1
+-- Trek X-Caliber 7 - 2018 | 1 | 2
+-- Trek X-Caliber Frameset - 2018 | 1 | 1
+-- Electra Cruiser 1 - 2016/2017/2018 | 2 | 3
+-- Electra Cruiser 7D Tall - 2016/2018 | 2 | 3
+-- Electra Cruiser Lux 1 - 2016/2018 | 2 | 4
+-- Electra Cyclosaurus 1 (16-inch) - Boy's - 2018 | 2 | 3
+-- Electra Delivery 3i - 2016/2017/2018 | 2 | 3
+-- Electra Heartchya 1 (20-inch) - Girl's - 2018 | 2 | 4
+-- Electra Queen of Hearts 3i - 2018 | 2 | 3
+-- Electra Starship 1 16" - 2018 | 2 | 3
+-- Electra Straight 8 3i - 2018 | 2 | 3
+-- Electra Super Moto 8i - 2018 | 2 | 4
+-- Electra Townie Balloon 7i EQ - 2018 | 2 | 3
+-- Electra Townie Balloon 7i EQ - 2018 | 2 | 3
+-- Electra Townie Balloon 7i EQ Ladies' - 2017/2018 | 2 | 3
+-- Electra Townie Balloon 8D EQ - 2016/2017/2018 | 2 | 3
+-- Electra Townie Balloon 8D EQ - 2016/2017/2018 | 2 | 3
+-- Electra Townie Balloon 8D EQ Ladies' - 2016/2017/2018 | 2 | 4
+-- Electra Townie Commute 27D Ladies - 2018 | 2 | 4
+-- Electra Townie Commute 8D - 2018 | 2 | 3
+-- Electra Townie Commute Go! - 2018 | 2 | 2
+-- Electra Townie Original 21D EQ Ladies' - 2018 | 2 | 3
+-- Electra Water Lily 1 (16-inch) - Girl's - 2018 | 2 | 3
+-- Heller Bloodhound Trail - 2018 | 2 | 4
+-- Heller Shagamaw GX1 - 2018 | 2 | 2
+-- Surly Straggler - 2018 | 2 | 2
+-- Trek 1120 - 2018 | 2 | 4
+-- Trek Crockett 5 Disc - 2018 | 2 | 3
+-- Trek Crockett 7 Disc - 2018 | 2 | 3
+-- Trek CrossRip+ - 2018 | 2 | 2
+-- Trek Domane AL 2 - 2018 | 2 | 4
+-- Trek Domane AL 3 - 2018 | 2 | 3
+-- Trek Domane AL 3 Women's - 2018 | 2 | 3
+-- Trek Domane ALR 5 Disc - 2018 | 2 | 3
+-- Trek Domane ALR Frameset - 2018 | 2 | 4
+-- Trek Domane SL 5 Disc - 2018 | 2 | 3
+-- Trek Domane SLR 8 Disc - 2018 | 2 | 3
+-- Trek Domane SLR 9 Disc - 2018 | 2 | 3
+-- Trek Domane SLR Frameset - 2018 | 2 | 3
+-- Trek Emonda ALR 6 - 2018 | 2 | 2
+-- Trek Emonda SL 6 Disc - 2018 | 2 | 4
+-- Trek Emonda SLR 6 - 2018 | 2 | 3
+-- Trek Farley Carbon Frameset - 2018 | 2 | 3
+-- Trek Fuel EX 7 29 - 2018 | 2 | 4
+-- Trek Fuel EX 8 29 - 2018 | 2 | 2
+-- Trek Kids' Neko - 2018 | 2 | 4
+-- Trek Powerfly 5 Women's - 2018 | 2 | 3
+-- Trek Procaliber Frameset - 2018 | 2 | 3
+-- Trek Remedy 7 27.5 - 2018 | 2 | 2
+-- Trek Super Commuter+ 8S - 2018 | 2 | 4
+-- Trek Ticket S Frame - 2018 | 2 | 2
+-- Electra Amsterdam Fashion 3i Ladies' - 2017/2018 | 3 | 5
+-- Electra Cruiser Lux 1 Ladies' - 2018 | 3 | 5
+-- Electra Cruiser Lux 3i - 2018 | 3 | 5
+-- Electra Sweet Ride 3i (20-inch) - Girls' - 2018 | 3 | 5
+-- Electra Townie Balloon 3i EQ - 2017/2018 | 3 | 4
+-- Electra Townie Original 21D EQ - 2017/2018 | 3 | 6
+-- Electra Townie Original 21D EQ - 2017/2018 | 3 | 5
+-- Electra Townie Original 7D EQ Ladies' - 2017/2018 | 3 | 5
+-- Strider Classic 12 Balance Bike - 2018 | 3 | 4
+-- Strider Strider 20 Sport - 2018 | 3 | 3
+-- Surly ECR 27.5 - 2018 | 3 | 5
+-- Surly Krampus - 2018 | 3 | 4
+-- Trek Domane ALR 4 Disc Women's - 2018 | 3 | 5
+-- Trek Domane SL 6 - 2018 | 3 | 6
+-- Trek Kickster - 2018 | 3 | 5
+-- Trek Precaliber 16 Girl's - 2018 | 3 | 5
+-- Trek Precaliber 20 Girl's - 2018 | 3 | 5
+-- Trek XM700+ - 2018 | 3 | 5
+-- Trek XM700+ Lowstep - 2018 | 3 | 5
+-- Electra Townie Balloon 3i EQ Ladies' - 2018 | 4 | 6
+-- Electra Townie Balloon 7i EQ Ladies' - 2017/2018 | 4 | 6
+-- Electra Townie Go! 8i Ladies' - 2018 | 4 | 4
+-- Surly Big Fat Dummy Frameset - 2018 | 4 | 6
+-- Trek Domane SL 7 Women's - 2018 | 4 | 6
+-- Trek Powerfly 7 FS - 2018 | 4 | 7
+-- Electra Koa 3i Ladies' - 2018 | 5 | 9
+-- Electra Townie Commute Go! Ladies' - 2018 | 5 | 8
+-- Sun Bicycles Cruz 3 - 2017 | 6 | 8
+-- Surly Wednesday - 2017 | 6 | 8
+-- Trek Stache 5 - 2017 | 6 | 9
+-- Electra Straight 8 3i (20-inch) - Boy's - 2017 | 7 | 12
+-- Haro Flightline Two 26 Plus - 2017 | 7 | 11
+-- Sun Bicycles Lil Kitt'n - 2017 | 7 | 11
+-- Sun Bicycles Spider 3i - 2017 | 7 | 11
+-- Trek Girl's Kickster - 2017 | 7 | 11
+-- Trek Session DH 27.5 Carbon Frameset - 2017 | 7 | 11
+-- Electra Cruiser Lux 1 - 2017 | 8 | 9
+-- Electra Townie Original 7D - 2017 | 8 | 11
+-- Sun Bicycles Boardwalk (24-inch Wheels) - 2017 | 8 | 10
+-- Sun Bicycles Brickell Tandem 7 - 2017 | 8 | 10
+-- Sun Bicycles Brickell Tandem CB - 2017 | 8 | 11
+-- Sun Bicycles Cruz 7 - 2017 | 8 | 14
+-- Sun Bicycles Drifter 7 - 2017 | 8 | 13
+-- Sun Bicycles Revolutions 24 - Girl's - 2017 | 8 | 13
+-- Trek Boy's Kickster - 2015/2017 | 8 | 13
+-- Trek Domane S 5 Disc - 2017 | 8 | 10
+-- Trek Emonda S 5 - 2017 | 8 | 12
+-- Trek Fuel EX 9.8 29 - 2017 | 8 | 12
+-- Trek Precaliber 16 Girls - 2017 | 8 | 10
+-- Trek Silque SLR 8 Women's - 2017 | 8 | 12
+-- Electra Girl's Hawaii 1 16" - 2017 | 9 | 11
+-- Electra Sugar Skulls 1 (20-inch) - Girl's - 2017 | 9 | 11
+-- Electra Townie Original 7D - 2017 | 9 | 12
+-- Sun Bicycles Cruz 3 - 2017 | 9 | 13
+-- Sun Bicycles Cruz 7 - 2017 | 9 | 15
+-- Sun Bicycles Cruz 7 - Women's - 2017 | 9 | 16
+-- Sun Bicycles Revolutions 24 - 2017 | 9 | 16
+-- Surly Ice Cream Truck Frameset - 2017 | 9 | 13
+-- Surly Ogre Frameset - 2017 | 9 | 12
+-- Trek Domane SL Disc Frameset - 2017 | 9 | 14
+-- Trek Farley Alloy Frameset - 2017 | 9 | 11
+-- Trek Powerfly 8 FS Plus - 2017 | 9 | 16
+-- Haro Flightline One ST - 2017 | 10 | 14
+-- Haro SR 1.1 - 2017 | 10 | 13
+-- Haro Shift R3 - 2017 | 10 | 14
+-- Sun Bicycles Biscayne Tandem 7 - 2017 | 10 | 16
+-- Sun Bicycles ElectroLite - 2017 | 10 | 11
+-- Trek Remedy 9.8 - 2017 | 10 | 15
+-- Electra Glam Punk 3i Ladies' - 2017 | 11 | 18
+-- Electra Moto 3i (20-inch) - Boy's - 2017 | 11 | 16
+-- Haro Downtown 16 - 2017 | 11 | 18
+-- Haro Shredder 20 Girls - 2017 | 11 | 20
+-- Haro Shredder Pro 20 - 2017 | 11 | 16
+-- Sun Bicycles Cruz 3 - Women's - 2017 | 11 | 14
+-- Sun Bicycles Drifter 7 - Women's - 2017 | 11 | 15
+-- Surly Big Dummy Frameset - 2017 | 11 | 15
+-- Surly Wednesday Frameset - 2017 | 11 | 19
+-- Trek Domane S 6 - 2017 | 11 | 15
+-- Trek Fuel EX 5 27.5 Plus - 2017 | 11 | 17
+-- Trek Madone 9.2 - 2017 | 11 | 17
+-- Trek Precaliber 12 Boys - 2017 | 11 | 15
+-- Trek Precaliber 12 Girls - 2017 | 11 | 15
+-- Electra Cruiser Lux Fat Tire 1 Ladies - 2017 | 12 | 18
+-- Electra Savannah 3i (20-inch) - Girl's - 2017 | 12 | 19
+-- Haro SR 1.3 - 2017 | 12 | 17
+-- Sun Bicycles Streamway - 2017 | 12 | 17
+-- Sun Bicycles Streamway 7 - 2017 | 12 | 17
+-- Trek Emonda S 4 - 2017 | 12 | 18
+-- Trek Silque SLR 7 Women's - 2017 | 12 | 18
+-- Electra Amsterdam Original 3i - 2015/2017 | 13 | 20
+-- Trek Domane SL 6 - 2017 | 13 | 22
+-- Trek Precaliber 24 (21-Speed) - Girls - 2017 | 13 | 18
+-- Trek X-Caliber 8 - 2017 | 13 | 19
+-- Electra Amsterdam Fashion 7i Ladies' - 2017 | 14 | 25
+-- Electra Townie 7D (20-inch) - Boys' - 2017 | 14 | 20
+-- Sun Bicycles Biscayne Tandem CB - 2017 | 14 | 19
+-- Trek Boone 7 - 2017 | 14 | 23
+-- Trek Boone Race Shop Limited - 2017 | 14 | 18
+-- Trek Domane SLR 6 Disc - 2017 | 14 | 22
+-- Trek Precaliber 16 Boys - 2017 | 14 | 23
+-- Electra Girl's Hawaii 1 16" - 2017 | 15 | 24
+-- Haro SR 1.2 - 2017 | 15 | 23
+-- Haro Shredder 20 - 2017 | 15 | 23
+-- Surly Karate Monkey 27.5+ Frameset - 2017 | 15 | 22
+-- Surly Steamroller - 2017 | 15 | 20
+-- Surly Troll Frameset - 2017 | 15 | 21
+-- Trek Fuel EX 9.8 27.5 Plus - 2017 | 15 | 21
+-- Electra Townie 3i EQ (20-inch) - Boys' - 2017 | 16 | 22
+-- Sun Bicycles Streamway 3 - 2017 | 16 | 22
+-- Sun Bicycles Atlas X-Type - 2017 | 17 | 26
+-- Sun Bicycles Lil Bolt Type-R - 2017 | 17 | 29
+-- Electra Amsterdam Original 3i Ladies' - 2017 | 19 | 25
+-- Ritchey Timberwolf Frameset - 2016 | 39 | 62
+-- Surly Ice Cream Truck Frameset - 2016 | 39 | 59
+-- Pure Cycles Western 3-Speed - Women's - 2015/2016 | 40 | 59
+-- Trek Remedy 29 Carbon Frameset - 2016 | 40 | 60
+-- Pure Cycles William 3-Speed - 2016 | 41 | 56
+-- Surly Wednesday Frameset - 2016 | 42 | 59
+-- Electra Girl's Hawaii 1 (20-inch) - 2015/2016 | 43 | 67
+-- Electra Townie Original 7D EQ - Women's - 2016 | 43 | 65
+-- Pure Cycles Vine 8-Speed - 2016 | 43 | 65
+-- Electra Townie Original 7D EQ - 2016 | 45 | 68
+-- Surly Straggler 650b - 2016 | 45 | 74
+-- Electra Cruiser 1 (24-Inch) - 2016 | 47 | 72
+-- Electra Girl's Hawaii 1 (16-inch) - 2015/2016 | 48 | 69
+-- Electra Girl's Hawaii 1 (16-inch) - 2015/2016 | 49 | 73
+-- Electra Moto 1 - 2016 | 49 | 73
+-- Electra Townie Original 21D - 2016 | 50 | 76
+-- Heller Shagamaw Frame - 2016 | 50 | 73
+-- Trek Slash 8 27.5 - 2016 | 50 | 76
+-- Electra Cruiser 1 (24-Inch) - 2016 | 51 | 74
+-- Surly Straggler - 2016 | 51 | 78
+-- Trek Conduit+ - 2016 | 52 | 79
+-- Trek Fuel EX 8 29 - 2016 | 52 | 76
+-- Electra Townie Original 7D - 2015/2016 | 53 | 78
+-- Electra Townie Original 7D EQ - 2016 | 53 | 89
+-- Electra Townie Original 21D - 2016 | 57 | 84
+
+-- Filter the status in ON to keep customers who have no open orders.
+-- Exercise 09. Count pending orders (status 1) for every customer. Show the customer's name and
+-- city, including customers with no pending orders.
+-- Return: Customer, City, Open orders.
+SELECT CONCAT(c.first_name, ' ', c.last_name) AS Customer, c.city AS City,
+       COUNT(o.order_id) AS "Open orders"
+FROM customers AS c
+LEFT JOIN orders AS o ON o.customer_id = c.customer_id
+                     AND o.order_status = 1
+GROUP BY c.customer_id, c.first_name, c.last_name, c.city
+ORDER BY "Open orders" DESC, c.last_name, c.first_name, c.customer_id;
+-- Expected result with the demo data (727 rows)
+-- Customer | City | Open orders
+-- Elinore Aguilar | San Angelo | 1
+-- Bennett Armstrong | Bethpage | 1
+-- Monika Berg | Encino | 1
+-- Jone Bernard | Anaheim | 1
+-- Jeni Booker | South El Monte | 1
+-- Melia Brady | Maspeth | 1
+-- Linnie Branch | Plattsburgh | 1
+-- Debra Burks | Orchard Park | 1
+-- Jacquline Duncan | Jackson Heights | 1
+-- Garry Espinoza | Forney | 1
+-- Kathie Freeman | Queensbury | 1
+-- Abby Gamble | Amityville | 1
+-- Crystle Gilliam | Smithtown | 1
+-- Chi Goff | Palos Verdes Peninsula | 1
+-- Diana Guerra | Merrick | 1
+-- Caroll Hays | Fairport | 1
+-- Sharyn Hopkins | Baldwinsville | 1
+-- Cesar Jackson | Liverpool | 1
+-- Jayne Kirkland | Rowlett | 1
+-- Adelle Larsen | East Northport | 1
+-- Tenisha Lyons | Amityville | 1
+-- Louanne Martin | Yuba City | 1
+-- Sarai Mckee | Buffalo | 1
+-- Tommie Melton | Sacramento | 1
+-- Deshawn Mendoza | Monsey | 1
+-- Lena Mills | Woodhaven | 1
+-- Petronila Norris | South El Monte | 1
+-- Moses Pope | Lawndale | 1
+-- Jenee Rasmussen | Sacramento | 1
+-- Charolette Rice | Sacramento | 1
+-- Aleta Shepard | Sugar Land | 1
+-- Kasha Todd | Campbell | 1
+-- Regenia Vaughan | Mahopac | 1
+-- Bettyann Acosta | Lancaster | 0
+-- Corinna Adams | Rosedale | 0
+-- Alisia Albert | Garland | 0
+-- Barry Albert | Auburn | 0
+-- Jamaal Albert | Torrance | 0
+-- Cher Alston | Wantagh | 0
+-- Chere Alston | Patchogue | 0
+-- Lise Alvarado | Hamburg | 0
+-- Kristen Alvarez | Bronx | 0
+-- Lavonne Anderson | Floral Park | 0
+-- Nubia Anderson | Ronkonkoma | 0
+-- Shanelle Anderson | Bethpage | 0
+-- Tonda Armstrong | Sunnyside | 0
+-- Elmo Arnold | Long Beach | 0
+-- Renay Atkins | Woodside | 0
+-- Sherie Ayala | South El Monte | 0
+-- Kandace Ayers | Santa Monica | 0
+-- Delma Bailey | Anaheim | 0
+-- Rita Bailey | Ossining | 0
+-- Jamaal Baker | Elmhurst | 0
+-- Vernita Ball | Los Banos | 0
+-- Earline Ballard | Mount Vernon | 0
+-- Bobbi Banks | Bayside | 0
+-- Joann Barber | Santa Monica | 0
+-- Romana Barnes | Floral Park | 0
+-- Shaunda Barnett | Longview | 0
+-- Edris Barrett | Plattsburgh | 0
+-- Theresia Barron | Forest Hills | 0
+-- Alanna Barry | Euless | 0
+-- Laureen Barry | Orchard Park | 0
+-- Mica Barry | Hopewell Junction | 0
+-- Anton Barton | Buffalo | 0
+-- Susann Bass | Commack | 0
+-- Katharina Bates | Campbell | 0
+-- Tonja Bean | Fairport | 0
+-- Alline Beasley | North Tonawanda | 0
+-- Lorrie Becker | Garland | 0
+-- Almeta Benjamin | Sunnyside | 0
+-- Marry Benjamin | Forney | 0
+-- Beryl Bennett | Sacramento | 0
+-- Mark Benton | East Elmhurst | 0
+-- Shenna Benton | New York | 0
+-- Joshua Berg | Ossining | 0
+-- Lory Berg | Oswego | 0
+-- Marguerite Berger | Fullerton | 0
+-- Vonda Berger | Santa Clara | 0
+-- Kallie Best | Rochester | 0
+-- Penni Best | Anaheim | 0
+-- Jovita Bishop | Staten Island | 0
+-- Keitha Black | Lindenhurst | 0
+-- Jerald Blackwell | East Elmhurst | 0
+-- Adena Blake | Ballston Spa | 0
+-- Kaley Blanchard | Palos Verdes Peninsula | 0
+-- Sheree Blanchard | Queensbury | 0
+-- Michel Blankenship | Forney | 0
+-- Jerome Bolton | Carmel | 0
+-- Marni Bolton | Lancaster | 0
+-- Danielle Bond | Patchogue | 0
+-- Kiesha Bond | San Carlos | 0
+-- Lenita Bonner | Los Banos | 0
+-- Carter Booth | Port Chester | 0
+-- Kermit Bowman | El Paso | 0
+-- Coleman Boyd | El Paso | 0
+-- Christiane Bradford | Orchard Park | 0
+-- Yanira Bradshaw | Smithtown | 0
+-- Jessika Bray | San Pablo | 0
+-- Buford Bridges | Troy | 0
+-- Chantell Bridges | Buffalo | 0
+-- Keri Bridges | Richardson | 0
+-- Janella Bright | Rochester | 0
+-- Mercedez Brooks | Duarte | 0
+-- Jonna Brown | Mahopac | 0
+-- Mercy Brown | Hollis | 0
+-- Stephanie Browning | Rowlett | 0
+-- Philip Bryan | Oakland | 0
+-- Barry Buckner | Centereach | 0
+-- Jenniffer Bullock | Bay Shore | 0
+-- Kristel Bullock | Smithtown | 0
+-- Ricki Bullock | Woodside | 0
+-- Leigh Burke | Schenectady | 0
+-- Amparo Burks | Merrick | 0
+-- Lanita Burton | Coachella | 0
+-- Kathyrn Bush | Bronx | 0
+-- Lamar Bush | Buffalo | 0
+-- Timothy Byers | Ronkonkoma | 0
+-- Ramiro Byerston | Saint Albans | 0
+-- Evelina Byrd | Buffalo | 0
+-- Shiela Calderon | Rocklin | 0
+-- Gilbert Calhoun | East Elmhurst | 0
+-- Kellye Campbell | Baldwinsville | 0
+-- Charlyn Cantrell | West Islip | 0
+-- Rochell Cantrell | Port Jefferson Station | 0
+-- Shirely Cantrell | West Hempstead | 0
+-- Dwain Carlson | Smithtown | 0
+-- Cameron Carroll | Longview | 0
+-- Dalia Carson | Rochester | 0
+-- Domingo Casey | San Jose | 0
+-- Emmett Casey | Valley Stream | 0
+-- Angele Castro | Palos Verdes Peninsula | 0
+-- Jasper Castro | Forney | 0
+-- Thad Castro | Brentwood | 0
+-- Dollie Cervantes | Fort Worth | 0
+-- Sung Chambers | Kingston | 0
+-- Ulrike Chan | Port Chester | 0
+-- Vinnie Chan | Forest Hills | 0
+-- Heather Chaney | Jamestown | 0
+-- Casimira Chapman | Monroe | 0
+-- Trinidad Chapman | Ronkonkoma | 0
+-- Ken Charles | Monsey | 0
+-- Randolph Chase | San Lorenzo | 0
+-- Hildegarde Christensen | Maspeth | 0
+-- Laurence Christian | Jamaica | 0
+-- Jeffry Church | Pleasanton | 0
+-- Cassidy Clark | Astoria | 0
+-- Garret Clay | Corpus Christi | 0
+-- Serafina Clemons | Shirley | 0
+-- Zulema Clemons | Oakland | 0
+-- Ehtel Cobb | Lockport | 0
+-- Letty Cobb | Depew | 0
+-- Pearlie Cochran | Campbell | 0
+-- Shasta Combs | Yorktown Heights | 0
+-- Caridad Compton | San Lorenzo | 0
+-- Ghislaine Compton | Lindenhurst | 0
+-- Minnie Compton | South Richmond Hill | 0
+-- Allie Conley | Lawndale | 0
+-- Anya Contreras | East Northport | 0
+-- Loyce Conway | Central Islip | 0
+-- Erlene Cook | Mount Vernon | 0
+-- Ardelia Cooley | Canyon Country | 0
+-- Tommie Cooley | Lancaster | 0
+-- Bernardina Cooper | Whitestone | 0
+-- Jina Cooper | Howard Beach | 0
+-- Rory Cooper | Rocklin | 0
+-- Abram Copeland | Harlingen | 0
+-- Lavinia Cotton | East Northport | 0
+-- Alissa Craft | Ossining | 0
+-- Hugh Craft | Centereach | 0
+-- Laverne Craft | Forest Hills | 0
+-- Hayden Cross | Apple Valley | 0
+-- Tena Cruz | Farmingdale | 0
+-- Jaqueline Cummings | Huntington Station | 0
+-- Marcene Curtis | Yonkers | 0
+-- Latosha Dalton | Bakersfield | 0
+-- Tiesha Daniel | Scarsdale | 0
+-- Jule Davenport | San Carlos | 0
+-- Marlen Dawson | Woodside | 0
+-- Marquerite Dawson | Garland | 0
+-- Viva Dawson | Orchard Park | 0
+-- Jaimee Day | Poughkeepsie | 0
+-- Ophelia Decker | New Windsor | 0
+-- Rubin Decker | Buffalo | 0
+-- Gilma Dejesus | Scarsdale | 0
+-- Faustino Delacruz | South Richmond Hill | 0
+-- Joesph Delacruz | Atwater | 0
+-- Cicely Deleon | Massapequa Park | 0
+-- Kiara Deleon | Anaheim | 0
+-- Vivian Deleon | Jamaica | 0
+-- Mia Delgado | Coachella | 0
+-- Collen Dennis | San Pablo | 0
+-- Kylee Dickson | Amityville | 0
+-- Juliane Dillard | Glendora | 0
+-- Thalia Dillard | San Angelo | 0
+-- Latonya Dixon | Garland | 0
+-- Magali Dixon | Troy | 0
+-- Vallie Dixon | Rowlett | 0
+-- Melita Dominguez | Auburn | 0
+-- Octavia Donaldson | Levittown | 0
+-- Wanita Douvenport | Spring Valley | 0
+-- Cira Downs | Oakland | 0
+-- Ladawn Downs | Houston | 0
+-- Janae Doyle | Jackson Heights | 0
+-- Johanna Doyle | Jackson Heights | 0
+-- Mirella Duffy | Longview | 0
+-- Tora Dunlap | Monsey | 0
+-- Cris Dunn | Pittsford | 0
+-- Aubrey Durham | Port Washington | 0
+-- Margene Eaton | Wantagh | 0
+-- Shauna Edwards | Yorktown Heights | 0
+-- Alishia Elliott | Mount Vernon | 0
+-- Thurman Ellis | Pleasanton | 0
+-- Ingeborg Ellison | Ithaca | 0
+-- Lizette Ellison | Port Washington | 0
+-- Caleb England | Pleasanton | 0
+-- Kaylee English | Hollis | 0
+-- Vikki Erickson | Kingston | 0
+-- Lucas Estes | Santa Monica | 0
+-- Pandora Estes | New Hyde Park | 0
+-- Jutta Everett | Selden | 0
+-- Mellisa Farley | Central Islip | 0
+-- Oralia Farley | Upland | 0
+-- Mazie Fernandez | Webster | 0
+-- Zella Fernandez | Rockville Centre | 0
+-- Genny Fields | Amityville | 0
+-- Jesica Fields | Commack | 0
+-- Susannah Fields | Far Rockaway | 0
+-- Parthenia Figueroa | Mahopac | 0
+-- Ashleigh Finch | Newburgh | 0
+-- Lurlene Finch | Yonkers | 0
+-- Judith Finley | Whitestone | 0
+-- Edra Fitzgerald | Central Islip | 0
+-- Louise Flowers | Depew | 0
+-- Ai Forbes | Franklin Square | 0
+-- Doreatha Ford | Huntington | 0
+-- Carissa Foreman | Maspeth | 0
+-- Merrie Fowler | Scarsdale | 0
+-- Pamala Fowler | Ballston Spa | 0
+-- Phillis Fowler | Clifton Park | 0
+-- Tonisha Fowler | Huntington Station | 0
+-- Kellie Franco | Commack | 0
+-- Letitia Franco | Saratoga Springs | 0
+-- Marilyn Frank | Port Chester | 0
+-- Shawnna Frank | Woodside | 0
+-- Cindie Franklin | Lawndale | 0
+-- Lonna Franks | Ontario | 0
+-- Jeanice Frost | Ossining | 0
+-- Venessa Frost | Scarsdale | 0
+-- Luke Fuller | Hempstead | 0
+-- Veronique Fulton | Ballston Spa | 0
+-- Risa Gallagher | Rocklin | 0
+-- Raymonde Garcia | Queensbury | 0
+-- Myrtle Gardner | Farmingdale | 0
+-- Willow Gardner | Pleasanton | 0
+-- Mark Garrett | Monroe | 0
+-- Joeann Garrison | Ontario | 0
+-- Kandace Giles | Wantagh | 0
+-- Yang Giles | San Angelo | 0
+-- Casey Gill | Port Washington | 0
+-- Delfina Gilliam | West Babylon | 0
+-- Thad Gilliam | Levittown | 0
+-- Bettie Glover | Euless | 0
+-- Majorie Glover | Apple Valley | 0
+-- Noble Glover | Orchard Park | 0
+-- Vernell Goff | Monroe | 0
+-- Felicidad Golden | Lockport | 0
+-- Marisol Goodman | Canandaigua | 0
+-- Travis Goodman | Los Banos | 0
+-- Earline Gordon | Ronkonkoma | 0
+-- Eleni Gordon | Richmond Hill | 0
+-- Londa Gould | Corpus Christi | 0
+-- Hortencia Graham | Euless | 0
+-- Loan Graham | Jackson Heights | 0
+-- Mi Gray | Albany | 0
+-- Eldridge Greer | Central Islip | 0
+-- Hee Greer | Selden | 0
+-- Josef Greer | Jamaica | 0
+-- Maple Griffin | Copperas Cove | 0
+-- Dante Grimes | Duarte | 0
+-- Christiana Gross | Orchard Park | 0
+-- Sebrina Gross | Garland | 0
+-- Bridgette Guerra | San Lorenzo | 0
+-- Lanelle Guerra | Floral Park | 0
+-- Dannette Guerrero | San Pablo | 0
+-- Tarra Guerrero | Auburn | 0
+-- Jerri Guthrie | Carmel | 0
+-- Jong Guthrie | Bethpage | 0
+-- Nita Guy | Port Chester | 0
+-- Felice Guzman | Canyon Country | 0
+-- Addie Hahn | Franklin Square | 0
+-- Ashanti Hammond | Nanuet | 0
+-- Shantae Hammond | Victoria | 0
+-- Tanesha Hampton | Syosset | 0
+-- Adelaida Hancock | San Pablo | 0
+-- Lecia Hancock | Schenectady | 0
+-- Chere Hardin | Brooklyn | 0
+-- Trang Hardin | Depew | 0
+-- Gussie Harding | Deer Park | 0
+-- Darcel Harmon | Santa Clara | 0
+-- Kendra Harrington | Jamestown | 0
+-- Winfred Harris | East Meadow | 0
+-- Rod Hatfield | Ronkonkoma | 0
+-- Joaquin Hawkins | Anaheim | 0
+-- Brianne Hays | San Pablo | 0
+-- Larissa Hays | Elmont | 0
+-- Ann Heath | South El Monte | 0
+-- Bong Hebert | Torrance | 0
+-- Laurette Hebert | Canandaigua | 0
+-- Lise Hebert | Vista | 0
+-- Adam Henderson | Los Banos | 0
+-- Syreeta Hendricks | Mahopac | 0
+-- Benito Hendrix | Depew | 0
+-- Jerri Henry | Spring Valley | 0
+-- Elenore Hensley | Hamburg | 0
+-- Donnetta Henson | Webster | 0
+-- Andreas Herman | Mount Vernon | 0
+-- Laverna Hernandez | Niagara Falls | 0
+-- Katharine Herrera | Queensbury | 0
+-- Bethany Herring | Port Jefferson Station | 0
+-- Dewayne Herring | Webster | 0
+-- Bart Hess | Kingston | 0
+-- Catrice Hicks | San Pablo | 0
+-- Tony Hicks | Anaheim | 0
+-- Floretta Higgins | Bayside | 0
+-- Leslie Higgins | Saratoga Springs | 0
+-- Reena Higgins | Canyon Country | 0
+-- Tomeka Higgins | Poughkeepsie | 0
+-- Marina Hinton | Encino | 0
+-- Marget Hodge | Woodhaven | 0
+-- Ashely Holmes | Farmingdale | 0
+-- Vanda Holmes | Syosset | 0
+-- Ileana Holt | Patchogue | 0
+-- Julius Holt | East Meadow | 0
+-- Alissa Hood | New Windsor | 0
+-- Blanca Hooper | Ozone Park | 0
+-- Sommer Hopkins | Tonawanda | 0
+-- Edgar Horn | West Babylon | 0
+-- Larraine Horn | Utica | 0
+-- Alesia Horne | Selden | 0
+-- Ruth Horton | Hollis | 0
+-- Luz House | Fresno | 0
+-- Quyen Houston | Central Islip | 0
+-- Rutha Howell | Canyon Country | 0
+-- Shea Howell | South El Monte | 0
+-- Tena Huber | Newburgh | 0
+-- Kanesha Hudson | Oakland | 0
+-- Trena Hudson | Monroe | 0
+-- Dann Huff | Huntington Station | 0
+-- Garth Huff | Glendora | 0
+-- Norine Huffman | Encino | 0
+-- Kandace Hughes | San Lorenzo | 0
+-- Launa Hull | Helotes | 0
+-- Erlinda Humphrey | New Windsor | 0
+-- Arie Hunter | Flushing | 0
+-- Orval Hunter | San Angelo | 0
+-- Tangela Hurley | Campbell | 0
+-- Cristobal Hutchinson | Lawndale | 0
+-- Lynwood Jackson | Longview | 0
+-- Debbra Jacobson | Ballston Spa | 0
+-- Tempie Jacobson | Smithtown | 0
+-- Myrtie James | Merrick | 0
+-- Marlo Jefferson | Niagara Falls | 0
+-- Justina Jenkins | Baldwin | 0
+-- Latoya Johns | Ballston Spa | 0
+-- Marshall Johnson | Vista | 0
+-- Trisha Johnson | Lancaster | 0
+-- Charleen Joyner | Corona | 0
+-- Afton Juarez | Coram | 0
+-- Garry Juarez | Forest Hills | 0
+-- Muriel Juarez | Palos Verdes Peninsula | 0
+-- Lorrie Justice | Pomona | 0
+-- Bea Kane | Mahopac | 0
+-- Doris Kaufman | Duarte | 0
+-- Alane Kennedy | Spring Valley | 0
+-- Katelin Kennedy | Rocklin | 0
+-- Liliana Kerr | Desoto | 0
+-- Cherelle Key | Valley Stream | 0
+-- Inocencia Key | Massapequa Park | 0
+-- Carie Kidd | Monroe | 0
+-- Danny Kim | South Ozone Park | 0
+-- Klara Kim | Rome | 0
+-- Neida King | Oceanside | 0
+-- Rosa Kinney | Brooklyn | 0
+-- Sally Kinney | Floral Park | 0
+-- Karla Kirk | Palos Verdes Peninsula | 0
+-- Sarah Kirkland | Wappingers Falls | 0
+-- Ferne Kline | Fullerton | 0
+-- Narcisa Knapp | Amarillo | 0
+-- Sheba Knapp | Woodside | 0
+-- Aida Koch | West Hempstead | 0
+-- Ciera Koch | Euless | 0
+-- Inga Koch | New Windsor | 0
+-- Luke Kramer | Bethpage | 0
+-- Cathey Lamb | Bayside | 0
+-- Karren Lamb | Fresno | 0
+-- Lezlie Lamb | Central Islip | 0
+-- Wallace Lane | South Richmond Hill | 0
+-- Molly Langley | Holbrook | 0
+-- Santa Larson | Valley Stream | 0
+-- Agustina Lawrence | Brooklyn | 0
+-- Arline Lawson | Hempstead | 0
+-- Erik Leblanc | Sugar Land | 0
+-- Joni Lee | Centereach | 0
+-- Moira Lester | Jackson Heights | 0
+-- Sam Lester | Baldwin | 0
+-- Elmira Levy | Spring Valley | 0
+-- Rey Lindsay | Monroe | 0
+-- Latricia Lindsey | Yorktown Heights | 0
+-- Florrie Little | New Rochelle | 0
+-- Tobie Little | Victoria | 0
+-- Angelina Lloyd | Apple Valley | 0
+-- Genoveva Lloyd | Bayside | 0
+-- Denis Logan | Ridgecrest | 0
+-- Davis Long | Lancaster | 0
+-- Euna Lopez | Carmel | 0
+-- Carina Lynch | Wappingers Falls | 0
+-- Corina Lynch | Rosedale | 0
+-- Terrance Lynn | Plattsburgh | 0
+-- Shemeka Lyons | Pomona | 0
+-- Onita Macdonald | Glen Cove | 0
+-- Divina Madden | Long Beach | 0
+-- Grace Madden | San Pablo | 0
+-- Evelina Manning | Mount Vernon | 0
+-- Katheleen Marks | Longview | 0
+-- Aileen Marquez | Torrance | 0
+-- Bernetta Marquez | Smithtown | 0
+-- Valeri Marshall | East Meadow | 0
+-- Anderson Martin | Canandaigua | 0
+-- Keturah Massey | Banning | 0
+-- Freddie Mathis | Euless | 0
+-- Manie Maxwell | Ronkonkoma | 0
+-- Chanel May | Garden City | 0
+-- Hue May | Valley Stream | 0
+-- Letisha May | North Tonawanda | 0
+-- Andreas Mayer | New Rochelle | 0
+-- Chantay Maynard | Elmhurst | 0
+-- Grisel Maynard | Ballston Spa | 0
+-- Olimpia Mays | Oakland Gardens | 0
+-- Bess Mcbride | Garden City | 0
+-- Marcelino Mcbride | Clifton Park | 0
+-- Neil Mccall | San Carlos | 0
+-- Rubye Mccall | Troy | 0
+-- Dane Mcdaniel | Canandaigua | 0
+-- Nettie Mcdaniel | South Ozone Park | 0
+-- Leland Mcdowell | Encino | 0
+-- Chere Mcfadden | Orchard Park | 0
+-- Danille Mcfarland | Rocklin | 0
+-- Luciana Mcgee | Selden | 0
+-- Yan Mcgowan | Duarte | 0
+-- Katina Mcintosh | Bakersfield | 0
+-- Hermila Mckay | Coachella | 0
+-- Valentin Mclaughlin | Lindenhurst | 0
+-- Alina Mcleod | Patchogue | 0
+-- Shona Mcmillan | Apple Valley | 0
+-- Sophia Mcmillan | Uniondale | 0
+-- Raul Melendez | Elmhurst | 0
+-- Agatha Melton | Springfield Gardens | 0
+-- Gwenn Melton | Centereach | 0
+-- Joe Melton | New Windsor | 0
+-- Melodie Melton | Smithtown | 0
+-- Hye Mercer | Mahopac | 0
+-- Shonta Mercer | Massapequa | 0
+-- Angelique Merrill | South El Monte | 0
+-- Major Merrill | Astoria | 0
+-- Aimee Merritt | Flushing | 0
+-- Reyes Merritt | Staten Island | 0
+-- Rosamaria Meyer | Webster | 0
+-- Weldon Michael | Huntington | 0
+-- Jennie Middleton | Upland | 0
+-- Gwendolyn Miller | Harlingen | 0
+-- Damian Mills | Long Beach | 0
+-- Kandis Mills | Hamburg | 0
+-- Dorothea Miranda | Upland | 0
+-- Mariam Miranda | Franklin Square | 0
+-- Elma Molina | New Rochelle | 0
+-- Julienne Moody | Fort Worth | 0
+-- Mila Moody | Troy | 0
+-- Nenita Mooney | Lawndale | 0
+-- Rudolf Moran | Maspeth | 0
+-- Jamaal Morrison | Staten Island | 0
+-- Kerrie Morton | Pittsford | 0
+-- Renato Morton | Mount Vernon | 0
+-- Klara Mosley | Port Chester | 0
+-- Brianna Moss | Hempstead | 0
+-- Conrad Mueller | Massapequa | 0
+-- Alane Munoz | Yonkers | 0
+-- Felica Munoz | South Ozone Park | 0
+-- Willetta Murphy | East Elmhurst | 0
+-- Coleen Navarro | Webster | 0
+-- Clare Neal | Mahopac | 0
+-- Raquel Neal | Staten Island | 0
+-- Ling Newman | South Richmond Hill | 0
+-- Lynda Newman | Saratoga Springs | 0
+-- Pamelia Newman | Monroe | 0
+-- Justin Newton | Apple Valley | 0
+-- Alysia Nicholson | Oxnard | 0
+-- Erlinda Nielsen | Maspeth | 0
+-- Holly Nieves | Longview | 0
+-- Olevia Noel | Kingston | 0
+-- Lilliam Nolan | Copperas Cove | 0
+-- Alejandro Norman | Upland | 0
+-- Charlene Norris | Syosset | 0
+-- Dionne Norris | Niagara Falls | 0
+-- Emory O'connor | Rochester | 0
+-- Andy O'neill | Rego Park | 0
+-- Lolita O'neill | Massapequa Park | 0
+-- Verona O'neill | Selden | 0
+-- Babara Ochoa | Scarsdale | 0
+-- Krissy Ochoa | Port Washington | 0
+-- Efren Oliver | Nanuet | 0
+-- Lakenya Oliver | San Lorenzo | 0
+-- Kecia Olsen | Santa Cruz | 0
+-- Lashawn Ortiz | Longview | 0
+-- Erlinda Osborne | West Islip | 0
+-- Hipolito Padilla | New Rochelle | 0
+-- Greta Page | Commack | 0
+-- Ana Palmer | Anaheim | 0
+-- Terese Palmer | Bay Shore | 0
+-- Ashanti Parks | Baldwin | 0
+-- Deanne Parsons | Lindenhurst | 0
+-- Ronald Parsons | Maspeth | 0
+-- Chloe Patel | Santa Monica | 0
+-- Zoraida Patton | Huntington Station | 0
+-- Hedwig Paul | Apple Valley | 0
+-- Laureen Paul | Bellmore | 0
+-- Alec Peck | Victoria | 0
+-- Alma Peck | Corona | 0
+-- Earlean Pena | Rome | 0
+-- Laure Pena | Wappingers Falls | 0
+-- Sheree Pena | Staten Island | 0
+-- Bella Perez | Duarte | 0
+-- Reatha Perez | Holbrook | 0
+-- Van Peters | Houston | 0
+-- Wilda Petersen | Jamaica | 0
+-- Tisha Petty | San Antonio | 0
+-- George Pickett | Sunnyside | 0
+-- Harris Pittman | Jamaica | 0
+-- Gabriel Pitts | Clifton Park | 0
+-- Randee Pitts | Canyon Country | 0
+-- Lorrie Pollard | Ronkonkoma | 0
+-- Cinthia Poole | Lake Jackson | 0
+-- Lekisha Pope | Freeport | 0
+-- Skye Pope | Richmond Hill | 0
+-- Wm Pope | Auburn | 0
+-- Louis Powell | Staten Island | 0
+-- Homer Powers | Palos Verdes Peninsula | 0
+-- Johna Powers | Deer Park | 0
+-- Toya Pratt | Long Beach | 0
+-- Zelda Pratt | Lancaster | 0
+-- Hans Princeton | Port Chester | 0
+-- Mireille Puckett | Oxnard | 0
+-- Ping Quinn | Rowlett | 0
+-- Tangela Quinn | Richmond Hill | 0
+-- Shery Randolph | Ontario | 0
+-- Hollis Rasmussen | Massapequa | 0
+-- Jeniffer Ratliff | Floral Park | 0
+-- Ethelyn Ray | Garden City | 0
+-- Heide Reed | Floral Park | 0
+-- Eliana Reese | Woodhaven | 0
+-- Junita Reese | Bay Shore | 0
+-- Divina Reeves | Newburgh | 0
+-- Joi Reeves | San Diego | 0
+-- Shiloh Reeves | West Babylon | 0
+-- Hubert Reilly | Amityville | 0
+-- Diana Reyes | Bronx | 0
+-- Carley Reynolds | South El Monte | 0
+-- Nathaniel Richard | New Windsor | 0
+-- Lashawna Richardson | Baldwin | 0
+-- Trinity Riddle | Ballston Spa | 0
+-- Jerlene Rios | Plainview | 0
+-- Jonell Rivas | Amarillo | 0
+-- Lanora Robbins | West Babylon | 0
+-- Dottie Roberts | Port Washington | 0
+-- Joshua Robertson | Patchogue | 0
+-- Yahaira Robertson | Endicott | 0
+-- James Robles | North Tonawanda | 0
+-- Antonetta Rocha | Port Chester | 0
+-- Cinda Rocha | Los Banos | 0
+-- Carola Rodriquez | Banning | 0
+-- Jama Rodriquez | Upland | 0
+-- Kasie Rodriquez | Ballston Spa | 0
+-- Yvette Rogers | Franklin Square | 0
+-- Brittney Rojas | Kingston | 0
+-- Rona Rojas | San Jose | 0
+-- Adriene Rollins | Plainview | 0
+-- Nanette Roman | Glendora | 0
+-- Tuyet Rosa | South El Monte | 0
+-- Vashti Rosario | Bronx | 0
+-- Desmond Rose | Mount Vernon | 0
+-- Sharell Ross | Vista | 0
+-- Yang Roth | Webster | 0
+-- Annett Rush | Rosedale | 0
+-- Jimmy Russell | Howard Beach | 0
+-- Patsy Russo | Rowlett | 0
+-- Jayson Rutledge | Lake Jackson | 0
+-- Micki Rutledge | Richmond Hill | 0
+-- Deirdre Ryan | Utica | 0
+-- Rico Salas | Centereach | 0
+-- Romaine Salazar | Monsey | 0
+-- Carita Salinas | Maspeth | 0
+-- Carlena Salinas | Jamaica | 0
+-- Erma Salinas | Merrick | 0
+-- Annis Sanchez | Los Angeles | 0
+-- Barrett Sanders | Longview | 0
+-- Claris Santiago | Newburgh | 0
+-- Clementina Sargent | Rome | 0
+-- Jenna Saunders | Yorktown Heights | 0
+-- Stan Saunders | Canandaigua | 0
+-- Valery Saunders | Victoria | 0
+-- Hilary Savage | Oxnard | 0
+-- Tanesha Sawyer | Rosedale | 0
+-- Augustus Schmidt | Corona | 0
+-- Angele Schroeder | New City | 0
+-- Britteny Schroeder | Pittsford | 0
+-- Josie Schultz | Canyon Country | 0
+-- Laurel Schultz | Mount Vernon | 0
+-- Delana Scott | Mount Vernon | 0
+-- Carmelina Sellers | Ithaca | 0
+-- Devin Shaffer | Rochester | 0
+-- Julianne Shannon | Sugar Land | 0
+-- Brigid Sharp | Santa Clara | 0
+-- Josh Shaw | Hopewell Junction | 0
+-- Lucio Sherman | Smithtown | 0
+-- Leif Short | San Angelo | 0
+-- Rayford Simon | Mountain View | 0
+-- Elnora Simpson | Bellmore | 0
+-- Stacie Sims | Oakland | 0
+-- Mary Singleton | Woodside | 0
+-- Ernestina Skinner | Elmhurst | 0
+-- Ocie Slater | Hamburg | 0
+-- Cheryll Snyder | Brooklyn | 0
+-- Leticia Snyder | Pittsford | 0
+-- Jennell Solis | Rochester | 0
+-- Charlesetta Soto | Poughkeepsie | 0
+-- Phebe Soto | South Ozone Park | 0
+-- Jewel Sparks | Oakland Gardens | 0
+-- Daryl Spence | Uniondale | 0
+-- Earl Stanley | Elmhurst | 0
+-- Latasha Stanley | Rockville Centre | 0
+-- Calandra Stanton | Lake Jackson | 0
+-- Lean Stark | Upland | 0
+-- Lois Steele | Ossining | 0
+-- Romeo Steele | Port Jefferson Station | 0
+-- Karl Stephens | Rockville Centre | 0
+-- Lavonda Stephenson | Bay Shore | 0
+-- Shay Stephenson | Smithtown | 0
+-- Karren Stevenson | San Carlos | 0
+-- Kattie Stevenson | Helotes | 0
+-- Hubert Stone | Ridgecrest | 0
+-- Phylicia Stout | Canandaigua | 0
+-- Burma Summers | Freeport | 0
+-- Marissa Summers | Saint Albans | 0
+-- America Swanson | Webster | 0
+-- Corene Swanson | Rego Park | 0
+-- Elmo Sweeney | San Carlos | 0
+-- Lore Sykes | Buffalo | 0
+-- Patrina Tanner | Scarsdale | 0
+-- Brenda Tate | San Angelo | 0
+-- Cleopatra Tate | East Elmhurst | 0
+-- Carlie Terrell | Yonkers | 0
+-- Gertrude Terry | Upland | 0
+-- Jana Thomas | San Jose | 0
+-- Justa Thompson | Corona | 0
+-- Senaida Thompson | Bronx | 0
+-- Dorine Thornton | Sunnyside | 0
+-- Mariette Trevino | Utica | 0
+-- Yan Trevino | Uniondale | 0
+-- Lashandra Turner | Long Beach | 0
+-- Phebe Turner | Sunnyside | 0
+-- Luis Tyler | Amarillo | 0
+-- Joy Underwood | Apple Valley | 0
+-- Santos Valencia | Sunnyside | 0
+-- Queenie Vance | Ozone Park | 0
+-- Lissa Vargas | Oswego | 0
+-- Nicholas Vazquez | West Hempstead | 0
+-- Deandrea Vega | Yonkers | 0
+-- Everett Vega | Holbrook | 0
+-- Stephen Vega | Anaheim | 0
+-- Yuk Vega | West Hempstead | 0
+-- Devin Velazquez | Brentwood | 0
+-- Johnathan Velazquez | Pleasanton | 0
+-- Rudolph Velez | Mount Vernon | 0
+-- Han Wade | Howard Beach | 0
+-- Yolando Wade | Massapequa | 0
+-- Delana Wagner | Clifton Park | 0
+-- Gabriel Wagner | Ballston Spa | 0
+-- Georgeann Waller | North Tonawanda | 0
+-- Kaila Walters | Elmhurst | 0
+-- Daisy Ward | Pomona | 0
+-- Son Warner | Rockville Centre | 0
+-- Gabriela Warren | Long Beach | 0
+-- Garland Weaver | Amsterdam | 0
+-- Ciera Webb | Orchard Park | 0
+-- Tonda Webb | Baldwinsville | 0
+-- Arminda Weber | Bellmore | 0
+-- Georgeanna Webster | Oxnard | 0
+-- Sanora Webster | Los Angeles | 0
+-- Arvilla Weiss | Bay Shore | 0
+-- Glady Wells | Syosset | 0
+-- Sharie Whitaker | Merrick | 0
+-- Shila White | Orchard Park | 0
+-- Vicki Wiggins | Wappingers Falls | 0
+-- Jeannie Wilcox | Franklin Square | 0
+-- Sherilyn Wilcox | Ossining | 0
+-- Kam Wilder | Newburgh | 0
+-- Cesar Wilkins | San Diego | 0
+-- Delbert Wilkins | Coram | 0
+-- Melba Wilkinson | Floral Park | 0
+-- Dacia William | Sugar Land | 0
+-- Elenore William | Mcallen | 0
+-- Lucilla Williams | San Carlos | 0
+-- Daphine Willis | Farmingdale | 0
+-- Delmar Wise | Lockport | 0
+-- Tuan Wolfe | West Babylon | 0
+-- Le Wood | Pittsford | 0
+-- Aisha Woods | Webster | 0
+-- Jennette Wooten | Rowlett | 0
+-- Courtney Wyatt | Garden City | 0
+-- Majorie Wyatt | South Ozone Park | 0
+-- Joel Wynn | San Diego | 0
+-- Margorie Wynn | Monsey | 0
+-- Fran Yang | Utica | 0
+-- Scarlet Yates | Patchogue | 0
+-- Edda Young | North Tonawanda | 0
+-- Alexandria Zamora | Schenectady | 0
+-- Jayme Zamora | Springfield Gardens | 0
+
+-- LEFT JOIN with no match: find products that do not appear in any order line.
+-- Exercise 10. Use a LEFT JOIN to list the names and model years of bikes that do not appear in
+-- any order line.
+-- Return: Bike, Model year.
+SELECT p.product_name AS Bike, p.model_year AS "Model year"
+FROM products AS p
+LEFT JOIN order_items AS i ON i.product_id = p.product_id
+WHERE i.order_id IS NULL
+ORDER BY p.product_name;
+-- Expected result with the demo data (54 rows)
+-- Bike | Model year
+-- Electra Amsterdam Royal 8i - 2017/2018 | 2018
+-- Electra Cruiser Lux 7D - 2018 | 2018
+-- Electra Cruiser Lux 7D Ladies' - 2018 | 2018
+-- Electra Daydreamer 3i Ladies' - 2018 | 2018
+-- Electra Loft Go! 8i - 2018 | 2018
+-- Electra Morningstar 3i Ladies' - 2018 | 2018
+-- Electra Moto 3i - 2018 | 2018
+-- Electra Savannah 1 (20-inch) - Girl's - 2018 | 2018
+-- Electra Soft Serve 1 (16-inch) - Girl's - 2018 | 2018
+-- Electra Straight 8 1 (16-inch) - Boy's - 2018 | 2018
+-- Electra Superbolt 1 20" - 2018 | 2018
+-- Electra Sweet Ride 1 (20-inch) - Girl's - 2018 | 2018
+-- Electra Tiger Shark 1 (20-inch) - Boys' - 2018 | 2018
+-- Electra Townie Balloon 8D EQ Ladies' - 2016/2017/2018 | 2018
+-- Electra Townie Go! 8i Ladies' - 2018 | 2018
+-- Electra Townie Original 1 - 2018 | 2018
+-- Electra Townie Original 21D EQ Ladies' - 2018 | 2018
+-- Electra Townie Original 21D Ladies' - 2018 | 2018
+-- Electra Townie Original 3i EQ Ladies' - 2018 | 2018
+-- Electra White Water 3i - 2018 | 2018
+-- Surly Krampus Frameset - 2018 | 2018
+-- Surly Straggler - 2018 | 2018
+-- Surly Straggler 650b - 2018 | 2018
+-- Surly Troll Frameset - 2018 | 2018
+-- Trek 820 - 2016 | 2016
+-- Trek Checkpoint ALR 4 Women's - 2019 | 2019
+-- Trek Checkpoint ALR 5 - 2019 | 2019
+-- Trek Checkpoint ALR 5 Women's - 2019 | 2019
+-- Trek Checkpoint ALR Frameset - 2019 | 2019
+-- Trek Checkpoint ALR Women's | 2018
+-- Trek Checkpoint SL 5 Women's - 2019 | 2019
+-- Trek Checkpoint SL 6 - 2019 | 2019
+-- Trek Conduit+ - 2018 | 2018
+-- Trek Domane ALR 3 - 2018 | 2018
+-- Trek Domane SL 5 Disc Women's - 2018 | 2018
+-- Trek Domane SL 5 Women's - 2018 | 2018
+-- Trek Domane SL Frameset Women's - 2018 | 2018
+-- Trek Domane SLR 6 Disc - 2018 | 2018
+-- Trek Domane SLR 6 Disc Women's - 2018 | 2018
+-- Trek Emonda SLR 8 - 2018 | 2018
+-- Trek Kids' Dual Sport - 2018 | 2018
+-- Trek Lift+ - 2018 | 2018
+-- Trek Madone 9 Frameset - 2018 | 2018
+-- Trek Marlin 6 - 2018 | 2018
+-- Trek Powerfly 5 - 2018 | 2018
+-- Trek Precaliber 12 Boy's - 2018 | 2018
+-- Trek Precaliber 12 Girl's - 2018 | 2018
+-- Trek Precaliber 20 6-speed Boy's - 2018 | 2018
+-- Trek Precaliber 24 21-speed Boy's - 2018 | 2018
+-- Trek Precaliber 24 7-speed Girl's - 2018 | 2018
+-- Trek Procaliber 6 - 2018 | 2018
+-- Trek Super Commuter+ 7 - 2018 | 2018
+-- Trek Superfly 20 - 2018 | 2018
+-- Trek X-Caliber 8 - 2018 | 2018
+
+-- Recursive CTE: start with employees who have no manager.
+-- Each iteration adds their direct reports and increments the hierarchy level.
+-- Exercise 11. Use a recursive CTE to list the staff hierarchy. Start with employees without a
+-- manager and show each employee's depth and full manager-to-employee path.
+-- Return: Level, Employee, Hierarchy path.
+WITH RECURSIVE EmployeeHierarchy AS (
+    SELECT staff_id, first_name, last_name, 0 AS Level,
+           CAST(CONCAT(first_name, ' ', last_name) AS varchar(4000)) AS HierarchyPath
+    FROM staffs
+    WHERE manager_id IS NULL
+
+    UNION ALL
+
+    SELECT e.staff_id, e.first_name, e.last_name, m.Level + 1,
+           CAST(CONCAT(m.HierarchyPath, ' > ', e.first_name, ' ', e.last_name) AS varchar(4000))
+    FROM EmployeeHierarchy AS m
+    INNER JOIN staffs AS e ON e.manager_id = m.staff_id
+)
+SELECT Level, CONCAT(first_name, ' ', last_name) AS Employee,
+       HierarchyPath AS "Hierarchy path"
+FROM EmployeeHierarchy
+ORDER BY HierarchyPath;
+-- Expected result with the demo data (10 rows)
+-- Level | Employee | Hierarchy path
+-- 0 | Fabiola Jackson | Fabiola Jackson
+-- 1 | Jannette David | Fabiola Jackson > Jannette David
+-- 2 | Marcelene Boyer | Fabiola Jackson > Jannette David > Marcelene Boyer
+-- 2 | Venita Daniel | Fabiola Jackson > Jannette David > Venita Daniel
+-- 3 | Bernardine Houston | Fabiola Jackson > Jannette David > Venita Daniel > Bernardine Houston
+-- 3 | Layla Terrell | Fabiola Jackson > Jannette David > Venita Daniel > Layla Terrell
+-- 1 | Kali Vargas | Fabiola Jackson > Kali Vargas
+-- 1 | Mireya Copeland | Fabiola Jackson > Mireya Copeland
+-- 2 | Genna Serrano | Fabiola Jackson > Mireya Copeland > Genna Serrano
+-- 2 | Virgie Wiggins | Fabiola Jackson > Mireya Copeland > Virgie Wiggins
+

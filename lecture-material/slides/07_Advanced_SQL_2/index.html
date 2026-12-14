@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced SQL · Part 2 · Databases</title>
+<link rel="stylesheet" href="../theme.css">
+<script src="../player.js" defer></script>
+<script src="../SQL-Test/query.js" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <symbol id="list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1m-1 6h1m-1 6h1"/></symbol>
+  <symbol id="screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+  <symbol id="pages" viewBox="0 0 24 24"><path d="M12 6c-3-3-6-3-10-2v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-4-1-7-1-10 2v15"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></symbol>
+  <symbol id="collapse" viewBox="0 0 24 24"><path d="M3 9h6V3m12 6h-6V3M9 21v-6H3m12 6v-6h6"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+</svg>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="identity">
+      <button type="button" class="button icon-button index-toggle" id="index-toggle" aria-label="Folienübersicht" aria-controls="sidebar" aria-expanded="false"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#list"/></svg></button>
+      <span class="mark" aria-hidden="true"></span>
+      <div><div class="course">Databases</div><h1>Advanced SQL · Part 2</h1></div>
+    </div>
+    <div class="top-actions">
+      <div class="modes" role="group" aria-label="Ansicht">
+        <button type="button" class="mode" id="present-mode" aria-pressed="true"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#screen"/></svg><span>Vortrag</span></button>
+        <button type="button" class="mode" id="read-mode" aria-pressed="false"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#pages"/></svg><span>Skript</span></button>
+      </div>
+      <button type="button" class="button icon-button" id="fullscreen" title="Vollbild (F)" aria-label="Vollbild"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#expand"/></svg></button>
+    </div>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar" id="sidebar" aria-labelledby="index-title">
+      <div class="index-head">
+        <h2 id="index-title">Folienübersicht</h2>
+        <label class="sr-only" for="search">Folien durchsuchen</label>
+        <input id="search" class="search" type="search" placeholder="Folien durchsuchen …" autocomplete="off">
+      </div>
+      <nav class="index" id="index" aria-label="Folien"></nav>
+      <p class="empty" id="empty" role="status" hidden>Keine passenden Folien.</p>
+    </aside>
+    <button class="shade" type="button" id="shade" aria-label="Folienübersicht schließen"></button>
+    <main class="main">
+      <div class="player" id="player">
+        <div class="viewport" id="viewport"><div class="frame" id="frame" role="region" aria-label="Aktuelle Folie"></div></div>
+        <footer class="controls">
+          <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+          <div id="caption" class="caption" lang="en" aria-hidden="true"></div>
+          <div class="arrows">
+            <button type="button" class="button icon-button" id="previous" title="Zurück (←)" aria-label="Vorherige Folie"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#left"/></svg></button>
+            <span class="counter" id="counter" aria-hidden="true"></span>
+            <button type="button" class="button icon-button next" id="next" title="Weiter (→)" aria-label="Nächste Folie"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#right"/></svg></button>
+            <button type="button" class="button icon-button exit-fullscreen" id="exit-fullscreen" title="Vollbild beenden (Esc)" aria-label="Vollbild beenden"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#collapse"/></svg></button>
+          </div>
+          <span class="sr-only" id="announcement" role="status"></span>
+        </footer>
+      </div>
+      <section id="reader" class="reader" aria-label="Folienskript" hidden>
+        <div class="reader-inner" id="reader-inner">
+          <div class="reader-actions"><button type="button" class="button" id="print">Skript drucken</button></div>
+        </div>
+      </section>
+      <noscript><p>Aktiviere JavaScript, um die Folien zu öffnen.</p></noscript>
+    </main>
+  </div>
+</div>
+<template data-slide lang="en" data-title="Advanced SQL · Part 2" data-group="Named queries" data-source-slide="1">
+<div class="slide-cover">
+<div class="slide-cover__brand"><img src="../assets/th-rosenheim.svg" width="152" height="48" alt="Technische Hochschule Rosenheim" lang="de"></div>
+<div class="slide-cover__panel"><p class="slide-cover__course">Databases · Chapter 7</p><h2>Advanced SQL · Part 2</h2><p class="slide-cover__author">Recursion and division<br>Kai Höfig</p></div>
+</div>
+</template>
+<template data-slide lang="en" data-title="Named queries with WITH" data-group="Named queries" data-source-slide="2">
+<article class="slide-content ra-slide lecture-slide as2-slide"><h2>Named queries with WITH</h2><div class="ra-stack"><p>A common table expression (CTE) names a query expression for use within a single statement. The optional column list assigns the result names.</p>
+<pre class="ra-code"><code>WITH Order_list (Customer, Item, Unit_price, Quantity) AS (
+  SELECT o.customer_id, i.item_id,
+         i.list_price * (1 - i.discount), i.quantity
+  FROM orders AS o
+  JOIN order_items AS i ON i.order_id = o.order_id
+)
+SELECT * FROM Order_list;</code></pre></div></article>
+</template>
+<template data-slide lang="en" data-title="Why name a query?" data-group="Named queries" data-source-slide="3">
+<article class="slide-content ra-slide lecture-slide as2-slide lecture-compact"><h2>Why name a query?</h2><div class="ra-stack"><p>Find orders within 10% of the average order value.</p>
+<pre class="ra-code"><code>WITH Order_values AS (
+  SELECT order_id, SUM(quantity * list_price * (1 - discount)) AS value
+  FROM order_items GROUP BY order_id
+), Average_order AS (
+  SELECT AVG(value) AS value FROM Order_values
+)
+SELECT o.order_id, o.value
+FROM Order_values AS o CROSS JOIN Average_order AS a
+WHERE o.value BETWEEN a.value * 0.9 AND a.value * 1.1;</code></pre>
+<aside class="ra-note">Order_values is used twice. How can you express the same calculation using only derived tables?</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="The same query without WITH" data-group="Named queries" data-source-slide="4">
+<article class="slide-content ra-slide lecture-slide as2-slide lecture-compact"><h2>The same query without WITH</h2><div class="ra-stack"><pre class="ra-code"><code>SELECT o.order_id, o.value
+FROM (
+  SELECT order_id, SUM(quantity * list_price * (1 - discount)) AS value
+  FROM order_items GROUP BY order_id
+) AS o
+CROSS JOIN (
+  SELECT AVG(totals.value) AS value
+  FROM (
+    SELECT order_id, SUM(quantity * list_price * (1 - discount)) AS value
+    FROM order_items GROUP BY order_id
+  ) AS totals
+) AS a
+WHERE o.value BETWEEN a.value * 0.9 AND a.value * 1.1;</code></pre>
+<aside class="ra-note">Both branches need the same order-value calculation. A CTE lets the two branches share its definition.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Exercise: ABC analysis" data-group="Named queries" data-source-slide="5">
+<article class="slide-content ra-slide lecture-slide as2-slide"><h2>Exercise: ABC analysis</h2><div class="ra-stack"><p>Classify customers by contribution to total sales. Sort them by revenue and use cumulative shares.</p>
+<div class="ra-route"><span>Customers</span> <b aria-hidden="true">→</b> <span>Orders</span> <b aria-hidden="true">→</b> <span>Order items</span> <b aria-hidden="true">→</b> <span>Revenue per customer</span></div>
+<div class="ra-layout ra-layout--three"><section class="ra-card"><h3>A</h3><p>The customers contributing roughly the first 80% of sales.</p></section>
+<section class="ra-card"><h3>B</h3><p>The customers contributing the next 15%.</p></section>
+<section class="ra-card"><h3>C</h3><p>The customers contributing the remaining 5%.</p></section></div>
+<aside class="ra-note">How would you calculate the cumulative share? State how you classify the customer whose sale crosses a threshold and how you break ties.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Running example: Rosenheim bus network" data-group="Recursion" data-source-slide="6">
+<article class="slide-content ra-slide lecture-slide as2-slide"><h2>Running example: Rosenheim bus network</h2><div class="ra-stack"><figure class="as2-map"><img src="images/rosenheim-bus-network.jpg" alt="Historical Stadtverkehr Rosenheim public transport network map, including the Stadtmitte interchange."><figcaption>Stadtverkehr Rosenheim · route network from the 2017 lecture source</figcaption></figure>
+<aside class="ra-note">Use the historical map as a graph of stops and connections for the following modelling exercise.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Exercise: Model the bus network" data-group="Recursion" data-source-slide="7">
+<article class="slide-content ra-slide lecture-slide as2-slide"><h2>Exercise: Model the bus network</h2><div class="ra-stack"><p>Draw an ER diagram for scheduled connections. A route segment departs from one named stop and arrives at another.</p>
+<aside class="ra-note">How would you record the departure and arrival times, the bus line and the day pattern? Where do the participation constraints belong?</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Solution: Model the bus network" data-group="Recursion" data-source-slide="8">
+<article class="slide-content ra-slide lecture-slide as2-slide"><h2>Solution: Model the bus network</h2><div class="ra-stack"><figure class="cd-diagram"><svg role="img" aria-label="Route has a departure stop and a destination stop. It belongs to one day pattern and one line. Each stop can serve many routes in either role." viewBox="0 0 1040 395" xmlns="http://www.w3.org/2000/svg"><path d="M520 49 334 140"/><path d="M520 49 706 140"/><path d="M334 140 520 226"/><path d="M706 140 520 226"/><path d="M520 226 331 306"/><path d="M520 226 710 306"/><path d="M331 306 258 369"/><path d="M710 306 783 369"/><path d="M520 49 516 12"/><path d="M334 140 129 138"/><path d="M706 140 926 138"/><path d="M258 369 91 369"/><path d="M783 369 952 369"/><g class="cd-node cd-node--entity"><rect x="449.0" y="23.0" width="142" height="52" rx="3"/><text x="520" y="49">Stop</text></g><g class="cd-node cd-node--support"><path d="M250.5 140 334 98 417.5 140 334 182Z"/><path class="cd-inner" d="M260.5 140 334 105 407.5 140 334 175Z"/><text x="334" y="140">Departure</text></g><g class="cd-node cd-node--support"><path d="M622.5 140 706 98 789.5 140 706 182Z"/><path class="cd-inner" d="M632.5 140 706 105 779.5 140 706 175Z"/><text x="706" y="140">Destination</text></g><g class="cd-node cd-node--weak"><rect x="449.0" y="200.0" width="142" height="52" rx="3"/><rect class="cd-inner" x="455.0" y="206.0" width="130" height="40" rx="2"/><text x="520" y="226">Route</text></g><g class="cd-node cd-node--support"><path d="M247.5 306 331 264 414.5 306 331 348Z"/><path class="cd-inner" d="M257.5 306 331 271 404.5 306 331 341Z"/><text x="331" y="306">Travels on</text></g><g class="cd-node cd-node--support"><path d="M626.5 306 710 264 793.5 306 710 348Z"/><path class="cd-inner" d="M636.5 306 710 271 783.5 306 710 341Z"/><text x="710" y="306">Served by</text></g><g class="cd-node cd-node--entity"><rect x="192.0" y="343.0" width="132" height="52" rx="3"/><text x="258" y="369">Day</text></g><g class="cd-node cd-node--entity"><rect x="717.0" y="343.0" width="132" height="52" rx="3"/><text x="783" y="369">Line</text></g><g class="cd-node cd-node--key"><ellipse cx="516" cy="12" rx="52.0" ry="19"/><text x="516" y="12">Name</text></g><g class="cd-node cd-node--attribute"><ellipse cx="129" cy="138" rx="88.0" ry="19"/><text x="129" y="138">Departure time</text></g><g class="cd-node cd-node--attribute"><ellipse cx="926" cy="138" rx="82.5" ry="19"/><text x="926" y="138">Arrival time</text></g><g class="cd-node cd-node--key"><ellipse cx="91" cy="369" rx="50.5" ry="19"/><text x="91" y="369">Days</text></g><g class="cd-node cd-node--key"><ellipse cx="952" cy="369" rx="50.5" ry="19"/><text x="952" y="369">ID</text></g><text class="cd-edge-label" x="432" y="72">0..*</text><text class="cd-edge-label" x="608" y="72">0..*</text><text class="cd-edge-label" x="438" y="180">1..1</text><text class="cd-edge-label" x="611" y="180">1..1</text><text class="cd-edge-label" x="434" y="263">1..1</text><text class="cd-edge-label" x="607" y="263">1..1</text><text class="cd-edge-label" x="342" y="358">0..*</text><text class="cd-edge-label" x="705" y="358">0..*</text></svg></figure>
+<aside class="ra-note">Stop plays two roles. Every route segment has one departure, one destination, one day pattern and one line.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Why use a recursive query?" data-group="Recursion" data-source-slide="9">
+<article class="slide-content ra-slide lecture-slide as2-slide"><h2>Why use a recursive query?</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Hierarchies</h3><p>Expand a bill of materials to reach assemblies, subassemblies and parts.</p></section>
+<section class="ra-card"><h3>Reachability</h3><p>Follow bus or flight connections to find all reachable destinations.</p></section></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Bus · the first two connections</caption><thead><tr><th scope="col">Departure</th><th scope="col">Destination</th><th scope="col">Line</th><th scope="col">Dep.</th><th scope="col">Arr.</th><th scope="col">Days</th></tr></thead><tbody><tr><td>Stadtmitte</td><td>Max-Bram-Pl./FiWaG</td><td>10</td><td>08:00</td><td>08:04</td><td>Mo–Fr</td></tr><tr><td>Stadtmitte</td><td>Ignaz Günther Gymnasium</td><td>1</td><td>08:00</td><td>08:05</td><td>Mo–Fr</td></tr></tbody></table></div>
+<aside class="ra-note">Which stops can we reach from Stadtmitte if we keep following connections? Here, reachability ignores transfer timing.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Unroll the route · one leg" data-group="Recursion" data-source-slide="10" data-print-group="unroll-route">
+<article class="slide-content ra-slide lecture-slide as2-slide"><h2>Unroll the route · one leg</h2><div class="ra-stack"><p>The first connection can go to either of the stops directly linked to Stadtmitte.</p>
+<pre class="ra-code"><code>WITH One_leg AS (
+  SELECT departure, destination
+  FROM Bus WHERE departure = &#x27;Stadtmitte&#x27;
+)
+SELECT * FROM One_leg;</code></pre>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Direct destinations</caption><thead><tr><th scope="col">Destination</th></tr></thead><tbody><tr><td>Max-Bram-Pl./FiWaG</td></tr><tr><td>Ignaz Günther Gymnasium</td></tr></tbody></table></div></div></article>
+</template>
+<template data-slide lang="en" data-title="Unroll the route · two legs" data-group="Recursion" data-source-slide="11" data-print-group="unroll-route">
+<article class="slide-content ra-slide lecture-slide as2-slide lecture-compact"><h2>Unroll the route · two legs</h2><div class="ra-stack"><pre class="ra-code"><code>WITH One_leg AS (
+  SELECT departure, destination
+  FROM Bus WHERE departure = &#x27;Stadtmitte&#x27;
+),
+Two_legs AS (
+  SELECT p.departure, b.destination
+  FROM One_leg AS p JOIN Bus AS b ON b.departure = p.destination
+)
+SELECT * FROM One_leg
+UNION
+SELECT * FROM Two_legs;</code></pre>
+<aside class="ra-note">Join the destination of the first leg to the departure of the second, then collect both sets of destinations.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Unroll the route · three legs" data-group="Recursion" data-source-slide="12" data-print-group="unroll-route">
+<article class="slide-content ra-slide lecture-slide as2-slide lecture-compact"><h2>Unroll the route · three legs</h2><div class="ra-stack"><pre class="ra-code"><code>WITH One_leg AS (
+  SELECT departure, destination
+  FROM Bus WHERE departure = &#x27;Stadtmitte&#x27;
+),
+Two_legs AS (
+  SELECT p.departure, b.destination
+  FROM One_leg AS p JOIN Bus AS b ON b.departure = p.destination
+),
+Three_legs AS (
+  SELECT p.departure, b.destination
+  FROM Two_legs AS p JOIN Bus AS b ON b.departure = p.destination
+)
+SELECT * FROM One_leg
+UNION
+SELECT * FROM Two_legs
+UNION
+SELECT * FROM Three_legs;</code></pre>
+<aside class="ra-note">Each additional leg repeats the same join with a new CTE. A recursive CTE can express the repeated step once.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Replace repeated joins with recursion" data-group="Recursion" data-source-slide="13">
+<article class="slide-content ra-slide lecture-slide as2-slide"><h2>Replace repeated joins with recursion</h2><div class="ra-stack"><pre class="ra-code"><code>WITH RECURSIVE Reach AS (
+  SELECT departure, destination
+  FROM Bus WHERE departure = 'Stadtmitte'
+  UNION ALL
+  SELECT p.departure, b.destination
+  FROM Reach AS p JOIN Bus AS b ON b.departure = p.destination
+)
+SELECT * FROM Reach;</code></pre>
+<aside class="ra-note">Reach uses one anchor and one repeated join. This basic example assumes traversal terminates. The next examples handle cycles.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · A recursive CTE requires WITH RECURSIVE in PostgreSQL. T-SQL uses WITH.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Anatomy of a recursive CTE" data-group="Recursion" data-source-slide="14">
+<article class="slide-content ra-slide lecture-slide as2-slide"><h2>Anatomy of a recursive CTE</h2><div class="ra-stack"><div class="ra-layout ra-layout--three"><section class="ra-card"><h3>1 · Anchor</h3><p>Run once. Produce the initial rows T₀.</p></section>
+<section class="ra-card"><h3>2 · Recursive member</h3><p>Read Tᵢ and produce Tᵢ₊₁ using the same join. Stop when a step returns no rows.</p></section>
+<section class="ra-card"><h3>3 · Outer statement</h3><p>Read the accumulated results. UNION ALL retains rows across the iterations.</p></section></div>
+<div class="ra-route"><span>T₀</span> <b aria-hidden="true">→</b> <span>T₁</span> <b aria-hidden="true">→</b> <span>T₂</span> <b aria-hidden="true">→</b> <span>…</span> <b aria-hidden="true">→</b> <span>Empty next step</span></div></div></article>
+</template>
+<template data-slide lang="en" data-title="Follow the recursion step by step" data-group="Recursion" data-source-slide="15">
+<article class="slide-content ra-slide lecture-slide as2-slide"><h2>Follow the recursion step by step</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Reach from Stadtmitte · examples from the lecture</caption><thead><tr><th scope="col">Iteration</th><th scope="col">Destinations recorded in the example</th></tr></thead><tbody><tr><td>1</td><td>Max-Bram-Pl./FiWaG; Ignaz Günther Gymnasium</td></tr><tr><td>2</td><td>Hohenzollernstr.; Ignaz Günther Gymnasium; Innsbrucker Str./Freibad; Max-Bram-Pl./FiWaG</td></tr><tr><td>3</td><td>Berufsschule; Giessenbachstr.; the earlier stops</td></tr><tr><td>4</td><td>Königsseestr./Unt…; Marienbergerstr.; the earlier stops</td></tr></tbody></table></div>
+<aside class="ra-note">Each iteration expands the preceding result. A stop may reappear via another path. A final DISTINCT can remove repeated destinations from the output.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Carry the number of legs through the recursion" data-group="Recursion" data-source-slide="16">
+<article class="slide-content ra-slide lecture-slide as2-slide"><h2>Carry the number of legs through the recursion</h2><div class="ra-stack"><pre class="ra-code"><code>WITH RECURSIVE Reach AS (
+  SELECT departure, destination, 1 AS Legs
+  FROM Bus WHERE departure = 'Stadtmitte'
+  UNION ALL
+  SELECT p.departure, b.destination, p.Legs + 1
+  FROM Reach AS p JOIN Bus AS b ON b.departure = p.destination
+)
+SELECT * FROM Reach;</code></pre>
+<aside class="ra-note">Initialize Legs to 1 in the anchor and add 1 every time the current path grows.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · A recursive CTE requires WITH RECURSIVE in PostgreSQL. T-SQL uses WITH.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="How can recursion terminate?" data-group="Recursion" data-source-slide="17">
+<article class="slide-content ra-slide lecture-slide as2-slide"><h2>How can recursion terminate?</h2><div class="ra-stack"><div class="ra-layout ra-layout--three"><section class="ra-card"><h3>Model and query</h3><p>Use an acyclic relationship when that matches the domain, or design a query with an explicit stopping condition.</p></section>
+<section class="ra-card"><h3>Bound the depth</h3><p>Use a predicate in the recursive member. Track depth or visited nodes to guarantee termination.</p></section>
+<section class="ra-card"><h3>Detect cycles</h3><p>Track visited stops along each path. Some systems, including PostgreSQL, provide a CYCLE clause.</p></section></div>
+<aside class="ra-note">Filtering the output after recursion does not stop the recursive step.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL bounds recursion with query predicates and cycle detection. SQL Server also offers MAXRECURSION.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Limit the recursion depth" data-group="Recursion" data-source-slide="18">
+<article class="slide-content ra-slide lecture-slide as2-slide"><h2>Limit the recursion depth</h2><div class="ra-stack"><pre class="ra-code"><code>WITH RECURSIVE Reach AS (
+  SELECT departure, destination, 1 AS Legs
+  FROM Bus WHERE departure = 'Stadtmitte'
+  UNION ALL
+  SELECT p.departure, b.destination, p.Legs + 1
+  FROM Reach AS p JOIN Bus AS b ON b.departure = p.destination
+  WHERE p.Legs &lt; 4
+)
+SELECT * FROM Reach;</code></pre>
+<aside class="ra-note">Test the guard in the recursive member. With the direct connection counted as leg 1, this expands paths through at most four legs.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · A recursive CTE requires WITH RECURSIVE in PostgreSQL. T-SQL uses WITH.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Exercise: Detect cycles manually" data-group="Recursion" data-source-slide="19">
+<article class="slide-content ra-slide lecture-slide as2-slide"><h2>Exercise: Detect cycles manually</h2><div class="ra-stack"><div class="ra-route"><span>Stadtmitte</span> <b aria-hidden="true">→</b> <span>Max-Bram-Pl./FiWaG</span> <b aria-hidden="true">→</b> <span>Stadtmitte</span></div>
+<p>Suppose a route returns to Stadtmitte. How can a query tell that the next stop already occurred on the current path?</p>
+<aside class="ra-note">Think about stop IDs or delimiters. A substring match on a stop name can confuse two different names.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Solution: Track the stops on each path" data-group="Recursion" data-source-slide="20">
+<article class="slide-content ra-slide lecture-slide as2-slide lecture-compact"><h2>Solution: Track the stops on each path</h2><div class="ra-stack"><pre class="ra-code"><code>WITH RECURSIVE Reach AS (
+  SELECT departure, destination,
+         ('|' || departure || '|' || destination || '|')::text AS Path
+  FROM Bus
+  WHERE departure = 'Stadtmitte' AND departure &lt;&gt; destination
+  UNION ALL
+  SELECT p.departure, b.destination, p.Path + b.destination + '|'
+  FROM Reach AS p JOIN Bus AS b ON b.departure = p.destination
+  WHERE POSITION('|' || b.destination || '|' IN p.Path) = 0
+)
+SELECT * FROM Reach;</code></pre>
+<aside class="ra-note">This version assumes stop names do not contain |. With numeric stop IDs you can avoid delimiter collisions.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · A recursive CTE requires WITH RECURSIVE in PostgreSQL. T-SQL uses WITH. PostgreSQL uses POSITION and || for string search and concatenation. T-SQL uses CHARINDEX and +.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Division" data-group="Relational division" data-source-slide="21" data-source-hidden="true">
+<article class="slide-content ra-slide lecture-slide as2-slide"><h2>Division</h2><div class="ra-stack"><aside class="ra-note">Which candidate rows match every requested property?</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Product search with several filters" data-group="Relational division" data-source-slide="22">
+<article class="slide-content ra-slide lecture-slide as2-slide"><h2>Product search with several filters</h2><div class="ra-stack"><p>A shop lets people narrow a catalog by brand, processor and features.</p>
+<div class="ra-layout ra-layout--three"><section class="ra-card"><h3>Brand</h3><p>Lenovo</p></section>
+<section class="ra-card"><h3>Processor</h3><p>Intel</p></section>
+<section class="ra-card"><h3>Feature</h3><p>Numeric keypad</p></section></div>
+<aside class="ra-note">The result must satisfy all selected filters, even though each property may be stored in a separate row.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Exercise: Model products and properties" data-group="Relational division" data-source-slide="23">
+<article class="slide-content ra-slide lecture-slide as2-slide"><h2>Exercise: Model products and properties</h2><div class="ra-stack"><p>A catalog holds product IDs, names and prices. Each product can have several properties, and a property can appear on many products.</p>
+<aside class="ra-note">Draw an ER diagram. Where should a property value go?</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Solution: Model products and properties" data-group="Relational division" data-source-slide="24">
+<article class="slide-content ra-slide lecture-slide as2-slide"><h2>Solution: Model products and properties</h2><div class="ra-stack"><figure class="cd-diagram"><svg role="img" aria-label="Product and Property have a many-to-many relationship. A Value belongs to the Has relationship." viewBox="0 0 1040 274" xmlns="http://www.w3.org/2000/svg"><path d="M190 139 520 139"/><path d="M520 139 850 139"/><path d="M190 139 99 47"/><path d="M190 139 262 46"/><path d="M190 139 176 224"/><path d="M520 139 518 42"/><path d="M850 139 865 48"/><g class="cd-node cd-node--entity"><rect x="118.0" y="113.0" width="144" height="52" rx="3"/><text x="190" y="139">Product</text></g><g class="cd-node cd-node--relation"><path d="M450.0 139 520 97 590.0 139 520 181Z"/><text x="520" y="139">Has</text></g><g class="cd-node cd-node--entity"><rect x="778.0" y="113.0" width="144" height="52" rx="3"/><text x="850" y="139">Property</text></g><g class="cd-node cd-node--key"><ellipse cx="99" cy="47" rx="72.5" ry="19"/><text x="99" y="47">Pid</text></g><g class="cd-node cd-node--attribute"><ellipse cx="262" cy="46" rx="72.5" ry="19"/><text x="262" y="46">Name</text></g><g class="cd-node cd-node--attribute"><ellipse cx="176" cy="224" rx="72.5" ry="19"/><text x="176" y="224">Price</text></g><g class="cd-node cd-node--attribute"><ellipse cx="518" cy="42" rx="72.5" ry="19"/><text x="518" y="42">Value</text></g><g class="cd-node cd-node--key"><ellipse cx="865" cy="48" rx="72.5" ry="19"/><text x="865" y="48">Name</text></g><text class="cd-edge-label" x="353" y="123">0..*</text><text class="cd-edge-label" x="686" y="123">0..*</text></svg></figure>
+<aside class="ra-note">Value describes the product–property pair. A vendor property can have different values on different products.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="A filter by multiple properties" data-group="Relational division" data-source-slide="25">
+<article class="slide-content ra-slide lecture-slide as2-slide"><h2>A filter by multiple properties</h2><div class="ra-stack"><p>Find Lenovo laptops with an Intel CPU and a numeric keypad.</p>
+<pre class="ra-code"><code>SELECT p.pid, p.name, p.price, h.propname, h.propvalue
+FROM products AS p JOIN has_property AS h ON h.pid = p.pid;</code></pre>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Product–property rows</caption><thead><tr><th scope="col">Pid</th><th scope="col">Name</th><th scope="col">Price</th><th scope="col">Property</th><th scope="col">Value</th></tr></thead><tbody><tr class="ra-row-mark"><td>2323</td><td>Lenovo IdeaPad</td><td>449.99</td><td>CPU</td><td>Intel</td></tr><tr class="ra-row-mark"><td>2323</td><td>Lenovo IdeaPad</td><td>449.99</td><td>Vendor</td><td>Lenovo</td></tr><tr class="ra-row-mark"><td>2323</td><td>Lenovo IdeaPad</td><td>449.99</td><td>has keypad</td><td>NULL</td></tr><tr><td>2355</td><td>Lenovo V15 Laptop</td><td>492.99</td><td>Vendor</td><td>Lenovo</td></tr><tr><td>2355</td><td>Lenovo V15 Laptop</td><td>492.99</td><td>CPU</td><td>AMD</td></tr></tbody></table></div>
+<aside class="ra-note">In this example, the presence of the keypad property records the feature. Its value is NULL.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Division of relations" data-group="Relational division" data-source-slide="26">
+<article class="slide-content ra-slide lecture-slide as2-slide"><h2>Division of relations</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Integer division</h3><p>For nonnegative a and positive b, the quotient is the greatest integer x for which x · b ≤ a.</p></section>
+<section class="ra-card"><h3>Relational division</h3><p>For R(X, Y) and S(Y), find the set of X values that pair with every Y in S.</p></section></div>
+<div class="ra-equation"><math><mrow><mi>Q</mi><mo>=</mo><mi>R</mi><mo>÷</mo><mi>S</mi><mo>⇔</mo><mi>Q</mi><mtext> is the largest subset of </mtext><msub><mi>π</mi><mi>X</mi></msub><mo>(</mo><mi>R</mi><mo>)</mo><mtext> with </mtext><mi>Q</mi><mo>×</mo><mi>S</mi><mo>⊆</mo><mi>R</mi></mrow></math></div>
+<aside class="ra-note">When S is empty, every candidate X from R qualifies.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Division example: Find movies with both tags" data-group="Relational division" data-source-slide="27">
+<article class="slide-content ra-slide lecture-slide as2-slide lecture-compact"><h2>Division example: Find movies with both tags</h2><div class="ra-stack"><div class="as2-films"><figure><img src="images/die-hard.png" alt=""><figcaption><b>Die Hard · 1988</b><br>Action, Christmas</figcaption></figure><figure><img src="images/they-live.jpeg" alt=""><figcaption><b>They Live · 1988</b><br>Sci-Fi, Trash, Horror</figcaption></figure><figure><img src="images/kin-dza-dza.jpg" alt=""><figcaption><b>Kin-dza-dza! · 1986</b><br>Sci-Fi, Trash</figcaption></figure><figure><img src="images/dead-snow.jpeg" alt=""><figcaption><b>Dead Snow · 2009</b><br>Trash, Splatter</figcaption></figure></div>
+<div class="ra-layout ra-layout--two"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Favourite properties</caption><thead><tr><th scope="col">Category</th></tr></thead><tbody><tr><td>Sci-Fi</td></tr><tr><td>Trash</td></tr></tbody></table></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Matches both required tags</caption><thead><tr><th scope="col">Movie</th></tr></thead><tbody><tr><td>They Live</td></tr><tr><td>Kin-dza-dza!</td></tr></tbody></table></div></div>
+<aside class="ra-note">They Live also has Horror. Extra tags do not exclude a movie. Die Hard contributes neither of the requested tags.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Division by subtracting missing pairs" data-group="Relational division" data-source-slide="28">
+<article class="slide-content ra-slide lecture-slide as2-slide"><h2>Division by subtracting missing pairs</h2><div class="ra-stack"><div class="ra-route"><span>All candidates × wanted properties</span> <b aria-hidden="true">→</b> <span>Subtract existing pairs</span> <b aria-hidden="true">→</b> <span>Remove candidates with gaps</span></div>
+<pre class="ra-code"><code>SELECT X FROM R
+EXCEPT
+SELECT X FROM (
+  SELECT R.X, S.Y FROM R CROSS JOIN S
+  EXCEPT
+  SELECT X, Y FROM R
+) AS missing;</code></pre>
+<aside class="ra-note">The inner difference lists the required pairs absent from R. The outer difference removes any candidate with a missing pair.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Division with two NOT EXISTS tests" data-group="Relational division" data-source-slide="29">
+<article class="slide-content ra-slide lecture-slide as2-slide"><h2>Division with two NOT EXISTS tests</h2><div class="ra-stack"><pre class="ra-code"><code>SELECT DISTINCT r.X FROM R AS r
+WHERE NOT EXISTS (
+  SELECT 1 FROM S AS s
+  WHERE NOT EXISTS (
+    SELECT 1 FROM R AS pair WHERE pair.X = r.X AND pair.Y = s.Y
+  )
+);</code></pre>
+<aside class="ra-note">Keep a candidate when there is no required property for which the candidate lacks a matching pair.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Implement the movie division" data-group="Relational division" data-source-slide="30">
+<article class="slide-content ra-slide lecture-slide as2-slide lecture-compact"><h2>Implement the movie division</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Subtract missing pairs</h3><pre class="ra-code"><code>SELECT movie FROM Movies
+EXCEPT
+SELECT movie FROM (
+  SELECT m.movie, f.property
+  FROM Movies AS m CROSS JOIN Favourite_properties AS f
+  EXCEPT
+  SELECT movie, property FROM Movies
+) AS missing;</code></pre></section>
+<section class="ra-card"><h3>Test for a missing requirement</h3><pre class="ra-code"><code>SELECT DISTINCT m.movie FROM Movies AS m
+WHERE NOT EXISTS (
+  SELECT 1 FROM Favourite_properties AS f
+  WHERE NOT EXISTS (
+    SELECT 1 FROM Movies AS pair
+    WHERE pair.movie = m.movie AND pair.property = f.property
+  )
+);</code></pre></section></div>
+<aside class="ra-note">Both forms return They Live and Kin-dza-dza! for the requested Sci-Fi and Trash tags.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Which hunters have both prey records?" data-group="Relational division" data-sql-example="ch07-2-division">
+<article class="slide-content sql-demo lecture-demo as2-slide"><h2>Which hunters have both prey records?</h2><p class="sql-demo__lead">Use double NOT EXISTS to test whether an animal has a match for every requested prey record.</p><div class="sql-demo__grid"><form class="sql-demo__panel" data-sql-form data-sql-example="ch07-2-division">
+<label class="sql-demo__label">SQL query<textarea name="sql" rows="8" maxlength="10000" spellcheck="false" autocapitalize="off" autocomplete="off">SELECT a.Name AS Animal FROM Animal AS a
+WHERE NOT EXISTS (
+  SELECT 1
+  FROM (VALUES ('Flick the Rat Snake'),
+               ('Pip the Quail')) AS w(Prey)
+  WHERE NOT EXISTS (
+    SELECT 1 FROM Relishes AS r
+    WHERE r.HunterName = a.Name
+      AND r.PreyName = w.Prey
+  )
+)
+ORDER BY a.Name;</textarea></label>
+<pre class="lecture-demo__printed-query"><code>SELECT a.Name AS Animal FROM Animal AS a
+WHERE NOT EXISTS (
+  SELECT 1
+  FROM (VALUES ('Flick the Rat Snake'),
+               ('Pip the Quail')) AS w(Prey)
+  WHERE NOT EXISTS (
+    SELECT 1 FROM Relishes AS r
+    WHERE r.HunterName = a.Name
+      AND r.PreyName = w.Prey
+  )
+)
+ORDER BY a.Name;</code></pre>
+<div class="sql-demo__actions"><button type="submit" class="button next">Run query</button><button type="reset" class="button">Reset example</button></div>
+</form><section class="sql-demo__panel sql-demo__result" aria-label="Query result">
+<h3>Query result</h3><p data-sql-feedback role="status">Example result · 1 row shown</p>
+<div class="sql-demo__table" data-sql-output tabindex="0" role="region" aria-label="Result rows"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Animal</th></tr></thead><tbody><tr><td>Skye the Golden Eagle</td></tr></tbody></table></div></div>
+</section></div><p class="sql-demo__tip"><strong>Try it</strong> · Remove Flick’s row from VALUES to look for hunters of Pip alone.</p>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · The PostgreSQL lab uses the public schema. The T-SQL example uses dbo.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Solution: The laptop filter" data-group="Relational division" data-source-slide="31">
+<article class="slide-content ra-slide lecture-slide as2-slide lecture-compact"><h2>Solution: The laptop filter</h2><div class="ra-stack"><pre class="ra-code"><code>WITH Wanted AS (
+  SELECT propname, propvalue FROM (VALUES
+    (&#x27;Vendor&#x27;, &#x27;Lenovo&#x27;), (&#x27;CPU&#x27;, &#x27;Intel&#x27;), (&#x27;has keypad&#x27;, NULL)
+  ) AS v(propname, propvalue)
+)
+SELECT p.pid, p.name, p.price FROM Products AS p
+WHERE NOT EXISTS (
+  SELECT w.propname, w.propvalue FROM Wanted AS w
+  EXCEPT
+  SELECT h.propname, h.propvalue FROM Has_property AS h
+  WHERE h.pid = p.pid
+);</code></pre>
+<aside class="ra-note">The request lives in a temporary set of values. EXCEPT treats matching NULLs as equal for set comparison, so the keypad feature can have a NULL value.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Why use division?" data-group="Relational division" data-source-slide="32">
+<article class="slide-content ra-slide lecture-slide as2-slide"><h2>Why use division?</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Flexible filters</h3><p>Pass a set of requested properties. Adding a requirement changes the input rows without changing the query shape.</p></section>
+<section class="ra-card"><h3>Database-side matching</h3><p>Return only candidates satisfying every requirement, so the application receives the matching rows.</p></section></div>
+<aside class="ra-note">The general question is “which candidates cover all requested values?”</aside></div></article>
+</template>
+</body>
+</html>

@@ -1,0 +1,2 @@
+# Compose runs the loader in a Linux container on all supported hosts.
+*.sh text eol=lf

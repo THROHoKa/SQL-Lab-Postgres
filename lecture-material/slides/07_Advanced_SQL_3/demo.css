@@ -1,0 +1,58 @@
+.native-slide .as3-demo {
+  padding: var(--slide-padding);
+}
+.as3-demo .ra-stack { gap: .75cqw; }
+.as3-demo h2 { margin-bottom: .8cqw; }
+.as3-demo .ra-code,
+.as3-trigger .ra-code { font-size: 1.4cqw; line-height: 1.22; }
+.as3-demo .sql-demo__panel { padding: .8cqw 1cqw; }
+.as3-demo .sql-demo__label :is(textarea, .sql-editor__mirror) {
+  min-height: 5.2cqw;
+  height: auto;
+  padding: .5cqw;
+  font-size: 1.3cqw;
+  line-height: 1.25;
+}
+.as3-demo .sql-demo__tip { margin: 0; }
+.as3-demo .sql-demo__table { max-height: 21cqw; }
+.as3-match select,
+.as3-trigger-controls select {
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  padding: .25em .4em;
+  border: 1px solid var(--line);
+}
+.as3-match select { display: block; margin-top: .5cqw; max-width: 100%; }
+.as3-match select[data-correct] { border-color: var(--accent-dark); }
+.as3-match output { font-size: 1.6cqw; margin-inline-start: .55cqw; }
+.as3-trigger .as3-audit-commands {
+  display: grid;
+  gap: .5cqw;
+}
+.as3-trigger .as3-trigger-controls {
+  align-items: center;
+  font-size: 1.55cqw;
+  margin: 0;
+}
+.as3-trigger-controls label { display: flex; gap: .45cqw; align-items: center; }
+.as3-trigger .as3-trigger-feedback { font-size: 1.5cqw; color: var(--muted); margin: 0; }
+.as3-trigger .as3-trigger-feedback[data-error] { color: var(--accent-dark); }
+.as3-trigger .as3-snapshot { min-width: 0; }
+.as3-trigger .as3-snapshot table { font-size: 1.42cqw; table-layout: auto; }
+.as3-trigger .as3-snapshot :is(td, th) { padding: .36cqw .47cqw; }
+.as3-snapshot h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: .35cqw .5cqw;
+}
+.as3-snapshot h3 small { font-size: .73em; color: var(--muted); font-weight: normal; }
+.as3-print-only { display: none; }
+
+@media print {
+  .as3-trigger .as3-trigger-controls,
+  .as3-match { display: none; }
+  .as3-print-only { display: block; }
+  .as3-demo .sql-demo__table { max-height: none; }
+}

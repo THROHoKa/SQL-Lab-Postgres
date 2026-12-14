@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced SQL · Part 3 · Databases</title>
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="demo.css">
+<script src="../SQL-Test/query.js" defer></script>
+<script src="demo.js" defer></script>
+<script src="../player.js" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <symbol id="list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1m-1 6h1m-1 6h1"/></symbol>
+  <symbol id="screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+  <symbol id="pages" viewBox="0 0 24 24"><path d="M12 6c-3-3-6-3-10-2v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-4-1-7-1-10 2v15"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></symbol>
+  <symbol id="collapse" viewBox="0 0 24 24"><path d="M3 9h6V3m12 6h-6V3M9 21v-6H3m12 6v-6h6"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+</svg>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="identity">
+      <button type="button" class="button icon-button index-toggle" id="index-toggle" aria-label="Folienübersicht" aria-controls="sidebar" aria-expanded="false"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#list"/></svg></button>
+      <span class="mark" aria-hidden="true"></span>
+      <div><div class="course">Databases</div><h1>Advanced SQL · Part 3</h1></div>
+    </div>
+    <div class="top-actions">
+      <div class="modes" role="group" aria-label="Ansicht">
+        <button type="button" class="mode" id="present-mode" aria-pressed="true"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#screen"/></svg><span>Vortrag</span></button>
+        <button type="button" class="mode" id="read-mode" aria-pressed="false"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#pages"/></svg><span>Skript</span></button>
+      </div>
+      <button type="button" class="button icon-button" id="fullscreen" title="Vollbild (F)" aria-label="Vollbild"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#expand"/></svg></button>
+    </div>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar" id="sidebar" aria-labelledby="index-title">
+      <div class="index-head">
+        <h2 id="index-title">Folienübersicht</h2>
+        <label class="sr-only" for="search">Folien durchsuchen</label>
+        <input id="search" class="search" type="search" placeholder="Folien durchsuchen …" autocomplete="off">
+      </div>
+      <nav class="index" id="index" aria-label="Folien"></nav>
+      <p class="empty" id="empty" role="status" hidden>Keine passenden Folien.</p>
+    </aside>
+    <button class="shade" type="button" id="shade" aria-label="Folienübersicht schließen"></button>
+    <main class="main">
+      <div class="player" id="player">
+        <div class="viewport" id="viewport"><div class="frame" id="frame" role="region" aria-label="Aktuelle Folie"></div></div>
+        <footer class="controls">
+          <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+          <div id="caption" class="caption" lang="en" aria-hidden="true"></div>
+          <div class="arrows">
+            <button type="button" class="button icon-button" id="previous" title="Zurück (←)" aria-label="Vorherige Folie"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#left"/></svg></button>
+            <span class="counter" id="counter" aria-hidden="true"></span>
+            <button type="button" class="button icon-button next" id="next" title="Weiter (→)" aria-label="Nächste Folie"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#right"/></svg></button>
+            <button type="button" class="button icon-button exit-fullscreen" id="exit-fullscreen" title="Vollbild beenden (Esc)" aria-label="Vollbild beenden"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#collapse"/></svg></button>
+          </div>
+          <span class="sr-only" id="announcement" role="status"></span>
+        </footer>
+      </div>
+      <section id="reader" class="reader" aria-label="Folienskript" hidden>
+        <div class="reader-inner" id="reader-inner">
+          <div class="reader-actions"><button type="button" class="button" id="print">Skript drucken</button></div>
+        </div>
+      </section>
+      <noscript><p>Aktiviere JavaScript, um die Folien zu öffnen.</p></noscript>
+    </main>
+  </div>
+</div>
+<template data-slide lang="en" data-title="Advanced SQL · Part 3" data-group="Stored routines" data-source-slide="1">
+<div class="slide-cover">
+<div class="slide-cover__brand"><img src="../assets/th-rosenheim.svg" width="152" height="48" alt="Technische Hochschule Rosenheim" lang="de"></div>
+<div class="slide-cover__panel"><p class="slide-cover__course">Databases · Chapter 7</p><h2>Advanced SQL · Part 3</h2><p class="slide-cover__author">Procedural SQL, cursors and triggers<br>Kai Höfig</p></div>
+</div>
+</template>
+<template data-slide lang="en" data-title="Why use stored routines?" data-group="Stored routines" data-source-slide="2">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>Why use stored routines?</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Client and server</h3><p>An application that sends each step separately incurs round trips and must coordinate intermediate results.</p></section>
+<section class="ra-card"><h3>Stored routines</h3><p>Group related work and execute it inside the DBMS. Apps can call procedures and queries can use suitable functions.</p></section></div>
+<aside class="ra-note">Stored routines can make an operation reusable, reduce round trips and give the DBMS control over its permissions and execution.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="SQL/PSM and procedural dialects" data-group="Stored routines" data-source-slide="3">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>SQL/PSM and procedural dialects</h2><div class="ra-stack"><p>SQL/Persistent Stored Modules defines procedural extensions such as routines, conditionals and loops. Implementations and portability vary.</p>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Procedural dialects</caption><thead><tr><th scope="col">DBMS</th><th scope="col">Common procedural language</th></tr></thead><tbody><tr><td>Oracle</td><td>PL/SQL</td></tr><tr><td>IBM Db2</td><td>SQL PL</td></tr><tr><td>Informix</td><td>SPL</td></tr><tr><td>SQL Server</td><td>Transact-SQL</td></tr><tr><td>MySQL</td><td>Stored routine syntax</td></tr><tr><td>PostgreSQL</td><td>PL/pgSQL and other languages</td></tr></tbody></table></div>
+<aside class="ra-note">Procedural facilities can include stored functions and procedures, control flow and support for external languages. This part uses Transact-SQL.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Reuse a calculation in a stored function" data-group="Stored routines" data-source-slide="4" data-sql-example="as3-4">
+<article class="slide-content ra-slide lecture-slide sql-demo lecture-demo as3-slide as3-demo lecture-compact"><h2>Reuse a calculation in a stored function</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE OR REPLACE FUNCTION getAge(product integer) RETURNS integer
+LANGUAGE sql STABLE AS $$
+  SELECT EXTRACT(YEAR FROM CURRENT_DATE)::integer - model_year
+  FROM products WHERE product_id = product;
+$$;</code></pre>
+<div class="sql-demo__grid">
+<form class="sql-demo__panel" data-sql-form data-sql-example="as3-4" data-sql-dataset="advanced-sql">
+  <label class="sql-demo__label">SQL query<textarea name="sql" rows="4" spellcheck="false">SELECT product_name,
+       getAge(product_id) AS model_age
+FROM products
+ORDER BY product_id;</textarea></label>
+  <pre class="lecture-demo__printed-query"><code>SELECT product_name,
+       getAge(product_id) AS model_age
+FROM products
+ORDER BY product_id;</code></pre>
+  <div class="sql-demo__actions"><button type="submit" class="button">Run query</button><button type="reset" class="button">Reset example</button></div>
+</form>
+<section class="sql-demo__panel sql-demo__result ra-table-frame">
+  <h3>Query result</h3><p role="status" data-sql-feedback>Example result</p>
+  <div class="sql-demo__table" data-sql-output><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Product name</th><th scope="col">Model age</th></tr></thead><tbody><tr><td>Trail Bike</td><td data-model-year="2021">5</td></tr><tr><td>City Bike</td><td data-model-year="2023">3</td></tr></tbody></table></div>
+</section>
+</div>
+<p class="sql-demo__tip"><strong>Try it</strong> Add WHERE model_year &gt;= 2023 before ORDER BY, then sort by getAge(product_id).</p>
+<aside class="ra-note">Model age here is the difference between calendar years.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL declares the function body with LANGUAGE and dollar quotes. T-SQL places it after AS.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Variables" data-group="Stored routines" data-source-slide="5">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>Variables</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Declare</h3><p>A PL/pgSQL variable has a name and a type.</p>
+<pre class="ra-code"><code>DECLARE
+  i integer := 0;</code></pre></section>
+<section class="ra-card"><h3>Assign</h3><p>SET replaces the value with an expression of a compatible type.</p>
+<pre class="ra-code"><code>i := 10;</code></pre></section></div>
+<aside class="ra-note">A variable can hold NULL. An uninitialized local variable starts with NULL.</aside>
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>Starts with NULL</h3><pre class="ra-code"><code>DECLARE
+  min_price numeric(10,2);</code></pre></section>
+<section class="ra-card"><h3>Starts with 100.00</h3><pre class="ra-code"><code>DECLARE
+  min_price numeric(10,2) := 100.00;</code></pre></section></div></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PL/pgSQL variables use ordinary names and := for assignment. T-SQL prefixes variables with @.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Assign and print variables" data-group="Stored routines" data-source-slide="6">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>Assign and print variables</h2><div class="ra-stack"><div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>SELECT · assign several variables</h3><pre class="ra-code"><code>SELECT COUNT(*), AVG(list_price)
+INTO product_count, avg_price
+FROM products;</code></pre></section>
+<section class="ra-card"><h3>Assign one variable with :=</h3><pre class="ra-code"><code>avg_price := (SELECT AVG(list_price)
+              FROM products);</code></pre></section></div>
+<pre class="ra-code"><code>RAISE NOTICE 'Average price is %', avg_price;</code></pre>
+<aside class="ra-note">Without STRICT, SELECT INTO assigns NULL when there is no row and takes the first row when there are several. With STRICT, the query must return exactly one row.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PL/pgSQL uses SELECT … INTO for local variables and RAISE NOTICE for messages. T-SQL uses SELECT @var = … and PRINT.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Control flow: IF and CASE" data-group="Stored routines" data-source-slide="7">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>Control flow: IF and CASE</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>IF controls statement execution</h3><pre class="ra-code"><code>IF price &lt; 10 THEN
+  category := 'A';
+ELSE
+  category := 'B';
+END IF;</code></pre></section>
+<section class="ra-card"><h3>CASE returns a value</h3><pre class="ra-code"><code>category := CASE WHEN price &lt; 10
+                 THEN 'A' ELSE 'B' END;</code></pre></section></div>
+<aside class="ra-note">BEGIN and END group multiple statements. CASE can also appear in a SELECT expression.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PL/pgSQL uses IF … THEN … END IF. In T-SQL, BEGIN and END group multiple statements.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="The same classification with IF and CASE" data-group="Stored routines" data-source-slide="8">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>The same classification with IF and CASE</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>IF / ELSE IF / ELSE</h3><pre class="ra-code"><code>IF price &lt; 10 THEN
+  price_category := 'A';
+ELSIF price &lt; 100 THEN
+  price_category := 'B';
+ELSE
+  price_category := 'C';
+END IF;</code></pre></section>
+<section class="ra-card"><h3>CASE expression</h3><pre class="ra-code"><code>price_category := CASE
+  WHEN price &lt; 10 THEN 'A'
+  WHEN price &lt; 100 THEN 'B'
+  ELSE 'C' END;</code></pre></section></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Example classifications</caption><thead><tr><th scope="col">Price</th><th scope="col">Category</th></tr></thead><tbody><tr><td>9.99</td><td>A</td></tr><tr><td>10.00</td><td>B</td></tr><tr><td>100.00</td><td>C</td></tr></tbody></table></div></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PL/pgSQL uses ELSIF and ends procedural branching with END IF.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Loops with WHILE" data-group="Stored routines" data-source-slide="9">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>Loops with WHILE</h2><div class="ra-stack"><pre class="ra-code"><code>DO $$
+DECLARE i integer := 0;
+BEGIN
+  WHILE i &lt; 10 LOOP
+    i := i + 1;
+    CONTINUE WHEN i = 3;
+    EXIT WHEN i = 7;
+    RAISE NOTICE '%', i;
+  END LOOP;
+END;
+$$;</code></pre>
+<div class="ra-layout ra-layout--two"><section class="ra-card"><h3>CONTINUE</h3><p>Skip the remaining statements in this iteration and re-evaluate the condition.</p></section>
+<section class="ra-card"><h3>BREAK</h3><p>Exit the innermost WHILE loop.</p></section></div></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PL/pgSQL uses LOOP … END LOOP and EXIT. T-SQL uses BEGIN … END and BREAK.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Functions" data-group="Stored routines" data-source-slide="10">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>Functions</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE FUNCTION increment(value integer) RETURNS integer
+LANGUAGE sql IMMUTABLE AS $$
+  SELECT value + 1;
+$$;</code></pre>
+<aside class="ra-note">A scalar function returns one value. A table-valued function returns a table. PostgreSQL distinguishes IMMUTABLE, STABLE and VOLATILE functions.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL declares the function body with LANGUAGE and dollar quotes. T-SQL places it after AS.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Operations that require a VOLATILE function" data-group="Stored routines" data-source-slide="11">
+<article class="slide-content ra-slide lecture-slide as3-slide lecture-compact"><h2>Operations that require a VOLATILE function</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Changing persistent table data</h3><pre class="ra-code"><code>CREATE FUNCTION adjust_price(id integer) RETURNS void
+LANGUAGE sql VOLATILE AS $$
+  UPDATE products SET list_price = 100
+  WHERE product_id = id;
+$$;</code></pre></section>
+<section class="ra-card"><h3>Choosing a random customer</h3><pre class="ra-code"><code>CREATE FUNCTION random_customer() RETURNS integer
+LANGUAGE sql VOLATILE AS $$
+  SELECT customer_id FROM customers
+  ORDER BY random() LIMIT 1;
+$$;</code></pre></section></div>
+<aside class="ra-note">A function can be evaluated repeatedly within a query. Permanent writes would introduce side effects and complicate concurrency and transaction handling. CURRENT_TIMESTAMP is allowed even though its result varies over time.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL VOLATILE functions may write and use random(). SQL Server restricts side effects and RAND() in T-SQL functions.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Function example: Product price category" data-group="Stored routines" data-source-slide="12">
+<article class="slide-content ra-slide lecture-slide as3-slide lecture-compact"><h2>Function example: Product price category</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE FUNCTION price_category(id integer) RETURNS character
+LANGUAGE sql STABLE AS $$
+  SELECT CASE WHEN list_price &lt; 500 THEN 'A'
+              WHEN list_price &lt; 1000 THEN 'B' ELSE 'C' END
+  FROM products WHERE product_id = id;
+$$;</code></pre>
+<pre class="ra-code"><code>SELECT product_name, list_price FROM products
+WHERE price_category(product_id) = 'A';</code></pre></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL declares the function body with LANGUAGE and dollar quotes. T-SQL places it after AS.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Stored procedures" data-group="Stored routines" data-source-slide="13">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>Stored procedures</h2><div class="ra-stack"><div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>Function · call it in SELECT</h3><p>A scalar function returns one value that a query can use as an expression.</p><pre class="ra-code"><code>SELECT product_name, getAge(product_id)
+FROM products;</code></pre></section><section class="ra-card"><h3>Stored procedure · call it with CALL</h3><p>A procedure can take several input parameters, return several OUT values, and change existing tables.</p><pre class="ra-code"><code>CALL set_category_prices(2, 5, NULL, NULL);</code></pre></section></div></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL uses CALL and OUT or INOUT parameters. T-SQL uses EXEC and OUTPUT.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Procedure example: Increase prices by category" data-group="Stored routines" data-source-slide="14">
+<article class="slide-content ra-slide lecture-slide as3-slide lecture-compact"><h2>Procedure example: Increase prices by category</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE PROCEDURE increase_prices_by_category(
+  IN category character, IN percent numeric, OUT changed integer
+)
+LANGUAGE plpgsql AS $$
+BEGIN
+  UPDATE products SET list_price = list_price * (1 + percent / 100)
+  WHERE price_category(product_id) = category;
+  GET DIAGNOSTICS changed = ROW_COUNT;
+END;
+$$;</code></pre>
+<pre class="ra-code"><code>CALL increase_prices_by_category('A', 10, NULL);</code></pre>
+<aside class="ra-note">Passing 10 means an increase of 10%. The output parameter reports the number of updated rows.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL uses CALL and OUT or INOUT parameters. T-SQL uses EXEC and OUTPUT. GET DIAGNOSTICS reads ROW_COUNT.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Exercise: Partition sales with ABC analysis" data-group="ABC analysis with functions" data-source-slide="15" data-sql-example="as3-15">
+<article class="slide-content dialect-compact ra-slide lecture-slide sql-demo lecture-demo as3-slide as3-demo lecture-compact"><h2>Exercise: Partition sales with ABC analysis</h2><div class="ra-stack"><div class="sql-demo__grid">
+<form class="sql-demo__panel" data-sql-form data-sql-example="as3-15" data-sql-dataset="advanced-sql">
+  <label class="sql-demo__label">SQL query<textarea name="sql" rows="14" spellcheck="false">SELECT customer_id, sales, cumulative,
+  CASE WHEN cumulative &lt;= 0.80 * total THEN 'A'
+       WHEN cumulative &lt;= 0.95 * total THEN 'B'
+       ELSE 'C' END AS class
+FROM (
+  SELECT customer_id,
+    getCustomerSales(customer_id)
+      AS sales,
+    getCumulativeSales(customer_id)
+      AS cumulative,
+    getABCLevel('C') AS total
+  FROM customers
+) AS customer_sales
+ORDER BY sales DESC, customer_id;</textarea></label>
+  <pre class="lecture-demo__printed-query"><code>SELECT customer_id, sales, cumulative,
+  CASE WHEN cumulative &lt;= 0.80 * total THEN 'A'
+       WHEN cumulative &lt;= 0.95 * total THEN 'B'
+       ELSE 'C' END AS class
+FROM (
+  SELECT customer_id,
+    getCustomerSales(customer_id)
+      AS sales,
+    getCumulativeSales(customer_id)
+      AS cumulative,
+    getABCLevel('C') AS total
+  FROM customers
+) AS customer_sales
+ORDER BY sales DESC, customer_id;</code></pre>
+  <div class="sql-demo__actions"><button type="submit" class="button">Run query</button><button type="reset" class="button">Reset example</button></div>
+</form>
+<section class="sql-demo__panel sql-demo__result ra-table-frame">
+  <h3>Query result</h3><p role="status" data-sql-feedback>Example result</p>
+  <div class="sql-demo__table" data-sql-output><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Customer ID</th><th scope="col">Sales</th><th scope="col">Cumulative</th><th scope="col">Class</th></tr></thead><tbody><tr><td>1</td><td>55.00</td><td>55.00</td><td>A</td></tr><tr><td>2</td><td>20.00</td><td>75.00</td><td>A</td></tr><tr><td>3</td><td>10.00</td><td>85.00</td><td>B</td></tr><tr><td>4</td><td>5.00</td><td>100.00</td><td>C</td></tr><tr><td>5</td><td>5.00</td><td>100.00</td><td>C</td></tr><tr><td>6</td><td>5.00</td><td>100.00</td><td>C</td></tr></tbody></table></div>
+</section>
+</div>
+<p class="sql-demo__tip"><strong>Try it</strong> Change 0.80 to 0.70. What happens to customer 2?</p>
+<aside class="ra-note">Customers 4–6 have equal sales and enter the cumulative total together. The next slides unpack the helper functions.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · The PostgreSQL lab uses the public schema. The T-SQL example uses dbo.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Exercise: Choose the ABC helper functions" data-group="ABC analysis with functions" data-source-slide="16">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>Exercise: Choose the ABC helper functions</h2><div class="ra-stack"><div class="ra-route"><span>Customer sales</span> <b aria-hidden="true">→</b> <span>Cumulative sales</span> <b aria-hidden="true">→</b> <span>Compare to A and B limits</span> <b aria-hidden="true">→</b> <span>Class</span></div>
+<form class="as3-match" data-abc-match><div class="ra-layout ra-layout--two"><label class="ra-card">Sum discounted sales for one customer<select name="sales"><option value="">Choose a helper</option><option value="threshold">getABCLevel</option><option value="class">getCustomerClassification</option><option value="sales">getCustomerSales</option><option value="cumulative">getCumulativeSales</option></select></label><label class="ra-card">Calculate the sales threshold for a class<select name="threshold"><option value="">Choose a helper</option><option value="threshold">getABCLevel</option><option value="class">getCustomerClassification</option><option value="sales">getCustomerSales</option><option value="cumulative">getCumulativeSales</option></select></label><label class="ra-card">Sum sales for customers with equal or higher sales<select name="cumulative"><option value="">Choose a helper</option><option value="threshold">getABCLevel</option><option value="class">getCustomerClassification</option><option value="sales">getCustomerSales</option><option value="cumulative">getCumulativeSales</option></select></label><label class="ra-card">Return the final ABC class<select name="class"><option value="">Choose a helper</option><option value="threshold">getABCLevel</option><option value="class">getCustomerClassification</option><option value="sales">getCustomerSales</option><option value="cumulative">getCumulativeSales</option></select></label></div><div class="sql-demo__actions"><button class="button" type="submit">Check matches</button>
+<button class="button" type="reset">Reset</button><output role="status"></output></div></form>
+<aside class="ra-note">The final classification calls the cumulative-sales and threshold helpers.</aside>
+<div class="as3-print-only"><p>Sales → <code>getCustomerSales</code> · Threshold → <code>getABCLevel</code><br>
+Cumulative sales → <code>getCumulativeSales</code> · Class → <code>getCustomerClassification</code></p></div></div></article>
+</template>
+<template data-slide lang="en" data-title="ABC helper: Calculate one customer’s sales" data-group="ABC analysis with functions" data-source-slide="17" data-sql-example="as3-17">
+<article class="slide-content ra-slide lecture-slide sql-demo lecture-demo as3-slide as3-demo"><h2>ABC helper: Calculate one customer’s sales</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE OR REPLACE FUNCTION getCustomerSales(customer integer) RETURNS numeric
+LANGUAGE sql STABLE AS $$
+  SELECT COALESCE(SUM(i.quantity * i.list_price * (1 - i.discount)), 0)
+  FROM orders AS o JOIN order_items AS i USING (order_id)
+  WHERE o.customer_id = customer;
+$$;</code></pre>
+<div class="sql-demo__grid">
+<form class="sql-demo__panel" data-sql-form data-sql-example="as3-17" data-sql-dataset="advanced-sql">
+  <label class="sql-demo__label">SQL query<textarea name="sql" rows="3" spellcheck="false">SELECT getCustomerSales(2) AS sales;</textarea></label>
+  <pre class="lecture-demo__printed-query"><code>SELECT getCustomerSales(2) AS sales;</code></pre>
+  <div class="sql-demo__actions"><button type="submit" class="button">Run query</button><button type="reset" class="button">Reset example</button></div>
+</form>
+<section class="sql-demo__panel sql-demo__result ra-table-frame">
+  <h3>Query result</h3><p role="status" data-sql-feedback>Example result</p>
+  <div class="sql-demo__table" data-sql-output><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Sales</th></tr></thead><tbody><tr><td>20.00</td></tr></tbody></table></div>
+</section>
+</div>
+<p class="sql-demo__tip"><strong>Try it</strong> Change customer 2 to customer 4.</p>
+<aside class="ra-note">A customer without order items has zero sales.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL declares the function body with LANGUAGE and dollar quotes. T-SQL places it after AS.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="ABC helper: Find the sales threshold" data-group="ABC analysis with functions" data-source-slide="18" data-sql-example="as3-18">
+<article class="slide-content ra-slide lecture-slide sql-demo lecture-demo as3-slide as3-demo lecture-compact"><h2>ABC helper: Find the sales threshold</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE OR REPLACE FUNCTION getABCLevel(level character) RETURNS numeric
+LANGUAGE sql STABLE AS $$
+  SELECT CASE level WHEN 'A' THEN 0.80 WHEN 'B' THEN 0.95 WHEN 'C' THEN 1.00 END
+         * COALESCE(SUM(i.quantity * i.list_price * (1 - i.discount)), 0)
+  FROM orders AS o JOIN order_items AS i USING (order_id);
+$$;</code></pre>
+<div class="sql-demo__grid">
+<form class="sql-demo__panel" data-sql-form data-sql-example="as3-18" data-sql-dataset="advanced-sql">
+  <label class="sql-demo__label">SQL query<textarea name="sql" rows="3" spellcheck="false">SELECT getABCLevel('A') AS threshold;</textarea></label>
+  <pre class="lecture-demo__printed-query"><code>SELECT getABCLevel('A') AS threshold;</code></pre>
+  <div class="sql-demo__actions"><button type="submit" class="button">Run query</button><button type="reset" class="button">Reset example</button></div>
+</form>
+<section class="sql-demo__panel sql-demo__result ra-table-frame">
+  <h3>Query result</h3><p role="status" data-sql-feedback>Example result</p>
+  <div class="sql-demo__table" data-sql-output><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Threshold</th></tr></thead><tbody><tr><td>80.00</td></tr></tbody></table></div>
+</section>
+</div>
+<p class="sql-demo__tip"><strong>Try it</strong> Try &#x27;B&#x27; for the 95% threshold.</p>
+<aside class="ra-note">A and B use 80% and 95% of the same customer sales total.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL declares the function body with LANGUAGE and dollar quotes. T-SQL places it after AS.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="ABC helper: Calculate cumulative sales" data-group="ABC analysis with functions" data-source-slide="19" data-sql-example="as3-19">
+<article class="slide-content ra-slide lecture-slide sql-demo lecture-demo as3-slide as3-demo lecture-compact"><h2>ABC helper: Calculate cumulative sales</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE OR REPLACE FUNCTION getCumulativeSales(customer integer) RETURNS numeric
+LANGUAGE sql STABLE AS $$
+  SELECT SUM(sales.value)
+  FROM customers AS c
+  CROSS JOIN LATERAL (VALUES (getCustomerSales(c.customer_id))) AS sales(value)
+  WHERE sales.value &gt;= getCustomerSales(customer);
+$$;</code></pre>
+<div class="sql-demo__grid">
+<form class="sql-demo__panel" data-sql-form data-sql-example="as3-19" data-sql-dataset="advanced-sql">
+  <label class="sql-demo__label">SQL query<textarea name="sql" rows="3" spellcheck="false">SELECT getCumulativeSales(4) AS cumulative_sales;</textarea></label>
+  <pre class="lecture-demo__printed-query"><code>SELECT getCumulativeSales(4) AS cumulative_sales;</code></pre>
+  <div class="sql-demo__actions"><button type="submit" class="button">Run query</button><button type="reset" class="button">Reset example</button></div>
+</form>
+<section class="sql-demo__panel sql-demo__result ra-table-frame">
+  <h3>Query result</h3><p role="status" data-sql-feedback>Example result</p>
+  <div class="sql-demo__table" data-sql-output><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Cumulative sales</th></tr></thead><tbody><tr><td>100.00</td></tr></tbody></table></div>
+</section>
+</div>
+<p class="sql-demo__tip"><strong>Try it</strong> Try customers 5 and 6. Their cumulative sales match customer 4.</p>
+<aside class="ra-note">Include all customers with the same or larger values, so ties are treated as a group.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL uses CROSS JOIN LATERAL where T-SQL uses CROSS APPLY.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="ABC helper: Return the classification" data-group="ABC analysis with functions" data-source-slide="20" data-sql-example="as3-20">
+<article class="slide-content ra-slide lecture-slide sql-demo lecture-demo as3-slide as3-demo lecture-compact dialect-compact"><h2>ABC helper: Return the classification</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE OR REPLACE FUNCTION getCustomerClassification(customer integer) RETURNS character
+LANGUAGE sql STABLE AS $$
+  SELECT CASE WHEN sales &lt;= getABCLevel('A') THEN 'A'
+              WHEN sales &lt;= getABCLevel('B') THEN 'B' ELSE 'C' END
+  FROM (VALUES (getCumulativeSales(customer))) AS totals(sales)
+  WHERE EXISTS (SELECT 1 FROM customers WHERE customer_id = customer);
+$$;</code></pre>
+<div class="sql-demo__grid">
+<form class="sql-demo__panel" data-sql-form data-sql-example="as3-20" data-sql-dataset="advanced-sql">
+  <label class="sql-demo__label">SQL query<textarea name="sql" rows="6" spellcheck="false">SELECT customer_id,
+  getCustomerClassification(customer_id) AS class
+FROM customers
+WHERE customer_id IN (2, 3)
+ORDER BY customer_id;</textarea></label>
+  <pre class="lecture-demo__printed-query"><code>SELECT customer_id,
+  getCustomerClassification(customer_id)
+    AS class
+FROM customers
+WHERE customer_id IN (2, 3)
+ORDER BY customer_id;</code></pre>
+  <div class="sql-demo__actions"><button type="submit" class="button">Run query</button><button type="reset" class="button">Reset example</button></div>
+</form>
+<section class="sql-demo__panel sql-demo__result ra-table-frame">
+  <h3>Query result</h3><p role="status" data-sql-feedback>Example result</p>
+  <div class="sql-demo__table" data-sql-output><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Customer ID</th><th scope="col">Class</th></tr></thead><tbody><tr><td>2</td><td>A</td></tr><tr><td>3</td><td>B</td></tr></tbody></table></div>
+</section>
+</div>
+<p class="sql-demo__tip"><strong>Try it</strong> Replace 2 and 3 with 4 and 5 to compare customers with equal sales.</p>
+<aside class="ra-note">The helpers illustrate decomposition into routines. For a full report, the set-based query calculates classifications together.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL declares the function body with LANGUAGE and dollar quotes. T-SQL places it after AS.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="A cursor iterates over a query result" data-group="Cursors" data-source-slide="21">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>A cursor iterates over a query result</h2><div class="ra-stack"><p>A cursor steps through individual rows and assigns column values to local variables.</p>
+<pre class="ra-code"><code>BEGIN;
+DECLARE product_cursor NO SCROLL CURSOR FOR
+  SELECT product_name, list_price
+  FROM products ORDER BY list_price, product_id;
+FETCH NEXT FROM product_cursor;
+COMMIT;</code></pre>
+<div class="ra-route"><span>DECLARE</span> <b aria-hidden="true">→</b> <span>OPEN</span> <b aria-hidden="true">→</b> <span>FETCH</span> <b aria-hidden="true">→</b> <span>CLOSE</span> <b aria-hidden="true">→</b> <span>DEALLOCATE</span></div>
+<aside class="ra-note">Use a set-based query when the operation can be expressed over the whole result.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · A PostgreSQL SQL cursor is opened by DECLARE inside a transaction. T-SQL typically uses a separate OPEN.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Cursor walkthrough · declare it" data-group="Cursors" data-source-slide="22" data-print-group="cursor-walkthrough">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>Cursor walkthrough · declare it</h2><div class="ra-stack"><pre class="ra-code"><code>BEGIN;
+DECLARE product_cursor NO SCROLL CURSOR FOR
+  SELECT product_name, list_price
+  FROM products ORDER BY list_price, product_id;</code></pre>
+<aside class="ra-note">The cursor name does not begin with @. Its SELECT specifies the result and an explicit, stable order.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · A PostgreSQL SQL cursor is opened by DECLARE inside a transaction. T-SQL typically uses a separate OPEN.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Cursor walkthrough · open it" data-group="Cursors" data-source-slide="23" data-print-group="cursor-walkthrough">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>Cursor walkthrough · open it</h2><div class="ra-stack"><pre class="ra-code"><code>BEGIN;
+DECLARE product_cursor NO SCROLL CURSOR FOR
+  SELECT product_name, list_price
+  FROM products ORDER BY list_price, product_id;
+-- DECLARE opens the SQL cursor.</code></pre>
+<aside class="ra-note">In a SQL transaction, DECLARE both defines and opens the cursor.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · A PostgreSQL SQL cursor is opened by DECLARE inside a transaction. T-SQL typically uses a separate OPEN.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Cursor walkthrough · fetch the first row" data-group="Cursors" data-source-slide="24" data-print-group="cursor-walkthrough">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>Cursor walkthrough · fetch the first row</h2><div class="ra-stack"><pre class="ra-code"><code>BEGIN;
+DECLARE product_cursor NO SCROLL CURSOR FOR
+  SELECT product_name, list_price
+  FROM products ORDER BY list_price, product_id;
+FETCH NEXT FROM product_cursor;</code></pre>
+<aside class="ra-note">SQL FETCH NEXT returns the next record to the client. A PL/pgSQL FETCH can assign fields to local variables.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · A PostgreSQL SQL cursor is opened by DECLARE inside a transaction. T-SQL typically uses a separate OPEN.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Cursor walkthrough · process every row" data-group="Cursors" data-source-slide="25" data-print-group="cursor-walkthrough">
+<article class="slide-content ra-slide lecture-slide as3-slide lecture-compact"><h2>Cursor walkthrough · process every row</h2><div class="ra-stack"><pre class="ra-code"><code>BEGIN;
+DECLARE product_cursor NO SCROLL CURSOR FOR
+  SELECT product_name, list_price
+  FROM products ORDER BY list_price, product_id;
+FETCH ALL FROM product_cursor;</code></pre>
+<aside class="ra-note">FETCH ALL returns the rows still available from the cursor. Use a PL/pgSQL loop for per-row processing.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · A PostgreSQL SQL cursor is opened by DECLARE inside a transaction. T-SQL typically uses a separate OPEN.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Cursor walkthrough · release the resources" data-group="Cursors" data-source-slide="26" data-print-group="cursor-walkthrough">
+<article class="slide-content ra-slide lecture-slide as3-slide lecture-compact"><h2>Cursor walkthrough · release the resources</h2><div class="ra-stack"><pre class="ra-code"><code>BEGIN;
+DECLARE product_cursor NO SCROLL CURSOR FOR
+  SELECT product_name, list_price
+  FROM products ORDER BY list_price, product_id;
+CLOSE product_cursor;
+COMMIT;</code></pre>
+<aside class="ra-note">CLOSE releases the cursor. An ordinary cursor also closes at the end of the transaction.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · A PostgreSQL SQL cursor is opened by DECLARE inside a transaction. T-SQL typically uses a separate OPEN.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Cursor walkthrough · supported directions" data-group="Cursors" data-source-slide="27">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>Cursor walkthrough · supported directions</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>FETCH options</caption><thead><tr><th scope="col">Option</th><th scope="col">Position</th></tr></thead><tbody><tr><td>NEXT / PRIOR</td><td>Next or preceding row</td></tr><tr><td>FIRST / LAST</td><td>Start or end of the result</td></tr><tr><td>ABSOLUTE n</td><td>Position from the start or end</td></tr><tr><td>RELATIVE n</td><td>Offset from the current row</td></tr></tbody></table></div>
+<pre class="ra-code"><code>FETCH NEXT FROM product_cursor;</code></pre>
+<aside class="ra-note">This example uses NO SCROLL and moves forward. Declare SCROLL to fetch backward.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL FETCH returns records to a SQL client; scrolling requires a suitable cursor. In PL/pgSQL, FETCH can assign local variables.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Two ways to organize the fetch loop" data-group="Cursors" data-source-slide="28">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>Two ways to organize the fetch loop</h2><div class="ra-stack"><p>Declare and open a cursor over customer_id first.</p>
+<div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Fetch before and inside the loop</h3><pre class="ra-code"><code>FETCH NEXT FROM product_cursor INTO item;
+WHILE FOUND LOOP
+  -- Process item.
+  FETCH NEXT FROM product_cursor INTO item;
+END LOOP;</code></pre></section>
+<section class="ra-card"><h3>Fetch once in each iteration</h3><pre class="ra-code"><code>LOOP
+  FETCH NEXT FROM product_cursor INTO item;
+  EXIT WHEN NOT FOUND;
+  -- Process item.
+END LOOP;</code></pre></section></div>
+<aside class="ra-note">Close and deallocate the cursor after either loop.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · In PL/pgSQL, FOUND reports FETCH success. T-SQL uses @@FETCH_STATUS.</aside>
+</article>
+</template>
+
+<template data-slide lang="en" data-title="What is a trigger?" data-group="Triggers" data-source-slide="30">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>What is a trigger?</h2><div class="ra-stack"><p><strong>Run a rule automatically when a data change occurs.</strong> A DML trigger is registered on a table or view for a specific data modification event.</p>
+<div class="ra-route"><span>Event</span> <b aria-hidden="true">→</b> <span>Condition</span> <b aria-hidden="true">→</b> <span>Action</span></div>
+<div class="ra-layout ra-layout--three"><section class="ra-card"><h3>Integrity</h3><p>Apply rules involving several rows or tables.</p></section>
+<section class="ra-card"><h3>Auditing</h3><p>Record the previous or new values when a change occurs.</p></section>
+<section class="ra-card"><h3>Propagation</h3><p>Update related data when the event requires it.</p></section></div></div></article>
+</template>
+<template data-slide lang="en" data-title="Watch an INSERT trigger fire" data-group="Triggers" data-trigger-demo="audit">
+<article class="slide-content dialect-compact ra-slide lecture-slide as3-slide lecture-compact as3-trigger" data-trigger-demo="audit">
+<div><h2>Watch an INSERT trigger fire</h2><div class="ra-stack"><p>An enabled trigger writes the audit row.</p>
+<div class="ra-layout ra-layout--two"><pre class="ra-code"><code>CREATE FUNCTION audit_new_product()
+RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  INSERT INTO product_audit
+  SELECT product_id FROM new_products;
+  RETURN NULL;
+END;
+$$;</code></pre>
+<pre class="ra-code"><code>CREATE TRIGGER audit_new_product
+AFTER INSERT ON trigger_products
+REFERENCING NEW TABLE AS new_products
+FOR EACH STATEMENT EXECUTE FUNCTION audit_new_product();</code></pre></div>
+<div class="as3-audit-commands">
+<pre class="ra-code" data-trigger-statement>ALTER TABLE trigger_products ENABLE TRIGGER audit_new_product;</pre>
+<pre class="ra-code"><code>INSERT INTO trigger_products VALUES (103, 'Cargo Bike', 900);
+SELECT * FROM trigger_products;
+SELECT * FROM product_audit;</code></pre></div>
+<div class="as3-trigger-controls sql-demo__actions"><label>Trigger <select data-trigger-mode><option value="enabled">Enabled</option><option value="disabled">Disabled</option></select></label>
+<button type="button" class="button" data-trigger-action="run">Run INSERT</button>
+<button type="button" class="button" data-trigger-action="select" disabled>Run SELECT</button>
+<button type="button" class="button" data-trigger-action="reset">Reset example</button></div>
+<p class="as3-trigger-feedback" role="status" data-trigger-feedback>Example result · trigger enabled</p>
+<div class="ra-layout ra-layout--two"><section class="ra-table-frame as3-snapshot"><h3>Products <small data-row-count>3 rows</small></h3>
+<div data-trigger-output="products"><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Product ID</th><th scope="col">Product name</th><th scope="col">Price</th></tr></thead><tbody><tr><td>101</td><td>Trail Bike</td><td>600.00</td></tr><tr><td>102</td><td>City Bike</td><td>450.00</td></tr><tr><td>103</td><td>Cargo Bike</td><td>900.00</td></tr></tbody></table></div></section><section class="ra-table-frame as3-snapshot"><h3>Product audit <small data-row-count>1 row</small></h3>
+<div data-trigger-output="audit"><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Product ID</th></tr></thead><tbody><tr><td>103</td></tr></tbody></table></div></section></div>
+</div></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL calls a trigger function and names NEW TABLE. T-SQL defines the trigger body inline and provides inserted.</aside>
+</article>
+</template>
+
+<template data-slide lang="en" data-title="Example: Check a required delivery date" data-group="Triggers" data-source-slide="31">
+<article class="slide-content ra-slide lecture-slide as3-slide lecture-compact"><h2>Example: Check a required delivery date</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE FUNCTION check_delivery_date() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+  IF NEW.required_date IS NULL OR NEW.required_date &lt; CURRENT_DATE THEN
+    RAISE EXCEPTION 'A current or future delivery date is required.';
+  END IF;
+  RETURN NEW;
+END;
+$$;
+CREATE TRIGGER delivery_in_future BEFORE INSERT ON orders
+FOR EACH ROW EXECUTE FUNCTION check_delivery_date();</code></pre>
+<aside class="ra-note">Check each affected row. How would you also reject a required date that precedes a recorded shipment date?</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL triggers execute a separate function that returns trigger. T-SQL declares the body inline.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="When a trigger runs" data-group="Triggers" data-source-slide="32">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>When a trigger runs</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>INSTEAD OF</h3><p>Run in place of the attempted INSERT, UPDATE or DELETE. Use inserted and deleted to inspect the proposed changes.</p></section>
+<section class="ra-card"><h3>AFTER</h3><p>Run after the triggering statement and constraint checks succeed, within the transaction.</p></section></div>
+<aside class="ra-note">PostgreSQL supports BEFORE and AFTER triggers on tables and INSTEAD OF row triggers on views.</aside></div><aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL offers BEFORE triggers on tables. T-SQL table triggers use AFTER or INSTEAD OF.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="The NEW transition table" data-group="Triggers" data-trigger-demo="insert" data-source-slide="33">
+<article class="slide-content ra-slide lecture-slide as3-slide lecture-compact as3-trigger" data-trigger-demo="insert">
+<div><h2>The NEW transition table</h2><div class="ra-stack"><p>Insert Cargo Bike into the two-product catalog.</p>
+<pre class="ra-code"><code>INSERT INTO trigger_products VALUES (103, 'Cargo Bike', 900);</code></pre>
+<div class="as3-trigger-controls sql-demo__actions"><button type="button" class="button" data-trigger-action="run">Run INSERT</button>
+<button type="button" class="button" data-trigger-action="reset">Reset example</button></div>
+<p class="as3-trigger-feedback" role="status" data-trigger-feedback>Example result · start with Trail Bike at 600.00 and City Bike at 450.00.</p>
+<div class="ra-layout ra-layout--three"><section class="ra-table-frame as3-snapshot"><h3>Products after INSERT <small data-row-count>3 rows</small></h3>
+<div data-trigger-output="products"><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Product ID</th><th scope="col">Product name</th><th scope="col">Price</th></tr></thead><tbody><tr><td>101</td><td>Trail Bike</td><td>600.00</td></tr><tr><td>102</td><td>City Bike</td><td>450.00</td></tr><tr><td>103</td><td>Cargo Bike</td><td>900.00</td></tr></tbody></table></div></section><section class="ra-table-frame as3-snapshot"><h3>inserted <small data-row-count>1 row</small></h3>
+<div data-trigger-output="inserted"><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Product ID</th><th scope="col">Product name</th><th scope="col">Price</th></tr></thead><tbody><tr><td>103</td><td>Cargo Bike</td><td>900.00</td></tr></tbody></table></div></section><section class="ra-table-frame as3-snapshot"><h3>deleted <small data-row-count>0 rows</small></h3>
+<div data-trigger-output="deleted"><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Product ID</th><th scope="col">Product name</th><th scope="col">Price</th></tr></thead><tbody></tbody></table></div></section></div>
+<aside class="ra-note">In an AFTER INSERT trigger with REFERENCING NEW TABLE, the transition table holds the rows added by the statement. There is no OLD transition table.</aside></div></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL names transition tables with REFERENCING NEW TABLE or OLD TABLE. T-SQL exposes inserted and deleted implicitly.</aside>
+</article>
+</template>
+
+<template data-slide lang="en" data-title="The OLD transition table" data-group="Triggers" data-trigger-demo="delete" data-source-slide="34">
+<article class="slide-content ra-slide lecture-slide as3-slide lecture-compact as3-trigger" data-trigger-demo="delete">
+<div><h2>The OLD transition table</h2><div class="ra-stack"><p>Delete City Bike from the original catalog.</p>
+<pre class="ra-code"><code>DELETE FROM trigger_products WHERE product_id = 102;</code></pre>
+<div class="as3-trigger-controls sql-demo__actions"><button type="button" class="button" data-trigger-action="run">Run DELETE</button>
+<button type="button" class="button" data-trigger-action="reset">Reset example</button></div>
+<p class="as3-trigger-feedback" role="status" data-trigger-feedback>Example result · start with Trail Bike at 600.00 and City Bike at 450.00.</p>
+<div class="ra-layout ra-layout--three"><section class="ra-table-frame as3-snapshot"><h3>Products after DELETE <small data-row-count>1 row</small></h3>
+<div data-trigger-output="products"><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Product ID</th><th scope="col">Product name</th><th scope="col">Price</th></tr></thead><tbody><tr><td>101</td><td>Trail Bike</td><td>600.00</td></tr></tbody></table></div></section><section class="ra-table-frame as3-snapshot"><h3>inserted <small data-row-count>0 rows</small></h3>
+<div data-trigger-output="inserted"><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Product ID</th><th scope="col">Product name</th><th scope="col">Price</th></tr></thead><tbody></tbody></table></div></section><section class="ra-table-frame as3-snapshot"><h3>deleted <small data-row-count>1 row</small></h3>
+<div data-trigger-output="deleted"><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Product ID</th><th scope="col">Product name</th><th scope="col">Price</th></tr></thead><tbody><tr><td>102</td><td>City Bike</td><td>450.00</td></tr></tbody></table></div></section></div>
+<aside class="ra-note">In an AFTER DELETE trigger, the OLD transition table holds the removed rows. There is no NEW transition table.</aside></div></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL names transition tables with REFERENCING NEW TABLE or OLD TABLE. T-SQL exposes inserted and deleted implicitly.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="UPDATE fills both transition tables" data-group="Triggers" data-trigger-demo="update">
+<article class="slide-content ra-slide lecture-slide as3-slide lecture-compact as3-trigger" data-trigger-demo="update">
+<div><h2>UPDATE fills both transition tables</h2><div class="ra-stack"><p>Change the price of Trail Bike in the original catalog.</p>
+<pre class="ra-code"><code>UPDATE trigger_products SET list_price = 650 WHERE product_id = 101;</code></pre>
+<div class="as3-trigger-controls sql-demo__actions"><button type="button" class="button" data-trigger-action="run">Run UPDATE</button>
+<button type="button" class="button" data-trigger-action="reset">Reset example</button></div>
+<p class="as3-trigger-feedback" role="status" data-trigger-feedback>Example result · start with Trail Bike at 600.00 and City Bike at 450.00.</p>
+<div class="ra-layout ra-layout--three"><section class="ra-table-frame as3-snapshot"><h3>Products after UPDATE <small data-row-count>2 rows</small></h3>
+<div data-trigger-output="products"><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Product ID</th><th scope="col">Product name</th><th scope="col">Price</th></tr></thead><tbody><tr><td>101</td><td>Trail Bike</td><td>650.00</td></tr><tr><td>102</td><td>City Bike</td><td>450.00</td></tr></tbody></table></div></section><section class="ra-table-frame as3-snapshot"><h3>inserted <small data-row-count>1 row</small></h3>
+<div data-trigger-output="inserted"><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Product ID</th><th scope="col">Product name</th><th scope="col">Price</th></tr></thead><tbody><tr><td>101</td><td>Trail Bike</td><td>650.00</td></tr></tbody></table></div></section><section class="ra-table-frame as3-snapshot"><h3>deleted <small data-row-count>1 row</small></h3>
+<div data-trigger-output="deleted"><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Product ID</th><th scope="col">Product name</th><th scope="col">Price</th></tr></thead><tbody><tr><td>101</td><td>Trail Bike</td><td>600.00</td></tr></tbody></table></div></section></div>
+<aside class="ra-note">The unchanged product_id links the OLD and NEW transition rows.</aside></div></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL names transition tables with REFERENCING NEW TABLE or OLD TABLE. T-SQL exposes inserted and deleted implicitly.</aside>
+</article>
+</template>
+
+<template data-slide lang="en" data-title="Reject a change from an AFTER trigger" data-group="Triggers" data-source-slide="35">
+<article class="slide-content ra-slide lecture-slide as3-slide lecture-compact"><h2>Reject a change from an AFTER trigger</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE FUNCTION reject_negative_price() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+  IF NEW.list_price &lt; 0 THEN
+    RAISE EXCEPTION 'Price must not be negative.';
+  END IF;
+  RETURN NULL;
+END;
+$$;
+CREATE TRIGGER no_negative_prices AFTER INSERT OR UPDATE ON products
+FOR EACH ROW EXECUTE FUNCTION reject_negative_price();</code></pre>
+<aside class="ra-note">RAISE EXCEPTION aborts the change and leaves the transaction in an error state. A CHECK constraint is simpler for this single-row rule.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · RAISE EXCEPTION aborts the PostgreSQL statement. T-SQL triggers can explicitly roll back the transaction.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Exercise: Archive every deleted product" data-group="Triggers" data-source-slide="36">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>Exercise: Archive every deleted product</h2><div class="ra-stack"><p>Create a trigger that copies each deleted product into the archive, including the brand and category names.</p>
+<pre class="ra-code"><code>CREATE TABLE old_products (
+  product_name varchar(255) NOT NULL,
+  brand_name varchar(255) NOT NULL,
+  category_name varchar(255) NOT NULL,
+  model_year smallint NOT NULL,
+  list_price decimal(10,2) NOT NULL
+);</code></pre>
+<aside class="ra-note">Consider what happens when one DELETE statement removes several products.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · The PostgreSQL lab uses the public schema. The T-SQL example uses dbo.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Solution: Archive every deleted product" data-group="Triggers" data-source-slide="37">
+<article class="slide-content dialect-compact ra-slide lecture-slide as3-slide lecture-compact"><h2>Solution: Archive every deleted product</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><pre class="ra-code"><code>CREATE FUNCTION archive_products()
+RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  INSERT INTO old_products
+  SELECT p.product_name, b.brand_name,
+         c.category_name, p.list_price
+  FROM removed AS p
+  JOIN brands AS b ON p.brand_id = b.brand_id
+  JOIN categories AS c ON p.category_id = c.category_id;
+  RETURN NULL;
+END;
+$$;</code></pre>
+<pre class="ra-code"><code>CREATE TRIGGER backup_products AFTER DELETE ON products
+REFERENCING OLD TABLE AS removed FOR EACH STATEMENT
+EXECUTE FUNCTION archive_products();</code></pre></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Attempt</th><th scope="col">Foreign key from order items</th><th scope="col">Product / archive</th></tr></thead><tbody><tr><td>Delete an unreferenced product</td><td>No referencing row</td><td>Removed / one archive row</td></tr><tr><td>Delete a product in an order</td><td>Referencing row exists</td><td>Kept / no archive row</td></tr></tbody></table></div>
+<aside class="ra-note">A foreign key can block the deletion. A rollback undoes the deletion and the archive write.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL names transition tables with REFERENCING NEW TABLE or OLD TABLE. T-SQL exposes inserted and deleted implicitly.</aside>
+</article>
+</template>
+<template data-slide lang="en" data-title="Exercise: One favourite food per animal" data-group="Triggers" data-source-slide="38">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>Exercise: One favourite food per animal</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Animals</caption><thead><tr><th scope="col">name</th><th scope="col">birthday</th><th scope="col">weight</th></tr></thead><tbody><tr><td>ape</td><td>2009-03-01</td><td>40</td></tr><tr><td>rino</td><td>2001-12-24</td><td>870</td></tr></tbody></table></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Food</caption><thead><tr><th scope="col">name</th><th scope="col">kcal_per_100g</th></tr></thead><tbody><tr><td>chips</td><td>500</td></tr><tr><td>watermelon</td><td>80</td></tr><tr><td>peanut</td><td>350</td></tr></tbody></table></div></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Eats · primary key (animal_name, food_name)</caption><thead><tr><th scope="col">animal_name</th><th scope="col">food_name</th><th scope="col">is_favourite</th></tr></thead><tbody><tr class="ra-row-mark"><td>ape</td><td>chips</td><td>1</td></tr><tr class="ra-row-mark"><td>rino</td><td>watermelon</td><td>1</td></tr><tr><td>ape</td><td>peanut</td><td>0</td></tr></tbody></table></div>
+<aside class="ra-note">Reject an INSERT or UPDATE that would give an animal two favourites. How would the test change if every animal must have a favourite?</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Solution: Reject a second favourite" data-group="Triggers" data-source-slide="39">
+<article class="slide-content ra-slide lecture-slide as3-slide lecture-compact"><h2>Solution: Reject a second favourite</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE UNIQUE INDEX one_favourite_per_animal
+ON eats (animal_name)
+WHERE is_favourite IS TRUE;</code></pre>
+<aside class="ra-note">For a concurrency-safe declarative rule, use a unique filtered index on Eats(animal_name) WHERE is_favourite = 1.</aside></div>
+<aside class="dialect-note" aria-label="PostgreSQL and T-SQL difference">PostgreSQL vs. T-SQL · PostgreSQL can enforce one favourite with a partial unique index. SQL Server uses the comparable filtered index syntax.</aside>
+</article>
+</template>
+</body>
+</html>
